@@ -16,35 +16,243 @@ document.addEventListener("DOMContentLoaded",()=>{
  const search=document.querySelector("[data-search]");if(search){const items=[...document.querySelectorAll("[data-search-item]")];search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase();let shown=0;items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(q);item.hidden=!match;if(match)shown++;});const empty=document.querySelector("[data-search-empty]");if(empty)empty.hidden=shown!==0;});}
  document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{const filter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b===btn));document.querySelectorAll("[data-category]").forEach(item=>{item.hidden=filter!=="all"&&item.dataset.category!==filter;});}));
  document.querySelectorAll("[data-dismiss]").forEach(btn=>btn.addEventListener("click",()=>{const el=btn.closest(".announcement");if(el)el.remove();}));
- // Retro arcade modal and tiny local games
- const arcade=document.getElementById("arcade-overlay"),openArcade=document.getElementById("arcade-open"),closeArcade=document.getElementById("arcade-close"),playArea=document.getElementById("arcade-play-area"),menuBack=document.getElementById("arcade-menu-back");
- let reactionTimer=null,reactionStart=0,reactionReady=false,rpsScore=0;
- const openGame=()=>{if(!arcade)return;arcade.classList.add("open");arcade.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";};
- const closeGame=()=>{if(!arcade)return;arcade.classList.remove("open");arcade.setAttribute("aria-hidden","true");document.body.style.overflow="";clearTimeout(reactionTimer);reactionTimer=null;reactionReady=false;};
+ // Pixel bunny rhythm game
+ const arcade=document.getElementById("arcade-overlay");
+ const openArcade=document.getElementById("arcade-open");
+ const closeArcade=document.getElementById("arcade-close");
+ const board=document.getElementById("rhythm-board");
+ const startButton=document.getElementById("rhythm-start");
+ const scoreView=document.getElementById("rhythm-score");
+ const comboView=document.getElementById("rhythm-combo");
+ const bestView=document.getElementById("rhythm-best");
+ const progressFill=document.getElementById("rhythm-progress-fill");
+ const mascot=document.getElementById("rhythm-mascot");
+ const judgement=document.getElementById("rhythm-judgement");
+ const lanes=[...document.querySelectorAll("[data-rhythm-lane]")];
+ const hitButtons=[...document.querySelectorAll("[data-rhythm-hit]")];
+ const rhythmPattern=[
+  [0],[1],[2],[3],[0,2],[1],[3],[2],
+  [0],[2],[1,3],[0],[1],[2],[3],[0,2],
+  [1],[3],[2],[0],[1,3],[2],[0],[3],
+  [2],[1],[0,3],[1],[2],[0],[3],[1,2]
+ ];
+ const beatMs=545;
+ const leadInMs=1800;
+ const noteTravelMs=1400;
+ let rhythmRAF=0;
+ let audioContext=null;
+ let rhythmActive=false;
+ let rhythmStartedAt=0;
+ let rhythmNotes=[];
+ let rhythmScore=0;
+ let rhythmCombo=0;
+ let rhythmBest=0;
+ let lastBeat=-1;
+ let judgementTimer=0;
+
+ try{rhythmBest=Number(localStorage.getItem("maeul-rhythm-best"))||0}catch{}
+ if(bestView)bestView.textContent=String(rhythmBest);
+ const rhythmText=(node,value)=>{if(node)node.textContent=value;};
+ const showJudgement=value=>{
+  rhythmText(judgement,value);
+  clearTimeout(judgementTimer);
+  judgementTimer=setTimeout(()=>{if(!rhythmActive)rhythmText(judgement,"READY?");},650);
+ };
+ const clearRhythmNotes=()=>{
+  if(rhythmRAF)cancelAnimationFrame(rhythmRAF);
+  rhythmRAF=0;
+  rhythmNotes.forEach(note=>note.el.remove());
+  rhythmNotes=[];
+  lanes.forEach(lane=>lane.querySelectorAll(".rhythm-note").forEach(note=>note.remove()));
+ };
+ const stopRhythm=()=>{
+  rhythmActive=false;
+  clearRhythmNotes();
+  if(audioContext){try{audioContext.close()}catch{}audioContext=null;}
+  if(mascot)mascot.classList.remove("is-dancing","on-beat");
+  if(startButton)startButton.disabled=false;
+ };
+ const resetRhythm=()=>{
+  stopRhythm();
+  rhythmScore=0;
+  rhythmCombo=0;
+  lastBeat=-1;
+  rhythmText(scoreView,"000000");
+  rhythmText(comboView,"0");
+  rhythmText(judgement,"READY?");
+  if(progressFill)progressFill.style.width="0%";
+  if(startButton){startButton.textContent="게임 시작";startButton.disabled=false;}
+ };
+ const playTone=(frequency,when,duration,volume,wave)=>{
+  if(!audioContext)return;
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  oscillator.type=wave||"square";
+  oscillator.frequency.setValueAtTime(frequency,when);
+  gain.gain.setValueAtTime(.0001,when);
+  gain.gain.exponentialRampToValueAtTime(volume,when+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(when);
+  oscillator.stop(when+duration+.025);
+ };
+ const startRhythmAudio=()=>{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  try{
+   audioContext=new AudioCtx();
+   if(audioContext.state==="suspended")audioContext.resume();
+   const audioStart=audioContext.currentTime+leadInMs/1000;
+   const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+   for(let i=0;i<rhythmPattern.length;i++){
+    const t=audioStart+i*beatMs/1000;
+    playTone(i%4===0?92:116,t,.12,.035,"triangle");
+    if(i%2===0)playTone(melody[(i/2)%melody.length],t+.04,.20,.022,"square");
+    if(i%4===2)playTone(1046.5,t+.18,.07,.012,"square");
+   }
+  }catch{audioContext=null;}
+ };
+ const updateRhythmHud=()=>{
+  rhythmText(scoreView,String(rhythmScore).padStart(6,"0"));
+  rhythmText(comboView,String(rhythmCombo));
+ };
+ const finishRhythm=()=>{
+  if(!rhythmActive)return;
+  rhythmActive=false;
+  if(rhythmRAF)cancelAnimationFrame(rhythmRAF);
+  rhythmRAF=0;
+  if(audioContext){try{audioContext.close()}catch{}audioContext=null;}
+  if(mascot)mascot.classList.remove("is-dancing","on-beat");
+  try{
+   if(rhythmScore>rhythmBest){rhythmBest=rhythmScore;localStorage.setItem("maeul-rhythm-best",String(rhythmBest));}
+  }catch{}
+  rhythmText(bestView,String(rhythmBest));
+  rhythmText(judgement,"STAGE CLEAR!");
+  if(startButton){startButton.disabled=false;startButton.textContent="다시 플레이";}
+ };
+ const startRhythm=()=>{
+  if(!board||!startButton||rhythmActive)return;
+  resetRhythm();
+  rhythmActive=true;
+  startButton.disabled=true;
+  startButton.textContent="플레이 중";
+  rhythmText(judgement,"READY...");
+  if(mascot)mascot.classList.add("is-dancing");
+  const laneEvents=lanes.map(lane=>lane.querySelectorAll(".rhythm-note"));
+  laneEvents.forEach(items=>items.forEach(item=>item.remove()));
+  rhythmNotes=[];
+  rhythmPattern.forEach((beat,beatIndex)=>{
+   beat.forEach(laneIndex=>{
+    const note=document.createElement("div");
+    note.className="rhythm-note";
+    note.dataset.lane=String(laneIndex);
+    note.textContent=["←","↓","↑","→"][laneIndex];
+    lanes[laneIndex].appendChild(note);
+    rhythmNotes.push({lane:laneIndex,hitAt:leadInMs+beatIndex*beatMs,el:note,judged:false});
+   });
+  });
+  rhythmStartedAt=performance.now()+leadInMs;
+  startRhythmAudio();
+  const duration=leadInMs+(rhythmPattern.length-1)*beatMs+900;
+  const update=now=>{
+   if(!rhythmActive)return;
+   const elapsed=now-rhythmStartedAt;
+   if(elapsed>=0){
+    const beat=Math.floor(elapsed/beatMs);
+    if(beat!==lastBeat){
+     lastBeat=beat;
+     if(mascot){mascot.classList.add("on-beat");setTimeout(()=>mascot.classList.remove("on-beat"),130);}
+    }
+    if(progressFill)progressFill.style.width=Math.min(100,elapsed/duration*100)+"%";
+    rhythmNotes.forEach(note=>{
+     if(note.judged)return;
+     const delta=note.hitAt-elapsed;
+     if(delta < -280){
+      note.judged=true;
+      note.el.remove();
+      rhythmCombo=0;
+      updateRhythmHud();
+      showJudgement("MISS");
+      return;
+     }
+     if(delta<=noteTravelMs){
+      const progress=Math.max(0,Math.min(1,(elapsed-(note.hitAt-noteTravelMs))/noteTravelMs));
+      note.el.style.transform="translate(-50%,"+(progress*181)+"px)";
+     }
+    });
+    if(elapsed>duration){finishRhythm();return;}
+   }
+   rhythmRAF=requestAnimationFrame(update);
+  };
+  rhythmRAF=requestAnimationFrame(update);
+ };
+ const hitRhythmLane=laneIndex=>{
+  if(!rhythmActive)return;
+  const elapsed=performance.now()-rhythmStartedAt;
+  let target=null;
+  let nearest=Infinity;
+  rhythmNotes.forEach(note=>{
+   if(note.judged||note.lane!==laneIndex)return;
+   const diff=Math.abs(note.hitAt-elapsed);
+   if(diff<nearest){nearest=diff;target=note;}
+  });
+  if(!target||nearest>280)return;
+  target.judged=true;
+  target.el.classList.add("hit");
+  setTimeout(()=>target.el.remove(),130);
+  if(nearest<=145){
+   rhythmScore+=100;
+   rhythmCombo++;
+   showJudgement("PERFECT!");
+  }else{
+   rhythmScore+=55;
+   rhythmCombo++;
+   showJudgement("GOOD!");
+  }
+  updateRhythmHud();
+ };
+ const openGame=()=>{
+  if(!arcade)return;
+  resetRhythm();
+  arcade.classList.add("open");
+  arcade.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+ };
+ const closeGame=()=>{
+  if(!arcade)return;
+  stopRhythm();
+  arcade.classList.remove("open");
+  arcade.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+ };
  if(openArcade)openArcade.addEventListener("click",openGame);
  if(closeArcade)closeArcade.addEventListener("click",closeGame);
- if(arcade)arcade.addEventListener("click",e=>{if(e.target===arcade)closeGame();});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&arcade?.classList.contains("open"))closeGame();});
- const showGame=(html)=>{if(playArea)playArea.innerHTML=html;if(menuBack)menuBack.hidden=false;};
- if(menuBack)menuBack.addEventListener("click",()=>{clearTimeout(reactionTimer);reactionReady=false;playArea.innerHTML='<div class="arcade-idle"><div>👾</div><p>게임을 선택하세요.</p></div>';menuBack.hidden=true;});
- document.querySelectorAll("[data-arcade-game]").forEach(btn=>btn.addEventListener("click",()=>{
-  const game=btn.dataset.arcadeGame;clearTimeout(reactionTimer);reactionReady=false;
-  if(game==="reaction"){
-   showGame('<h3>⚡ 반응속도 테스트</h3><p class="arcade-small-result">시작을 누른 뒤 버튼이 초록색으로 바뀌면 누르세요.</p><button class="reaction-pad" id="reaction-pad">START</button><p class="arcade-small-result" id="reaction-result">시작할 준비가 되면 누르세요.</p>');
-   const pad=document.getElementById("reaction-pad"),result=document.getElementById("reaction-result");
-   pad.addEventListener("click",()=>{if(!reactionReady){if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null;pad.textContent="다시 시작";result.textContent="초록색으로 바뀌기 전에 눌렀습니다.";return;}reactionReady=false;pad.classList.remove("ready");pad.textContent="기다려…";result.textContent="초록색으로 바뀔 때까지 기다리세요.";reactionTimer=setTimeout(()=>{reactionTimer=null;reactionReady=true;reactionStart=performance.now();pad.classList.add("ready");pad.textContent="지금 누르세요";},900+Math.random()*2600);return;}const ms=Math.round(performance.now()-reactionStart);reactionReady=false;pad.classList.remove("ready");pad.textContent="다시 도전";let best=null;try{best=Number(localStorage.getItem("maeul-reaction-best"))||null;if(!best||ms<best){best=ms;localStorage.setItem("maeul-reaction-best",String(ms));}}catch{}result.innerHTML='<span class="arcade-big-result">'+ms+' ms</span><br>'+ (ms<220?"매우 빠른 반응입니다.":ms<300?"빠른 반응입니다.":"다시 측정할 수 있습니다.")+(best?"<br><span class=\"arcade-small-result\">내 최고 기록: "+best+" ms</span>":"");});
-  }else if(game==="rps"){
-   showGame('<h3>✊ 가위바위보</h3><p class="arcade-small-result">봇과 가위바위보를 합니다.</p><div class="rps-choices"><button data-rps="가위">✌️</button><button data-rps="바위">✊</button><button data-rps="보">🖐️</button></div><p id="rps-result" class="arcade-small-result">가위 · 바위 · 보!</p><div id="rps-score" class="arcade-score">승 '+rpsScore+' · 계속 즐기기</div>');
-   const opts=["가위","바위","보"],emoji={"가위":"✌️","바위":"✊","보":"🖐️"};
-   document.querySelectorAll("[data-rps]").forEach(b=>b.addEventListener("click",()=>{const you=b.dataset.rps,bot=opts[Math.floor(Math.random()*3)],win=(you==="가위"&&bot==="보")||(you==="바위"&&bot==="가위")||(you==="보"&&bot==="바위");if(you===bot)document.getElementById("rps-result").textContent="둘 다 "+emoji[you]+" 무승부입니다.";else if(win){rpsScore++;document.getElementById("rps-result").textContent="너 "+emoji[you]+" vs 봇 "+emoji[bot]+" — 승리";}else document.getElementById("rps-result").textContent="너 "+emoji[you]+" vs 봇 "+emoji[bot]+" — 패배";document.getElementById("rps-score").textContent="승 "+rpsScore+" · 이번 세션";}));
-  }else if(game==="dice"){
-   showGame('<h3>🎲 주사위 굴리기</h3><p class="arcade-small-result">주사위 두 개를 굴립니다. 합계 7이면 특별 문구가 표시됩니다.</p><div id="dice-result" class="arcade-big-result">⚀ ⚀</div><button class="arcade-action" id="roll-dice">굴려라!</button><p id="dice-caption" class="arcade-small-result">주사위를 굴려 보세요.</p>');
-   document.getElementById("roll-dice").addEventListener("click",()=>{const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);document.getElementById("dice-result").textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][a-1]+' '+['⚀','⚁','⚂','⚃','⚄','⚅'][b-1];document.getElementById("dice-caption").textContent='합계 '+(a+b)+' · '+(a+b===7?'합계 7':a+b===12?'더블 6':'다시 굴릴 수 있습니다.');});
-  }else if(game==="mission"){
-   const missions=["친구에게 오늘 가장 웃겼던 순간 물어보기","마인크래프트에서 작은 꽃밭 만들기","친구 한 명에게 좋은 점 하나 말해주기","게임에서 평소 안 쓰던 아이템 써보기","오늘의 아지트 추억 한 장 남기기","친구들과 3분 동안 말장난 대결","각자 좋아하는 게임 OST 하나 추천하기","마을에 새로운 별명 하나 지어보기"];
-   showGame('<h3>🎯 오늘의 랜덤 미션</h3><div class="arcade-big-result">🎁</div><p id="mission-text" class="arcade-small-result">버튼을 눌러 미션을 선택하세요.</p><button class="arcade-action" id="draw-mission">미션 뽑기</button>');
-   document.getElementById("draw-mission").addEventListener("click",()=>{document.getElementById("mission-text").textContent=missions[Math.floor(Math.random()*missions.length)];});
+ if(arcade)arcade.addEventListener("click",event=>{if(event.target===arcade)closeGame();});
+ if(startButton)startButton.addEventListener("click",startRhythm);
+ hitButtons.forEach(button=>button.addEventListener("click",()=>hitRhythmLane(Number(button.dataset.rhythmHit))));
+ const keyLanes={"ArrowLeft":0,"ArrowDown":1,"ArrowUp":2,"ArrowRight":3,"a":0,"s":1,"w":2,"d":3};
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&arcade?.classList.contains("open")){closeGame();return;}
+  const lane=keyLanes[event.key];
+  if(lane!==undefined&&arcade?.classList.contains("open")){
+   event.preventDefault();
+   hitRhythmLane(lane);
   }
- }));
+ });
+ // Keep the active page visible in the shared navigation, including pages inside "More".
+ const currentPage=location.pathname.split("/").pop()||"index.html";
+ document.querySelectorAll(".nav-links a").forEach(link=>{
+  if(link.getAttribute("href")===currentPage){
+   link.classList.add("active");
+   link.setAttribute("aria-current","page");
+   const parent=link.closest(".nav-more");
+   if(parent)parent.classList.add("has-active");
+  }
+ });
+ document.querySelectorAll(".nav-more").forEach(details=>{
+  details.addEventListener("click",event=>event.stopPropagation());
+  document.addEventListener("click",event=>{if(!details.contains(event.target))details.open=false;});
+ });
 
 });
