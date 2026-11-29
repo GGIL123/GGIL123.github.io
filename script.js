@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav-links");
  if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰";});document.addEventListener("click",e=>{if(!nav.contains(e.target)&&!menu.contains(e.target)){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}});}
  const current=location.pathname.split("/").pop()||"index.html";
- document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")===current)a.classList.add("active")});
+ document.querySelectorAll(".nav-links a").forEach(a=>{if(a.getAttribute("href")===current){a.classList.add("active");a.setAttribute("aria-current","page");const parent=a.closest(".nav-more");if(parent)parent.classList.add("has-active");}});
  document.querySelectorAll(".nav-more").forEach(details=>{details.addEventListener("click",e=>e.stopPropagation());document.addEventListener("click",e=>{if(!details.contains(e.target))details.open=false;});});
  document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{const old=btn.textContent;try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent="복사 완료 ✓";}catch{btn.textContent="길게 눌러 복사해 주세요";}setTimeout(()=>btn.textContent=old,2200);}));
  const progress=document.createElement("div");progress.id="reading-progress";document.body.append(progress);
@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     rhythmNotes.push({lane:laneIndex,hitAt:leadInMs+beatIndex*beatMs,el:note,judged:false});
    });
   });
-  rhythmStartedAt=performance.now()+leadInMs;
+  rhythmStartedAt=performance.now();
   startRhythmAudio();
   const duration=leadInMs+(rhythmPattern.length-1)*beatMs+900;
   const update=now=>{
@@ -239,20 +239,6 @@ document.addEventListener("DOMContentLoaded",()=>{
    event.preventDefault();
    hitRhythmLane(lane);
   }
- });
- // Keep the active page visible in the shared navigation, including pages inside "More".
- const currentPage=location.pathname.split("/").pop()||"index.html";
- document.querySelectorAll(".nav-links a").forEach(link=>{
-  if(link.getAttribute("href")===currentPage){
-   link.classList.add("active");
-   link.setAttribute("aria-current","page");
-   const parent=link.closest(".nav-more");
-   if(parent)parent.classList.add("has-active");
-  }
- });
- document.querySelectorAll(".nav-more").forEach(details=>{
-  details.addEventListener("click",event=>event.stopPropagation());
-  document.addEventListener("click",event=>{if(!details.contains(event.target))details.open=false;});
  });
 
 });
