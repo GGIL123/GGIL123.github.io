@@ -15,4 +15,35 @@ document.addEventListener("DOMContentLoaded",()=>{
  const search=document.querySelector("[data-search]");if(search){const items=[...document.querySelectorAll("[data-search-item]")];search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase();let shown=0;items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(q);item.hidden=!match;if(match)shown++;});const empty=document.querySelector("[data-search-empty]");if(empty)empty.hidden=shown!==0;});}
  document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{const filter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("selected",b===btn));document.querySelectorAll("[data-category]").forEach(item=>{item.hidden=filter!=="all"&&item.dataset.category!==filter;});}));
  document.querySelectorAll("[data-dismiss]").forEach(btn=>btn.addEventListener("click",()=>{const el=btn.closest(".announcement");if(el)el.remove();}));
+ // Retro arcade modal and tiny local games
+ const arcade=document.getElementById("arcade-overlay"),openArcade=document.getElementById("arcade-open"),closeArcade=document.getElementById("arcade-close"),playArea=document.getElementById("arcade-play-area"),menuBack=document.getElementById("arcade-menu-back");
+ let reactionTimer=null,reactionStart=0,reactionReady=false,rpsScore=0;
+ const openGame=()=>{if(!arcade)return;arcade.classList.add("open");arcade.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";};
+ const closeGame=()=>{if(!arcade)return;arcade.classList.remove("open");arcade.setAttribute("aria-hidden","true");document.body.style.overflow="";clearTimeout(reactionTimer);reactionTimer=null;reactionReady=false;};
+ if(openArcade)openArcade.addEventListener("click",openGame);
+ if(closeArcade)closeArcade.addEventListener("click",closeGame);
+ if(arcade)arcade.addEventListener("click",e=>{if(e.target===arcade)closeGame();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&arcade?.classList.contains("open"))closeGame();});
+ const showGame=(html)=>{if(playArea)playArea.innerHTML=html;if(menuBack)menuBack.hidden=false;};
+ if(menuBack)menuBack.addEventListener("click",()=>{clearTimeout(reactionTimer);reactionReady=false;playArea.innerHTML='<div class="arcade-idle"><div>👾</div><p>게임을 골라서 START!</p></div>';menuBack.hidden=true;});
+ document.querySelectorAll("[data-arcade-game]").forEach(btn=>btn.addEventListener("click",()=>{
+  const game=btn.dataset.arcadeGame;clearTimeout(reactionTimer);reactionReady=false;
+  if(game==="reaction"){
+   showGame('<h3>⚡ 반응속도 테스트</h3><p class="arcade-small-result">시작을 누르고 초록색이 되면 최대한 빠르게 눌러!</p><button class="reaction-pad" id="reaction-pad">START</button><p class="arcade-small-result" id="reaction-result">준비됐지?</p>');
+   const pad=document.getElementById("reaction-pad"),result=document.getElementById("reaction-result");
+   pad.addEventListener("click",()=>{if(!reactionReady){if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null;pad.textContent="너무 빨라! 다시";result.textContent="초록색이 되기 전에 눌렀어 😆";return;}reactionReady=false;pad.classList.remove("ready");pad.textContent="기다려…";result.textContent="초록색이 될 때까지 기다리기";reactionTimer=setTimeout(()=>{reactionTimer=null;reactionReady=true;reactionStart=performance.now();pad.classList.add("ready");pad.textContent="지금 눌러!!";},900+Math.random()*2600);return;}const ms=Math.round(performance.now()-reactionStart);reactionReady=false;pad.classList.remove("ready");pad.textContent="다시 도전";result.innerHTML='<span class="arcade-big-result">'+ms+' ms</span><br>'+ (ms<220?"초고속! 반응 신이다 ⚡":ms<300?"오 꽤 빠른데?":"한 번 더 하면 더 빨라질지도!");});
+  }else if(game==="rps"){
+   showGame('<h3>✊ 가위바위보</h3><p class="arcade-small-result">봇이랑 한 판! 선택해봐.</p><div class="rps-choices"><button data-rps="가위">✌️</button><button data-rps="바위">✊</button><button data-rps="보">🖐️</button></div><p id="rps-result" class="arcade-small-result">가위 · 바위 · 보!</p><div id="rps-score" class="arcade-score">승 '+rpsScore+' · 계속 즐기기</div>');
+   const opts=["가위","바위","보"],emoji={"가위":"✌️","바위":"✊","보":"🖐️"};
+   document.querySelectorAll("[data-rps]").forEach(b=>b.addEventListener("click",()=>{const you=b.dataset.rps,bot=opts[Math.floor(Math.random()*3)],win=(you==="가위"&&bot==="보")||(you==="바위"&&bot==="가위")||(you==="보"&&bot==="바위");if(you===bot)document.getElementById("rps-result").textContent="둘 다 "+emoji[you]+" 비겼다!";else if(win){rpsScore++;document.getElementById("rps-result").textContent="너 "+emoji[you]+" vs 봇 "+emoji[bot]+" — 이겼다!!";}else document.getElementById("rps-result").textContent="너 "+emoji[you]+" vs 봇 "+emoji[bot]+" — 봇 승 😎";document.getElementById("rps-score").textContent="승 "+rpsScore+" · 이번 세션";}));
+  }else if(game==="dice"){
+   showGame('<h3>🎲 주사위 굴리기</h3><p class="arcade-small-result">두 주사위 합이 7이면 행운의 날!</p><div id="dice-result" class="arcade-big-result">⚀ ⚀</div><button class="arcade-action" id="roll-dice">굴려라!</button><p id="dice-caption" class="arcade-small-result">운명은 주사위에…</p>');
+   document.getElementById("roll-dice").addEventListener("click",()=>{const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);document.getElementById("dice-result").textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][a-1]+' '+['⚀','⚁','⚂','⚃','⚄','⚅'][b-1];document.getElementById("dice-caption").textContent='합계 '+(a+b)+' · '+(a+b===7?'럭키 세븐! 🍀':a+b===12?'대박 더블 6!':'한 번 더?');});
+  }else if(game==="mission"){
+   const missions=["친구에게 오늘 가장 웃겼던 순간 물어보기","마인크래프트에서 작은 꽃밭 만들기","친구 한 명에게 좋은 점 하나 말해주기","게임에서 평소 안 쓰던 아이템 써보기","오늘의 아지트 추억 한 장 남기기","친구들과 3분 동안 말장난 대결","각자 좋아하는 게임 OST 하나 추천하기","마을에 새로운 별명 하나 지어보기"];
+   showGame('<h3>🎯 오늘의 랜덤 미션</h3><div class="arcade-big-result">🎁</div><p id="mission-text" class="arcade-small-result">버튼을 눌러 미션 뽑기!</p><button class="arcade-action" id="draw-mission">미션 뽑기</button>');
+   document.getElementById("draw-mission").addEventListener("click",()=>{document.getElementById("mission-text").textContent=missions[Math.floor(Math.random()*missions.length)];});
+  }
+ }));
+
 });
