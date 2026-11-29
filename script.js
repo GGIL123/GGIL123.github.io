@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded",()=>{
  const root=document.documentElement;
- let saved="dark";try{saved=localStorage.getItem("maeul-theme")||"dark"}catch{}
+ let saved="light";try{saved=localStorage.getItem("maeul-theme")||"light"}catch{}
  const applyTheme=mode=>{const actual=mode==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):mode;root.dataset.theme=actual;document.querySelectorAll('[name="theme"]').forEach(el=>el.checked=el.value===mode);};
  applyTheme(saved);
  document.querySelectorAll('[name="theme"]').forEach(el=>el.addEventListener("change",()=>{try{localStorage.setItem("maeul-theme",el.value)}catch{}applyTheme(el.value)}));
