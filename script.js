@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const showJudgement=value=>{
   rhythmText(judgement,value);
   clearTimeout(judgementTimer);
-  judgementTimer=setTimeout(()=>{if(!rhythmActive)rhythmText(judgement,"READY?");},650);
+  judgementTimer=setTimeout(()=>{rhythmText(judgement,rhythmActive?"":"READY?");},650);
  };
  const clearRhythmNotes=()=>{
   if(rhythmRAF)cancelAnimationFrame(rhythmRAF);
@@ -138,7 +138,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   startButton.disabled=true;
   startButton.textContent="플레이 중";
   rhythmText(judgement,"READY...");
-  if(mascot)mascot.classList.add("is-dancing");
   const laneEvents=lanes.map(lane=>lane.querySelectorAll(".rhythm-note"));
   laneEvents.forEach(items=>items.forEach(item=>item.remove()));
   rhythmNotes=[];
@@ -159,10 +158,13 @@ document.addEventListener("DOMContentLoaded",()=>{
    if(!rhythmActive)return;
    const elapsed=now-rhythmStartedAt;
    if(elapsed>=0){
-    const beat=Math.floor(elapsed/beatMs);
-    if(beat!==lastBeat){
-     lastBeat=beat;
-     if(mascot){mascot.classList.add("on-beat");setTimeout(()=>mascot.classList.remove("on-beat"),130);}
+    if(elapsed>=leadInMs){
+     if(mascot&&!mascot.classList.contains("is-dancing"))mascot.classList.add("is-dancing");
+     const beat=Math.floor((elapsed-leadInMs)/beatMs);
+     if(beat!==lastBeat){
+      lastBeat=beat;
+      if(mascot){mascot.classList.add("on-beat");setTimeout(()=>mascot.classList.remove("on-beat"),130);}
+     }
     }
     if(progressFill)progressFill.style.width=Math.min(100,elapsed/duration*100)+"%";
     rhythmNotes.forEach(note=>{
