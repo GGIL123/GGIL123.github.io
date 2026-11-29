@@ -1,16 +1,32 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e1b"><meta name="description" content="친구들이 모여 노는 마을 아지트"><title>마을 아지트</title><link rel="stylesheet" href="style.css"></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9efd9"><meta name="description" content="친구들이 모여 노는 마을 아지트"><title>마을 아지트</title><link rel="stylesheet" href="style.css"></head><body>
 <header class="navbar"><a class="brand" href="index.html"><span class="brand-mark">⌂</span> 마을 아지트</a><button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav class="nav-links" aria-label="주요 메뉴"><a href="index.html">홈</a><a href="notice.html">공지</a><a href="tips.html">팁</a><details class="nav-more"><summary aria-label="추가 메뉴"><span>더 보기</span><span class="nav-chevron" aria-hidden="true">▾</span></summary><div class="nav-more-menu"><a href="bot.html">봇 소개</a><a href="rules.html">이용 규칙</a><a href="progress.html">개발 현황</a><a href="faq.html">FAQ</a><a href="settings.html">설정</a></div></details></nav></header>
 <main class="container">
-<div class="announcement"><span>📌</span><div>새 소식과 약속은 공지에서 확인할 수 있어.</div><a href="notice.html">확인 →</a><button data-dismiss aria-label="닫기" style="border:0;background:none;color:var(--muted)">×</button></div>
-<section class="hero"><div class="eyebrow">MAEUL COMMUNITY</div><h1>마을 커뮤니티</h1><p class="sub">공지와 게임 정보, 마을 프로젝트를 확인하는 페이지입니다.</p><div class="actions"><a class="btn" href="notice.html">📣 새 소식 보기</a><a class="btn secondary" href="progress.html">🛠 우리가 만드는 것</a></div><div class="feature-row"><div class="feature"><b>🌿 편하게 놀기</b><span>서로 존중하면서 즐겁게!</span></div><div class="feature"><b>🎮 같이 게임하기</b><span>게임 이야기와 기록 공유</span></div><div class="feature"><b>🧪 이것저것 만들기</b><span>아지트는 계속 업그레이드 중</span></div></div></section>
-<div class="section-heading"><div><h2>🧭 자주 가는 곳</h2><p>주요 페이지 바로가기</p></div></div><div class="grid">
+<div class="announcement"><span>📌</span><div>새로운 소식과 변경 사항은 마을 게시판에서 확인할 수 있어.</div><a href="notice.html">게시판 보기 →</a><button data-dismiss aria-label="닫기" style="border:0;background:none;color:var(--muted)">×</button></div>
+<section class="village-hero" aria-labelledby="village-title">
+ <div class="village-landscape">
+  <img src="assets/countryside-village.svg" alt="초록 논밭과 작은 집, 나무가 있는 평화로운 도트 시골 마을 풍경">
+  <div class="village-place-tag"><span>🌤</span><b>오늘의 마을</b><small>맑고 조용한 오후</small></div>
+ </div>
+ <div class="village-intro">
+  <div class="eyebrow">MAEUL COMMUNITY</div>
+  <h1 id="village-title">마을 아지트</h1>
+  <p class="sub">공지와 게임 정보, 함께 만드는 프로젝트를 모아 둔 작은 공간이야.</p>
+  <div class="actions"><a class="btn" href="notice.html">📌 마을 게시판</a><a class="btn secondary" href="progress.html">🌱 프로젝트 구경하기</a></div>
+ </div>
+ <div class="feature-row">
+  <div class="feature"><b>🌿 편하게 쉬어가기</b><span>필요한 소식과 정보를 천천히 둘러봐.</span></div>
+  <div class="feature"><b>🎮 함께 게임하기</b><span>게임 이야기와 기록을 나눠.</span></div>
+  <div class="feature"><b>🛠 같이 만들어가기</b><span>마을 프로젝트의 소식을 확인해.</span></div>
+ </div>
+</section>
+<div class="section-heading"><div><h2>마을 둘러보기</h2><p>필요한 곳을 골라 들어가 봐.</p></div></div><div class="grid">
 <a class="card" href="notice.html"><div class="card-icon">📢</div><h3>공지 게시판</h3><p>약속 시간, 업데이트, 중요한 얘기들.</p><span class="card-link">보러 가기 →</span></a>
 <a class="card" href="bot.html"><div class="card-icon">🤖</div><h3>봇 안내</h3><p>서버에서 사용하는 봇 정보.</p><span class="card-link">봇 확인 →</span></a>
 <a class="card" href="tips.html"><div class="card-icon">💡</div><h3>사용 팁</h3><p>게임과 디스코드 이용 방법.</p><span class="card-link">팁 보기 →</span></a>
 </div>
-<div class="home-status"><div><span class="eyebrow">PROJECT STATUS</span><h2>개발 진행 현황</h2><p>서버 운영과 콘텐츠 제작 진행 상황</p></div><a class="card-link" href="progress.html">개발 일지 →</a></div>
-<section class="retro-arcade" aria-labelledby="arcade-title"><div class="arcade-kicker">RHYTHM STAGE</div><h2 id="arcade-title">픽셀 리듬 스테이지</h2><p>토끼 캐릭터와 박자에 맞춰 방향키를 입력하는 리듬게임입니다.</p><button class="arcade-machine" id="arcade-open" aria-label="미니 오락실 열기"><span class="machine-top"><span class="machine-speaker"></span><span class="machine-logo">MAEUL<br><b>ARCADE</b></span><span class="machine-speaker"></span></span><span class="machine-screen"><span class="screen-stars">♪ · ♫ · ♪</span><b>RHYTHM TIME</b><small>PRESS START</small></span><span class="machine-controls"><span class="dpad"><i></i><b></b><em></em><strong></strong></span><span class="machine-buttons"><i></i><b></b></span><span class="machine-start">START</span></span><span class="machine-bottom">RHYTHM GAME</span></button><div class="arcade-footnote">무료 플레이 · 설치 필요 없음 · 기록은 이 기기에 저장</div></section>
+<div class="home-status"><div><span class="eyebrow">VILLAGE WORKS</span><h2>마을 프로젝트</h2><p>함께 준비하고 있는 것들의 진행 상황</p></div><a class="card-link" href="progress.html">개발 일지 →</a></div>
+<section class="retro-arcade" aria-labelledby="arcade-title"><div class="arcade-kicker">VILLAGE ARCADE</div><h2 id="arcade-title">마을 작은 오락실</h2><p>잠깐 쉬어 가면서 토끼 리듬게임 한 판 즐겨 봐.</p><button class="arcade-machine" id="arcade-open" aria-label="미니 오락실 열기"><span class="machine-top"><span class="machine-speaker"></span><span class="machine-logo">MAEUL<br><b>ARCADE</b></span><span class="machine-speaker"></span></span><span class="machine-screen"><span class="screen-stars">♪ · ♫ · ♪</span><b>RHYTHM TIME</b><small>PRESS START</small></span><span class="machine-controls"><span class="dpad"><i></i><b></b><em></em><strong></strong></span><span class="machine-buttons"><i></i><b></b></span><span class="machine-start">START</span></span><span class="machine-bottom">RHYTHM GAME</span></button><div class="arcade-footnote">가볍게 한 판 · 설치 필요 없음 · 기록은 이 기기에 저장</div></section>
 <footer>마을 커뮤니티</footer></main>
 
 <div class="arcade-overlay" id="arcade-overlay" aria-hidden="true">
