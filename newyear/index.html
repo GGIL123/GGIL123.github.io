@@ -61,9 +61,18 @@ button:active{transform:scale(.97)}
  .label{margin-top:10px;font-size:clamp(8px,2.2vw,10px);letter-spacing:.06em}
  button{min-width:0;padding:11px 15px;font-size:12px}
 }
+#timer.urgent .value{color:#ff646f;text-shadow:0 0 18px rgba(255,75,90,.42),0 0 42px rgba(255,55,75,.2)}
+#timer.urgent .sep{color:#ff8991;text-shadow:0 0 15px rgba(255,75,90,.3)}
+#newyear-event{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(440px,calc(100vw - 32px));padding:28px 22px;text-align:center;border:1px solid rgba(255,225,170,.38);border-radius:24px;background:linear-gradient(145deg,rgba(42,35,78,.96),rgba(14,22,53,.97));box-shadow:0 20px 80px rgba(0,0,0,.55),0 0 55px rgba(255,190,105,.16);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .5s,transform .5s,visibility .5s}
+#newyear-event.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+#newyear-event .event-kicker{color:#ffe1a6;font-size:12px;letter-spacing:.22em;font-weight:700}
+#newyear-event h1{margin:12px 0 8px;font-size:clamp(25px,7vw,38px);color:#fff1cc}
+#newyear-event p{margin:0;color:#d8def5;font-size:14px;line-height:1.7}
+#newyear-event .event-sparkle{font-size:34px;margin-bottom:8px}
 </style>
 </head>
 <body>
+<div id="newyear-event" role="status" aria-live="polite"><div class="event-sparkle">🎆 ✨ 🎉</div><div class="event-kicker">HAPPY NEW YEAR</div><h1>2027년 새해가 밝았어요!</h1><p>새해 복 많이 받으세요.<br>2027년에도 좋은 일만 가득하길 바랍니다 🌙</p></div>
 <div class="moon" aria-hidden="true"></div>
 <div class="cityscape" aria-hidden="true">
 <svg viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -156,7 +165,11 @@ button:active{transform:scale(.97)}
 const target=new Date('2027-01-01T00:00:00+09:00').getTime();
 const fields={days:document.getElementById('days'),hours:document.getElementById('hours'),minutes:document.getElementById('minutes'),seconds:document.getElementById('seconds'),millis:document.getElementById('millis')};
 function update(){
- let t=Math.max(0,target-Date.now());
+ const remaining=target-Date.now();
+ document.getElementById('timer').classList.toggle('urgent',remaining<=86400000);
+ const koreaDate=new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);
+ document.getElementById('newyear-event').classList.toggle('show',koreaDate==='2027-01-01');
+ let t=Math.max(0,remaining);
  const d=Math.floor(t/86400000);t%=86400000;
  const h=Math.floor(t/3600000);t%=3600000;
  const m=Math.floor(t/60000);t%=60000;
