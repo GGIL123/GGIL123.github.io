@@ -63,6 +63,14 @@ button:active{transform:scale(.97)}
 }
 #timer.urgent .value{color:#ff646f;text-shadow:0 0 18px rgba(255,75,90,.42),0 0 42px rgba(255,55,75,.2)}
 #timer.urgent .sep{color:#ff8991;text-shadow:0 0 15px rgba(255,75,90,.3)}
+#newyear-event{overflow:hidden}
+#newyear-event.show{animation:event-arrive .85s cubic-bezier(.2,.85,.25,1) both}
+#newyear-event .event-sparkle{font-size:clamp(30px,8vw,42px);margin-bottom:12px;letter-spacing:.12em;animation:sparkle-float 2.4s ease-in-out infinite}
+#newyear-event h1{margin:0;font-size:clamp(30px,8vw,46px);font-weight:800;letter-spacing:-.045em;background:linear-gradient(100deg,#fff4cf 5%,#ffd98c 35%,#fff 52%,#ffc8dc 72%,#fff0c5 95%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px rgba(255,211,140,.16);animation:title-shimmer 4s linear infinite}
+@keyframes event-arrive{0%{opacity:0;transform:translate(-50%,-44%) scale(.82);filter:blur(8px)}65%{opacity:1;transform:translate(-50%,-52%) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes sparkle-float{0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 5px rgba(255,218,150,.35))}50%{transform:translateY(-7px) scale(1.08);filter:drop-shadow(0 0 13px rgba(255,218,150,.75))}}
+@keyframes title-shimmer{to{background-position:220% center}}
+@media(prefers-reduced-motion:reduce){#newyear-event.show,.event-sparkle,#newyear-event h1{animation:none}}
 #newyear-event{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(440px,calc(100vw - 32px));padding:28px 22px;text-align:center;border:1px solid rgba(255,225,170,.38);border-radius:24px;background:linear-gradient(145deg,rgba(42,35,78,.96),rgba(14,22,53,.97));box-shadow:0 20px 80px rgba(0,0,0,.55),0 0 55px rgba(255,190,105,.16);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .5s,transform .5s,visibility .5s}
 #newyear-event.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
 #newyear-event .event-kicker{color:#ffe1a6;font-size:12px;letter-spacing:.22em;font-weight:700}
@@ -72,7 +80,7 @@ button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
-<div id="newyear-event" role="status" aria-live="polite"><h1>Happy Newyear</h1></div>
+<div id="newyear-event" role="status" aria-live="polite"><div class="event-sparkle">🎆 ✨ 🎉</div><h1>Happy Newyear</h1></div>
 <div class="moon" aria-hidden="true"></div>
 <div class="cityscape" aria-hidden="true">
 <svg viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
