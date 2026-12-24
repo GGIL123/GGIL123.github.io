@@ -10,17 +10,28 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
 #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-#timer{font-size:clamp(25px,7.2vw,76px);font-weight:500;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.actions{display:flex;gap:10px;margin-top:34px}
-button{background:transparent;color:#fff;border:1px solid #555;border-radius:999px;padding:10px 16px;font-size:13px}
-button:active{background:#222}
-#visits{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#777;font-size:11px}
+#timer{width:min(100%,760px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,2vw,18px);align-items:start}
+.unit{min-width:0;text-align:center;padding:clamp(10px,2.2vw,19px) 2px 13px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 8px 30px rgba(0,0,0,.35);backdrop-filter:blur(5px)}
+.value{display:block;font-size:clamp(20px,6.5vw,66px);font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.12;text-shadow:0 0 22px rgba(255,255,255,.13);white-space:nowrap}
+.label{display:block;margin-top:9px;color:#999;font-size:clamp(9px,2.3vw,12px);font-weight:500;letter-spacing:.12em}
+.actions{display:flex;gap:10px;margin-top:30px}
+button{background:rgba(255,255,255,.045);color:#eee;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:11px 18px;font-size:13px;letter-spacing:.02em;transition:background .2s,border-color .2s,transform .2s}
+button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.48)}
+button:active{transform:scale(.97)}
+#visits{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#777;font-size:11px;letter-spacing:.04em}
+@media(max-width:360px){.unit{border-radius:9px;padding-top:9px;padding-bottom:10px}.label{letter-spacing:0}.actions{margin-top:22px}}
 </style>
 </head>
 <body>
 <canvas id="fireworks"></canvas>
 <main>
-<div id="timer">000:00:00:00:000</div>
+<div id="timer" aria-label="새해 카운트다운">
+ <div class="unit"><span class="value" id="days">000</span><span class="label">일</span></div>
+ <div class="unit"><span class="value" id="hours">00</span><span class="label">시간</span></div>
+ <div class="unit"><span class="value" id="minutes">00</span><span class="label">분</span></div>
+ <div class="unit"><span class="value" id="seconds">00</span><span class="label">초</span></div>
+ <div class="unit"><span class="value" id="millis">000</span><span class="label">밀리초</span></div>
+</div>
 <div class="actions">
 <button id="boom">불꽃놀이</button>
 <button id="share">카카오톡 공유</button>
@@ -30,14 +41,18 @@ button:active{background:#222}
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
 <script>
 const target=new Date('2027-01-01T00:00:00+09:00').getTime();
-const timer=document.getElementById('timer');
+const fields={days:document.getElementById('days'),hours:document.getElementById('hours'),minutes:document.getElementById('minutes'),seconds:document.getElementById('seconds'),millis:document.getElementById('millis')};
 function update(){
  let t=Math.max(0,target-Date.now());
  const d=Math.floor(t/86400000);t%=86400000;
  const h=Math.floor(t/3600000);t%=3600000;
  const m=Math.floor(t/60000);t%=60000;
  const s=Math.floor(t/1000),ms=t%1000;
- timer.textContent=String(d).padStart(3,'0')+':'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+':'+String(ms).padStart(3,'0');
+ fields.days.textContent=String(d).padStart(3,'0');
+ fields.hours.textContent=String(h).padStart(2,'0');
+ fields.minutes.textContent=String(m).padStart(2,'0');
+ fields.seconds.textContent=String(s).padStart(2,'0');
+ fields.millis.textContent=String(ms).padStart(3,'0');
 }
 update();setInterval(update,30);
 fetch('https://api.counterapi.dev/v1/ggil123-newyear-festival-2027/visits/up')
@@ -56,7 +71,7 @@ function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=inn
 addEventListener('resize',resize);resize();
 function burst(x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55){
  const hue=Math.random()*360;
- for(let i=0;i<75;i++){const a=Math.PI*2*i/75, speed=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*35,max:90,hue});}
+ for(let i=0;i<75;i++){const a=Math.PI*2*i/75,speed=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*35,max:90,hue});}
 }
 function frame(){
  ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(0,0,innerWidth,innerHeight);
