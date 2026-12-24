@@ -34,7 +34,7 @@ main{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:c
 button{min-width:116px;padding:12px 19px;border:1px solid rgba(255,255,255,.19);border-radius:999px;background:rgba(255,255,255,.075);color:#f4f5ff;font-size:13px;font-weight:500;letter-spacing:.025em;transition:background .2s,border-color .2s,transform .2s}
 button:hover{background:rgba(255,255,255,.13);border-color:rgba(177,190,255,.55);box-shadow:0 0 22px rgba(108,130,255,.13)}
 button:active{transform:scale(.97)}
-#visits{position:fixed;z-index:4;bottom:17px;left:50%;transform:translateX(-50%);padding:7px 13px;border:1px solid rgba(255,255,255,.10);border-radius:999px;background:rgba(12,18,43,.62);backdrop-filter:blur(10px);text-align:center;color:#c3c9df;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+#visits{position:fixed;z-index:4;left:18px;bottom:calc(86px + env(safe-area-inset-bottom));transform:none;padding:12px 18px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:linear-gradient(135deg,rgba(20,28,62,.88),rgba(48,43,91,.72));box-shadow:0 8px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(12px);text-align:left;color:#fff;font-size:clamp(16px,4.5vw,21px);font-weight:650;letter-spacing:.02em;white-space:nowrap}
 @media(max-width:420px){
  main{padding:12px}
  .countdown{padding:19px 7px 19px;border-radius:16px}
