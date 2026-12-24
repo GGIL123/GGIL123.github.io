@@ -77,10 +77,33 @@ button:active{transform:scale(.97)}
 #newyear-event h1{margin:12px 0 8px;font-size:clamp(25px,7vw,38px);color:#fff1cc}
 #newyear-event p{margin:0;color:#d8def5;font-size:14px;line-height:1.7}
 #newyear-event .event-sparkle{font-size:34px;margin-bottom:8px}
+
+#event-summary[hidden],#event-greeting[hidden]{display:none!important}
+#newyear-event:has(#event-summary:not([hidden])){width:min(510px,calc(100vw - 28px));padding:clamp(22px,5vw,34px) clamp(16px,4vw,26px)}
+#event-summary .event-kicker{color:#ffe1a6;font-size:11px;letter-spacing:.24em;font-weight:700}
+#event-summary h1{margin:10px 0 22px;font-size:clamp(27px,7vw,39px)}
+.event-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.event-stat{min-width:0;padding:16px 7px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.075)}
+.event-stat strong{display:block;color:#fff0c9;font-size:clamp(21px,6vw,31px);font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.event-stat span{display:block;margin-top:8px;color:#c4cce5;font-size:clamp(10px,2.6vw,12px);white-space:nowrap}
+#event-summary .event-footnote{margin:18px 0 0;color:#c5cce3;font-size:12px;line-height:1.8}
+@media(max-width:370px){.event-stats{gap:5px}.event-stat{padding:13px 3px}.event-stat span{font-size:9px}}
 </style>
 </head>
 <body>
-<div id="newyear-event" role="status" aria-live="polite"><div class="event-sparkle">🎆 ✨ 🎉</div><h1>Happy Newyear</h1></div>
+<div id="newyear-event" role="status" aria-live="polite">
+ <div id="event-greeting"><div class="event-sparkle">🎆 ✨ 🎉</div><h1>Happy Newyear</h1></div>
+ <div id="event-summary" hidden>
+  <div class="event-kicker">2027 NEW YEAR</div>
+  <h1>이벤트 결산</h1>
+  <div class="event-stats">
+   <div class="event-stat"><strong id="stat-messages">—</strong><span>총 메시지</span></div>
+   <div class="event-stat"><strong id="stat-peak">—</strong><span>최대 동접자</span></div>
+   <div class="event-stat"><strong id="stat-visits">—</strong><span>누적 접속자</span></div>
+  </div>
+  <p class="event-footnote">함께해 줘서 고마워요! 🎆<br>누적 접속자는 브라우저 연결 횟수 기준이에요.</p>
+ </div>
+</div>
 <div class="moon" aria-hidden="true"></div>
 <div class="cityscape" aria-hidden="true">
 <svg viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -176,7 +199,11 @@ function update(){
  const remaining=target-Date.now();
  document.getElementById('timer').classList.toggle('urgent',remaining<=86400000);
  const koreaDate=new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10);
- document.getElementById('newyear-event').classList.toggle('show',koreaDate==='2027-01-01');
+ const showGreeting=koreaDate==='2027-01-01';
+ const showSummary=koreaDate>='2027-01-02';
+ document.getElementById('event-greeting').hidden=!showGreeting;
+ document.getElementById('event-summary').hidden=!showSummary;
+ document.getElementById('newyear-event').classList.toggle('show',showGreeting||showSummary);
  let t=Math.max(0,remaining);
  const d=Math.floor(t/86400000);t%=86400000;
  const h=Math.floor(t/3600000);t%=3600000;
@@ -198,6 +225,11 @@ let reconnectTimer=null;
 let heartbeatTimer=null;
 let manuallyClosed=false;
 
+function updateEventStats(stats){
+ document.getElementById('stat-messages').textContent=Number(stats.totalMessages||0).toLocaleString('ko-KR');
+ document.getElementById('stat-peak').textContent=Number(stats.maxConcurrent||0).toLocaleString('ko-KR')+'명';
+ document.getElementById('stat-visits').textContent=Number(stats.totalVisits||0).toLocaleString('ko-KR');
+}
 function connectPresence(){
  if(manuallyClosed)return;
  try{
@@ -222,6 +254,7 @@ function connectPresence(){
      chatStatus.textContent='실시간 공개 채팅';
     }
     if(data.type==='chat'&&data.message)addChatMessage(data.message);
+    if(data.type==='stats'&&data.stats)updateEventStats(data.stats);
     if(data.type==='error')chatStatus.textContent=data.message;
     if(data.type==='count'&&Number.isFinite(data.count)){
      onlineLabel.textContent='동접자 '+data.count.toLocaleString('ko-KR')+'명';
