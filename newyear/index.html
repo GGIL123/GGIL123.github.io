@@ -140,53 +140,55 @@ function update(){
  fields.millis.textContent=String(ms).padStart(3,'0');
 }
 update();setInterval(update,30);
-// Firebase Realtime Database 설정값을 입력하면 실시간 동접자 수가 표시됩니다.
-const firebaseConfig={
- apiKey:'YOUR_FIREBASE_API_KEY',
- authDomain:'YOUR_FIREBASE_AUTH_DOMAIN',
- databaseURL:'YOUR_FIREBASE_DATABASE_URL',
- projectId:'YOUR_FIREBASE_PROJECT_ID',
- appId:'YOUR_FIREBASE_APP_ID'
-};
+// Cloudflare Durable Objects WebSocket 실시간 동접자
 const onlineLabel=document.getElementById('visits');
-const firebaseReady=Object.values(firebaseConfig).every(v=>v&&!v.startsWith('YOUR_'));
-if(firebaseReady&&window.firebase){
+const presenceUrl='wss://ggil123-github-io.bubbledotdev.workers.dev/ws';
+let presenceSocket=null;
+let reconnectDelay=1000;
+let reconnectTimer=null;
+let heartbeatTimer=null;
+let manuallyClosed=false;
+
+function connectPresence(){
+ if(manuallyClosed)return;
  try{
-  firebase.initializeApp(firebaseConfig);
-  const auth=firebase.auth();
-  const db=firebase.database();
-  auth.signInAnonymously().then(()=>{
-   const uid=auth.currentUser.uid;
-   const ownPresence=db.ref('presence/'+uid);
-   db.ref('.info/connected').on('value',snapshot=>{
-    if(snapshot.val()!==true)return;
-    const connection=ownPresence.push();
-    connection.onDisconnect().remove()
-     .then(()=>connection.set(true))
-     .catch(error=>{console.warn('Presence setup failed:',error);onlineLabel.textContent='동접자 연결 오류';});
-   });
-   db.ref('presence').on('value',snapshot=>{
-    const users=snapshot.val()||{};
-    const count=Object.values(users).filter(connections=>
-     connections&&typeof connections==='object'&&Object.keys(connections).length>0
-    ).length;
-    onlineLabel.textContent='동접자 '+count.toLocaleString('ko-KR')+'명';
-   },error=>{
-    console.warn('Presence read failed:',error);
-    onlineLabel.textContent='동접자 연결 오류';
-   });
-  }).catch(error=>{
-   console.warn('Firebase anonymous sign-in failed:',error);
-   onlineLabel.textContent='동접자 연결 오류';
+  presenceSocket=new WebSocket(presenceUrl);
+  presenceSocket.addEventListener('open',()=>{
+   reconnectDelay=1000;
+   onlineLabel.textContent='동접자 연결 중…';
+   clearInterval(heartbeatTimer);
+   heartbeatTimer=setInterval(()=>{
+    if(presenceSocket&&presenceSocket.readyState===WebSocket.OPEN){
+     presenceSocket.send(JSON.stringify({type:'ping'}));
+    }
+   },25000);
+  });
+  presenceSocket.addEventListener('message',event=>{
+   try{
+    const data=JSON.parse(event.data);
+    if(data.type==='count'&&Number.isFinite(data.count)){
+     onlineLabel.textContent='동접자 '+data.count.toLocaleString('ko-KR')+'명';
+    }
+   }catch(error){console.warn('Presence message parse failed:',error);}
+  });
+  presenceSocket.addEventListener('error',()=>{
+   onlineLabel.textContent='동접자 연결 확인 중…';
+  });
+  presenceSocket.addEventListener('close',()=>{
+   clearInterval(heartbeatTimer);
+   onlineLabel.textContent='동접자 재연결 중…';
+   clearTimeout(reconnectTimer);
+   reconnectTimer=setTimeout(connectPresence,reconnectDelay);
+   reconnectDelay=Math.min(reconnectDelay*2,30000);
   });
  }catch(error){
-  console.warn('Firebase initialization failed:',error);
   onlineLabel.textContent='동접자 연결 오류';
+  clearTimeout(reconnectTimer);
+  reconnectTimer=setTimeout(connectPresence,reconnectDelay);
+  reconnectDelay=Math.min(reconnectDelay*2,30000);
  }
-}else{
- onlineLabel.textContent='동접자 설정 필요';
 }
-
+connectPresence();
 // 휴대폰의 기본 공유 메뉴를 열어 카카오톡 등 원하는 앱을 선택할 수 있습니다.
 document.getElementById('share').onclick=async()=>{
  const data={title:'2027 새해 카운트다운',text:'2027년 새해 카운트다운 🎆\n함께 새해를 맞이해요!',url:location.href};
