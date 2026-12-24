@@ -19,8 +19,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.42;b
 .city-window{fill:#f6dca0;opacity:.8}.city-window.cool{fill:#a9d7ed;opacity:.7}
 .city-star{fill:#fff1c7;opacity:.8}
 main{z-index:3}
+.fireworks-fab{position:fixed;z-index:5;left:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:54px;height:54px;min-width:54px;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(125,139,207,.13));box-shadow:0 8px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(12px)}
+.fireworks-fab svg{width:29px;height:29px;filter:drop-shadow(0 0 5px rgba(255,220,153,.5))}
+.fireworks-fab:active{transform:scale(.92)}
+#share{min-width:160px}
 #visits{z-index:4;padding:4px 0;color:#b4bad2;text-shadow:0 1px 5px #080d24}
-main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+main{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .countdown{width:min(100%,850px);padding:clamp(18px,4vw,34px) clamp(10px,2.5vw,24px) 25px;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 55%,rgba(132,113,207,.07));box-shadow:0 22px 90px rgba(0,0,0,.42),0 0 55px rgba(91,112,210,.10),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(14px)}
 #timer{display:flex;align-items:flex-start;justify-content:center;gap:clamp(2px,1.15vw,12px);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
 .unit{min-width:0;flex:1;text-align:center}
@@ -46,14 +50,89 @@ button:active{transform:scale(.97)}
 <body>
 <div class="moon" aria-hidden="true"></div>
 <div class="cityscape" aria-hidden="true">
-<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
- <path class="city-back" d="M0 170h70v-45h42v45h35V92h55v78h32v-34h44v34h34V72h62v98h34v-52h48v52h32V112h60v58h45v-35h38v35h40V82h65v88h35v-48h52v48h34V99h61v71h42v-38h48v38h35V74h65v96h38v-50h52v50h44v-33h40v33h42v-65h55v65h54v130H0z"/>
- <path class="city-mid" d="M0 205h35v-65h60v65h24v-34h48v34h30v-95h76v95h34v-48h53v48h31v-76h70v76h31v-38h52v38h38v-105h75v105h33v-53h55v53h30v-82h74v82h33v-40h52v40h31v-112h82v112h32v-58h54v58h31v-78h77v78h34v-45h53v45h34v-91h74v91h28v95H0z"/>
- <path class="city-front" d="M0 235h45v-48h64v48h30v-28h56v28h30v-66h78v66h29v-38h58v38h30v-56h78v56h28v-27h56v27h35v-72h82v72h28v-43h57v43h34v-59h79v59h31v-32h57v32h34v-78h82v78h31v-42h58v42h30v-62h79v62h35v-35h58v35h32v65H0z"/>
- <g class="city-window"><path d="M61 205h9v13h-9zm22 0h9v13h-9zm105-8h10v15h-10zm23 0h10v15h-10zm74 2h10v15h-10zm22 0h10v15h-10zm70 7h10v13h-10zm24 0h10v13h-10zm85-20h10v14h-10zm23 0h10v14h-10zm111 0h10v14h-10zm24 0h10v14h-10zm77 6h10v14h-10zm24 0h10v14h-10zm84-13h10v14h-10zm24 0h10v14h-10zm85 10h10v14h-10zm24 0h10v14h-10zm83-6h10v14h-10zm24 0h10v14h-10zm78 15h10v14h-10zm24 0h10v14h-10z"/></g>
- <g class="city-window cool"><path d="M151 218h9v12h-9zm24 0h9v12h-9zm176-9h9v12h-9zm24 0h9v12h-9zm140 7h9v12h-9zm24 0h9v12h-9zm164-7h9v12h-9zm24 0h9v12h-9zm166 8h9v12h-9zm24 0h9v12h-9zm165-10h9v12h-9zm24 0h9v12h-9z"/></g>
- <g class="city-star"><circle cx="115" cy="105" r="2"/><circle cx="290" cy="58" r="2"/><circle cx="525" cy="83" r="2"/><circle cx="790" cy="52" r="2"/><circle cx="1040" cy="90" r="2"/><circle cx="1305" cy="56" r="2"/></g>
- <path d="M0 282q170-18 340 0t340 0 340 0 420 0v18H0z" fill="#111832"/>
+<svg viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+ <path d="M0 258Q145 190 285 245T570 238T855 220T1150 238T1440 225V300H0Z" fill="#20294b"/>
+ <path d="M0 278Q210 225 400 270T790 258T1120 265T1440 250V300H0Z" fill="#293456"/>
+ <!-- 왼쪽 낮은 집 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M12 213L88 157L164 213Z" fill="#566287"/>
+  <rect x="22" y="210" width="132" height="90" rx="3" fill="#39486c"/>
+  <path d="M34 211V202L52 189V211M124 211V195L140 207V211" fill="#657093"/>
+  <rect x="39" y="229" width="25" height="27" rx="2" fill="#f4d99b"/><path d="M51.5 229V256M39 242.5H64" stroke="#9c855f" stroke-width="2"/>
+  <rect x="111" y="229" width="25" height="27" rx="2" fill="#f4d99b"/><path d="M123.5 229V256M111 242.5H136" stroke="#9c855f" stroke-width="2"/>
+  <rect x="76" y="258" width="25" height="42" rx="2" fill="#222c4d"/>
+  <circle cx="95" cy="280" r="1.8" fill="#f4d99b" stroke="none"/>
+ </g>
+ <!-- 왼쪽 아파트 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <rect x="177" y="151" width="137" height="149" rx="3" fill="#465174"/>
+  <path d="M169 153H322L309 137H183Z" fill="#687395"/>
+  <rect x="193" y="173" width="21" height="24" rx="2" fill="#f4d99b"/><rect x="236" y="173" width="21" height="24" rx="2" fill="#b4d5e8"/><rect x="279" y="173" width="21" height="24" rx="2" fill="#f4d99b"/>
+  <rect x="193" y="214" width="21" height="24" rx="2" fill="#b4d5e8"/><rect x="236" y="214" width="21" height="24" rx="2" fill="#f4d99b"/><rect x="279" y="214" width="21" height="24" rx="2" fill="#f4d99b"/>
+  <rect x="232" y="260" width="29" height="40" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 작은 가게 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M337 218L389 181L441 218Z" fill="#806b83"/>
+  <rect x="345" y="216" width="88" height="84" rx="3" fill="#52627b"/>
+  <path d="M339 218H439" stroke="#e4c99b" stroke-width="8"/>
+  <rect x="357" y="234" width="22" height="24" rx="2" fill="#f4d99b"/><rect x="397" y="234" width="22" height="24" rx="2" fill="#b4d5e8"/>
+  <rect x="382" y="264" width="22" height="36" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 중앙의 시계탑 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M463 169L535 119L607 169Z" fill="#69769a"/>
+  <rect x="474" y="166" width="122" height="134" rx="3" fill="#465477"/>
+  <rect x="516" y="91" width="38" height="48" fill="#56658b"/>
+  <path d="M509 93L535 61L561 93Z" fill="#8b7690"/>
+  <circle cx="535" cy="113" r="13" fill="#f2e6c4" stroke="#263354" stroke-width="3"/>
+  <path d="M535 104V113L542 117" stroke="#6d6b72" stroke-width="2" fill="none"/>
+  <rect x="491" y="185" width="22" height="27" rx="2" fill="#f4d99b"/><rect x="557" y="185" width="22" height="27" rx="2" fill="#b4d5e8"/>
+  <rect x="491" y="229" width="22" height="27" rx="2" fill="#b4d5e8"/><rect x="557" y="229" width="22" height="27" rx="2" fill="#f4d99b"/>
+  <rect x="523" y="261" width="25" height="39" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 둥근 지붕의 파란 집 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M630 190Q700 107 770 190Z" fill="#60739a"/>
+  <rect x="641" y="185" width="118" height="115" rx="4" fill="#405979"/>
+  <rect x="656" y="207" width="24" height="27" rx="3" fill="#f4d99b"/><rect x="720" y="207" width="24" height="27" rx="3" fill="#f4d99b"/>
+  <rect x="656" y="249" width="24" height="27" rx="3" fill="#b4d5e8"/><rect x="720" y="249" width="24" height="27" rx="3" fill="#b4d5e8"/>
+  <rect x="690" y="259" width="22" height="41" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 오른쪽 긴 아파트 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <rect x="798" y="157" width="147" height="143" rx="3" fill="#4c557a"/>
+  <path d="M790 159H953L940 143H803Z" fill="#77809e"/>
+  <rect x="814" y="178" width="22" height="25" rx="2" fill="#f4d99b"/><rect x="861" y="178" width="22" height="25" rx="2" fill="#b4d5e8"/><rect x="908" y="178" width="22" height="25" rx="2" fill="#f4d99b"/>
+  <rect x="814" y="220" width="22" height="25" rx="2" fill="#b4d5e8"/><rect x="861" y="220" width="22" height="25" rx="2" fill="#f4d99b"/><rect x="908" y="220" width="22" height="25" rx="2" fill="#f4d99b"/>
+  <rect x="858" y="261" width="28" height="39" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 오른쪽 가정집 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M967 207L1034 153L1101 207Z" fill="#8a7182"/>
+  <rect x="977" y="204" width="114" height="96" rx="3" fill="#59617e"/>
+  <rect x="992" y="224" width="24" height="26" rx="2" fill="#f4d99b"/><rect x="1052" y="224" width="24" height="26" rx="2" fill="#b4d5e8"/>
+  <rect x="1021" y="259" width="26" height="41" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 오른쪽 작은 타워 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M1120 164L1179 119L1238 164Z" fill="#687493"/>
+  <rect x="1129" y="161" width="100" height="139" rx="3" fill="#404d72"/>
+  <rect x="1167" y="91" width="25" height="45" fill="#58688d"/>
+  <path d="M1160 93L1179 66L1199 93Z" fill="#927d91"/>
+  <circle cx="1179" cy="149" r="9" fill="#f2e6c4" stroke="#263354"/>
+  <rect x="1143" y="181" width="18" height="24" rx="2" fill="#f4d99b"/><rect x="1197" y="181" width="18" height="24" rx="2" fill="#b4d5e8"/>
+  <rect x="1143" y="222" width="18" height="24" rx="2" fill="#b4d5e8"/><rect x="1197" y="222" width="18" height="24" rx="2" fill="#f4d99b"/>
+  <rect x="1167" y="261" width="24" height="39" rx="2" fill="#222c4d"/>
+ </g>
+ <!-- 맨 오른쪽 낮은 집 -->
+ <g stroke="#17203e" stroke-width="3" stroke-linejoin="round">
+  <path d="M1250 220L1345 169L1440 220Z" fill="#69718f"/>
+  <rect x="1261" y="216" width="168" height="84" rx="3" fill="#3b4b70"/>
+  <rect x="1280" y="235" width="25" height="25" rx="2" fill="#f4d99b"/><rect x="1328" y="235" width="25" height="25" rx="2" fill="#b4d5e8"/><rect x="1376" y="235" width="25" height="25" rx="2" fill="#f4d99b"/>
+  <rect x="1333" y="263" width="27" height="37" rx="2" fill="#222c4d"/>
+ </g>
+ <path d="M0 292Q180 283 360 292T720 292T1080 292T1440 292V300H0Z" fill="#151e3a"/>
 </svg>
 </div>
 <canvas id="fireworks"></canvas>
@@ -72,10 +151,18 @@ button:active{transform:scale(.97)}
  </div>
 </div>
 <div class="actions">
-<button id="boom">불꽃놀이</button>
 <button id="share">카카오톡 공유</button>
 </div>
 </main>
+<button id="boom" class="fireworks-fab" aria-label="불꽃놀이" title="불꽃놀이">
+ <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke-linecap="round" stroke-width="2.2">
+   <path d="M16 3v6M16 23v6M3 16h6M23 16h6M6.8 6.8l4.2 4.2M21 21l4.2 4.2M25.2 6.8L21 11M11 21l-4.2 4.2" stroke="#ffe4a6"/>
+   <path d="M16 11.5l1.5 3 3.3 1.5-3.3 1.5-1.5 3-1.5-3-3.3-1.5 3.3-1.5z" fill="#fff0c9" stroke="#fff0c9"/>
+   <path d="M25 3v3M23.5 4.5h3M6 24v3M4.5 25.5h3" stroke="#b9d9ff"/>
+  </g>
+ </svg>
+</button>
 <div id="visits"></div>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
 <script>
@@ -98,11 +185,30 @@ fetch('https://api.counterapi.dev/v1/ggil123-newyear-festival-2027/visits/up')
  .then(r=>{if(!r.ok)throw Error();return r.json()})
  .then(x=>document.getElementById('visits').textContent='방문 '+Number(x.count).toLocaleString('ko-KR'))
  .catch(()=>{});
-document.getElementById('share').onclick=()=>{
- const key='YOUR_KAKAO_JAVASCRIPT_KEY';
- if(!window.Kakao||key==='YOUR_KAKAO_JAVASCRIPT_KEY'){alert('카카오 JavaScript 키 설정이 필요합니다.');return;}
- if(!Kakao.isInitialized())Kakao.init(key);
- Kakao.Share.sendDefault({objectType:'text',text:'2027 새해 카운트다운 🎆',link:{mobileWebUrl:location.href,webUrl:location.href}});
+const KAKAO_JS_KEY='YOUR_KAKAO_JAVASCRIPT_KEY';
+document.getElementById('share').onclick=async()=>{
+ const data={title:'2027 새해 카운트다운',text:'2027년 새해 카운트다운 🎆\n함께 새해를 맞이해요!',url:location.href};
+ // 실제 카카오 키가 설정된 경우에는 카카오 SDK 공유를 사용한다.
+ if(KAKAO_JS_KEY!=='YOUR_KAKAO_JAVASCRIPT_KEY'&&window.Kakao){
+  try{
+   if(!Kakao.isInitialized())Kakao.init(KAKAO_JS_KEY);
+   Kakao.Share.sendDefault({objectType:'text',text:data.text,link:{mobileWebUrl:data.url,webUrl:data.url}});
+   return;
+  }catch(e){console.warn('Kakao share failed:',e);}
+ }
+ // 키가 아직 없어도 휴대폰의 공유 메뉴에서 카카오톡을 선택할 수 있게 한다.
+ if(navigator.share){
+  try{await navigator.share(data);return;}
+  catch(e){if(e.name==='AbortError')return;console.warn('Native share failed:',e);}
+ }
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(data.url);
+   alert('사이트 주소를 복사했어! 카카오톡 채팅방에 붙여넣어 공유해 줘.');
+  }else{
+   window.prompt('아래 주소를 복사해서 카카오톡으로 공유해 줘.',data.url);
+  }
+ }catch(e){window.prompt('아래 주소를 복사해서 카카오톡으로 공유해 줘.',data.url);}
 };
 const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
 let w=0,h=0,particles=[];
