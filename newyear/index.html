@@ -35,6 +35,23 @@ button{min-width:116px;padding:12px 19px;border:1px solid rgba(255,255,255,.19);
 button:hover{background:rgba(255,255,255,.13);border-color:rgba(177,190,255,.55);box-shadow:0 0 22px rgba(108,130,255,.13)}
 button:active{transform:scale(.97)}
 #visits{position:fixed;z-index:4;left:18px;top:calc(18px + env(safe-area-inset-top));bottom:auto;transform:none;padding:12px 18px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:linear-gradient(135deg,rgba(20,28,62,.88),rgba(48,43,91,.72));box-shadow:0 8px 28px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(12px);text-align:left;color:#fff;font-size:clamp(16px,4.5vw,21px);font-weight:650;letter-spacing:.02em;white-space:nowrap}
+#chat-launch{position:fixed;z-index:8;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;min-width:58px;padding:0;border-radius:50%;font-size:23px;background:linear-gradient(145deg,rgba(105,125,220,.9),rgba(77,66,150,.92));box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#chat-panel{position:fixed;z-index:9;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 28px));height:min(490px,65vh);display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(13,19,47,.96);box-shadow:0 18px 55px rgba(0,0,0,.48);backdrop-filter:blur(18px)}
+#chat-panel.open{display:flex}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700}
+#chat-close{min-width:34px;padding:5px 10px}
+#chat-status{font-size:11px;color:#aeb9dc;font-weight:400}
+#chat-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.chat-msg{padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.075);overflow-wrap:anywhere}
+.chat-meta{display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:11px;color:#b9c6ed}
+.chat-body{font-size:13px;line-height:1.45;color:#fff;white-space:pre-wrap}
+#chat-form{padding:10px;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:1fr auto;gap:7px}
+#chat-nick,#chat-input{min-width:0;width:100%;padding:10px 11px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;outline:none}
+#chat-nick{grid-column:1/-1}
+#chat-input::placeholder,#chat-nick::placeholder{color:#9ca8ca}
+#chat-send{min-width:62px;padding:9px 13px}
+#chat-note{padding:0 12px 8px;color:#9ba7c8;font-size:10px}
+@media(max-width:420px){#chat-panel{right:10px;width:calc(100vw - 20px);height:min(470px,68vh)}#chat-launch{right:14px}}
 @media(max-width:420px){
  main{padding:12px}
  .countdown{padding:19px 7px 19px;border-radius:16px}
@@ -121,6 +138,17 @@ button:active{transform:scale(.97)}
  </svg>
 </button>
 <div id="visits"></div>
+<button id="chat-launch" aria-label="채팅 열기" title="채팅">💬</button>
+<section id="chat-panel" aria-label="새해 광장 채팅">
+ <div class="chat-head"><div>🌙 새해 광장 <div id="chat-status">연결 중…</div></div><button id="chat-close" aria-label="채팅 닫기">×</button></div>
+ <div id="chat-messages" aria-live="polite"></div>
+ <form id="chat-form">
+  <input id="chat-nick" maxlength="16" placeholder="닉네임 (비우면 익명)" autocomplete="nickname">
+  <input id="chat-input" maxlength="300" placeholder="메시지를 입력해 줘…" autocomplete="off">
+  <button id="chat-send" type="submit">전송</button>
+ </form>
+ <div id="chat-note">공개 채팅 · 개인정보나 연락처는 공유하지 마세요.</div>
+</section>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
@@ -166,6 +194,14 @@ function connectPresence(){
   presenceSocket.addEventListener('message',event=>{
    try{
     const data=JSON.parse(event.data);
+    if(data.type==='history'&&Array.isArray(data.messages)){
+     chatMessages.replaceChildren();
+     data.messages.forEach(addChatMessage);
+     chatHistoryLoaded=true;
+     chatStatus.textContent='실시간 공개 채팅';
+    }
+    if(data.type==='chat'&&data.message)addChatMessage(data.message);
+    if(data.type==='error')chatStatus.textContent=data.message;
     if(data.type==='count'&&Number.isFinite(data.count)){
      onlineLabel.textContent='동접자 '+data.count.toLocaleString('ko-KR')+'명';
     }
@@ -189,6 +225,38 @@ function connectPresence(){
  }
 }
 connectPresence();
+const chatPanel=document.getElementById('chat-panel');
+const chatMessages=document.getElementById('chat-messages');
+const chatStatus=document.getElementById('chat-status');
+const chatForm=document.getElementById('chat-form');
+const chatInput=document.getElementById('chat-input');
+const chatNick=document.getElementById('chat-nick');
+document.getElementById('chat-launch').onclick=()=>{chatPanel.classList.add('open');chatInput.focus();};
+document.getElementById('chat-close').onclick=()=>chatPanel.classList.remove('open');
+let chatHistoryLoaded=false;
+function addChatMessage(item){
+ const row=document.createElement('div');row.className='chat-msg';
+ const meta=document.createElement('div');meta.className='chat-meta';
+ const name=document.createElement('strong');name.textContent=item.nickname||'익명';
+ const time=document.createElement('span');time.textContent=new Date(item.time).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+ const body=document.createElement('div');body.className='chat-body';body.textContent=item.message||'';
+ meta.append(name,time);row.append(meta,body);chatMessages.append(row);
+ while(chatMessages.children.length>60)chatMessages.firstElementChild.remove();
+ chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+function sendChat(data){
+ if(presenceSocket&&presenceSocket.readyState===WebSocket.OPEN)presenceSocket.send(JSON.stringify(data));
+}
+chatForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const message=chatInput.value.trim();
+ if(!message)return;
+ if(!presenceSocket||presenceSocket.readyState!==WebSocket.OPEN){chatStatus.textContent='서버 연결 중…';return;}
+ sendChat({type:'chat',nickname:chatNick.value.trim()||'익명',message});
+ chatInput.value='';
+ chatInput.focus();
+});
+
 // 휴대폰의 기본 공유 메뉴를 열어 카카오톡 등 원하는 앱을 선택할 수 있습니다.
 document.getElementById('share').onclick=async()=>{
  const data={title:'2027 새해 카운트다운',text:'2027년 새해 카운트다운 🎆\n함께 새해를 맞이해요!',url:location.href};
