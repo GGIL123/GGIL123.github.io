@@ -189,7 +189,7 @@ if(firebaseReady&&window.firebase){
 
 // 휴대폰의 기본 공유 메뉴를 열어 카카오톡 등 원하는 앱을 선택할 수 있습니다.
 document.getElementById('share').onclick=async()=>{
- const data={title:'2027 새해 카운트다운',text:'2027년 새해 카운트다운 🎆\\n함께 새해를 맞이해요!',url:location.href};
+ const data={title:'2027 새해 카운트다운',text:'2027년 새해 카운트다운 🎆\n함께 새해를 맞이해요!',url:location.href};
  if(navigator.share){
   try{await navigator.share(data);return;}
   catch(error){
