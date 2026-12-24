@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 const ALLOWED_ORIGIN = "https://ggil123.github.io";
+const STATS_END = new Date("2027-01-03T00:00:00+09:00").getTime();
 
 export default {
   async fetch(request, env) {
@@ -27,9 +28,11 @@ export class PresenceRoom extends DurableObject {
     this.ctx.acceptWebSocket(server);
     const history = await this.ctx.storage.get("chatMessages") || [];
     const stats = await this.getStats();
-    stats.totalVisits += 1;
-    stats.maxConcurrent = Math.max(stats.maxConcurrent, this.ctx.getWebSockets().length);
-    await this.ctx.storage.put("siteStats", stats);
+    if (Date.now() < STATS_END) {
+      stats.totalVisits += 1;
+      stats.maxConcurrent = Math.max(stats.maxConcurrent, this.ctx.getWebSockets().length);
+      await this.ctx.storage.put("siteStats", stats);
+    }
     server.send(JSON.stringify({ type: "history", messages: history }));
     server.send(JSON.stringify({ type: "stats", stats }));
     this.broadcastCount();
@@ -58,8 +61,10 @@ export class PresenceRoom extends DurableObject {
     this.lastSent.set(ws, now);
     const item = { nickname, message: messageText, time: now };
     const stats = await this.getStats();
-    stats.totalMessages += 1;
-    await this.ctx.storage.put("siteStats", stats);
+    if (Date.now() < STATS_END) {
+      stats.totalMessages += 1;
+      await this.ctx.storage.put("siteStats", stats);
+    }
     const history = await this.ctx.storage.get("chatMessages") || [];
     history.push(item);
     const recent = history.slice(-60);
