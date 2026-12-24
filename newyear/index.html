@@ -10,7 +10,16 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d24;color:#fff;font-family:Inter,Pretendard,Arial,system-ui,sans-serif}
 body{background:radial-gradient(ellipse at 50% 105%,rgba(104,54,151,.48),transparent 52%),radial-gradient(ellipse at 12% 18%,rgba(38,91,157,.38),transparent 42%),radial-gradient(ellipse at 88% 28%,rgba(121,49,113,.28),transparent 38%),linear-gradient(145deg,#080d24 0%,#101633 48%,#090b20 100%);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(1px 1px at 8% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 21% 72%,#dce8ff 98%,transparent),radial-gradient(1px 1px at 36% 28%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 54% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 67% 67%,#dce8ff 98%,transparent),radial-gradient(1px 1px at 82% 38%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 93% 81%,#fff 98%,transparent);background-size:370px 310px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
-#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.moon{position:fixed;z-index:0;top:8%;right:13%;width:clamp(54px,8vw,94px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffde9,#f5e9b8 58%,#d8c58d);box-shadow:0 0 22px rgba(255,238,181,.42),0 0 70px rgba(255,232,164,.18)}
+.moon:after{content:"";position:absolute;width:88%;height:88%;top:-9%;right:-25%;border-radius:50%;background:#11152f}
+.cityscape{position:fixed;z-index:1;left:0;right:0;bottom:0;width:100%;height:clamp(150px,27vh,270px);pointer-events:none;filter:drop-shadow(0 -8px 25px rgba(17,22,56,.18))}
+.cityscape svg{display:block;width:100%;height:100%;overflow:visible}
+.city-back{fill:#22294c;opacity:.75}.city-mid{fill:#30385f;opacity:.94}.city-front{fill:#171f40}
+.city-window{fill:#f6dca0;opacity:.8}.city-window.cool{fill:#a9d7ed;opacity:.7}
+.city-star{fill:#fff1c7;opacity:.8}
+main{z-index:2}
+#visits{z-index:4;padding:4px 0;color:#b4bad2;text-shadow:0 1px 5px #080d24}
 main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .countdown{width:min(100%,850px);padding:clamp(18px,4vw,34px) clamp(10px,2.5vw,24px) 25px;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 55%,rgba(132,113,207,.07));box-shadow:0 22px 90px rgba(0,0,0,.42),0 0 55px rgba(91,112,210,.10),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(14px)}
 #timer{display:flex;align-items:flex-start;justify-content:center;gap:clamp(2px,1.15vw,12px);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -35,6 +44,18 @@ button:active{transform:scale(.97)}
 </style>
 </head>
 <body>
+<div class="moon" aria-hidden="true"></div>
+<div class="cityscape" aria-hidden="true">
+<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+ <path class="city-back" d="M0 170h70v-45h42v45h35V92h55v78h32v-34h44v34h34V72h62v98h34v-52h48v52h32V112h60v58h45v-35h38v35h40V82h65v88h35v-48h52v48h34V99h61v71h42v-38h48v38h35V74h65v96h38v-50h52v50h44v-33h40v33h42v-65h55v65h54v130H0z"/>
+ <path class="city-mid" d="M0 205h35v-65h60v65h24v-34h48v34h30v-95h76v95h34v-48h53v48h31v-76h70v76h31v-38h52v38h38v-105h75v105h33v-53h55v53h30v-82h74v82h33v-40h52v40h31v-112h82v112h32v-58h54v58h31v-78h77v78h34v-45h53v45h34v-91h74v91h28v95H0z"/>
+ <path class="city-front" d="M0 235h45v-48h64v48h30v-28h56v28h30v-66h78v66h29v-38h58v38h30v-56h78v56h28v-27h56v27h35v-72h82v72h28v-43h57v43h34v-59h79v59h31v-32h57v32h34v-78h82v78h31v-42h58v42h30v-62h79v62h35v-35h58v35h32v65H0z"/>
+ <g class="city-window"><path d="M61 205h9v13h-9zm22 0h9v13h-9zm105-8h10v15h-10zm23 0h10v15h-10zm74 2h10v15h-10zm22 0h10v15h-10zm70 7h10v13h-10zm24 0h10v13h-10zm85-20h10v14h-10zm23 0h10v14h-10zm111 0h10v14h-10zm24 0h10v14h-10zm77 6h10v14h-10zm24 0h10v14h-10zm84-13h10v14h-10zm24 0h10v14h-10zm85 10h10v14h-10zm24 0h10v14h-10zm83-6h10v14h-10zm24 0h10v14h-10zm78 15h10v14h-10zm24 0h10v14h-10z"/></g>
+ <g class="city-window cool"><path d="M151 218h9v12h-9zm24 0h9v12h-9zm176-9h9v12h-9zm24 0h9v12h-9zm140 7h9v12h-9zm24 0h9v12h-9zm164-7h9v12h-9zm24 0h9v12h-9zm166 8h9v12h-9zm24 0h9v12h-9zm165-10h9v12h-9zm24 0h9v12h-9z"/></g>
+ <g class="city-star"><circle cx="115" cy="105" r="2"/><circle cx="290" cy="58" r="2"/><circle cx="525" cy="83" r="2"/><circle cx="790" cy="52" r="2"/><circle cx="1040" cy="90" r="2"/><circle cx="1305" cy="56" r="2"/></g>
+ <path d="M0 282q170-18 340 0t340 0 340 0 420 0v18H0z" fill="#111832"/>
+</svg>
+</div>
 <canvas id="fireworks"></canvas>
 <main>
 <div class="countdown">
