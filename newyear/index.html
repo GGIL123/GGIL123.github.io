@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>2027</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#timer{font-size:clamp(25px,7.2vw,76px);font-weight:500;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.actions{display:flex;gap:10px;margin-top:34px}
+button{background:transparent;color:#fff;border:1px solid #555;border-radius:999px;padding:10px 16px;font-size:13px}
+button:active{background:#222}
+#visits{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#777;font-size:11px}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main>
+<div id="timer">000:00:00:00:000</div>
+<div class="actions">
+<button id="boom">불꽃놀이</button>
+<button id="share">카카오톡 공유</button>
+</div>
+</main>
+<div id="visits"></div>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script>
+<script>
+const target=new Date('2027-01-01T00:00:00+09:00').getTime();
+const timer=document.getElementById('timer');
+function update(){
+ let t=Math.max(0,target-Date.now());
+ const d=Math.floor(t/86400000);t%=86400000;
+ const h=Math.floor(t/3600000);t%=3600000;
+ const m=Math.floor(t/60000);t%=60000;
+ const s=Math.floor(t/1000),ms=t%1000;
+ timer.textContent=String(d).padStart(3,'0')+':'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+':'+String(ms).padStart(3,'0');
+}
+update();setInterval(update,30);
+fetch('https://api.counterapi.dev/v1/ggil123-newyear-festival-2027/visits/up')
+ .then(r=>{if(!r.ok)throw Error();return r.json()})
+ .then(x=>document.getElementById('visits').textContent='방문 '+Number(x.count).toLocaleString('ko-KR'))
+ .catch(()=>{});
+document.getElementById('share').onclick=()=>{
+ const key='YOUR_KAKAO_JAVASCRIPT_KEY';
+ if(!window.Kakao||key==='YOUR_KAKAO_JAVASCRIPT_KEY'){alert('카카오 JavaScript 키 설정이 필요합니다.');return;}
+ if(!Kakao.isInitialized())Kakao.init(key);
+ Kakao.Share.sendDefault({objectType:'text',text:'2027 새해 카운트다운 🎆',link:{mobileWebUrl:location.href,webUrl:location.href}});
+};
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let w=0,h=0,particles=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+addEventListener('resize',resize);resize();
+function burst(x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55){
+ const hue=Math.random()*360;
+ for(let i=0;i<75;i++){const a=Math.PI*2*i/75, speed=1.2+Math.random()*4.2;particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*35,max:90,hue});}
+}
+function frame(){
+ ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(0,0,innerWidth,innerHeight);
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.vy*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 100% 70%)';ctx.fillRect(p.x,p.y,2,2);}
+ ctx.globalAlpha=1;requestAnimationFrame(frame);
+}
+frame();
+document.getElementById('boom').onclick=()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4));
+setInterval(()=>{if(Math.random()<.65)burst();},850);
+</script>
+</body>
+</html>
