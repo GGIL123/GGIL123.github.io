@@ -52,7 +52,8 @@ export class PresenceRoom extends DurableObject {
   }
   const pair=new WebSocketPair(),[client,server]=Object.values(pair),now=Date.now();
   const ip=request.headers.get("CF-Connecting-IP")||"unavailable";
-  server.serializeAttachment({ip,connectedAt:now});this.ctx.acceptWebSocket(server);
+  const client=parseClient(request.headers.get("User-Agent")||"");
+  server.serializeAttachment({ip,client,connectedAt:now});this.ctx.acceptWebSocket(server);
   const connections=(await this.ctx.storage.get("connectionLogs"))||[];
   connections.push({ip,client,time:now});await this.ctx.storage.put("connectionLogs",connections.slice(-MAX_LOGS));await this.pruneLogs();
   const history=await this.ctx.storage.get("chatMessages")||[],stats=await this.getStats();
