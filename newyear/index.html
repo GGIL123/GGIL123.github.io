@@ -254,6 +254,13 @@ function connectPresence(){
      chatStatus.textContent='실시간 공개 채팅';
     }
     if(data.type==='chat'&&data.message)addChatMessage(data.message);
+    if(data.type==='chat:clear')chatMessages.replaceChildren();
+    if(data.type==='chat:delete'){
+     [...chatMessages.children].forEach(row=>{
+      const same=data.id?row.dataset.id===data.id:(row.dataset.time===String(data.time)&&row.dataset.nickname===String(data.nickname)&&row.dataset.message===String(data.message));
+      if(same)row.remove();
+     });
+    }
     if(data.type==='stats'&&data.stats)updateEventStats(data.stats);
     if(data.type==='error')chatStatus.textContent=data.message;
     if(data.type==='count'&&Number.isFinite(data.count)){
@@ -290,6 +297,7 @@ document.getElementById('chat-close').onclick=()=>chatPanel.classList.remove('op
 let chatHistoryLoaded=false;
 function addChatMessage(item){
  const row=document.createElement('div');row.className='chat-msg';
+ row.dataset.id=item.id||'';row.dataset.time=String(item.time||'');row.dataset.nickname=item.nickname||'익명';row.dataset.message=item.message||'';
  const meta=document.createElement('div');meta.className='chat-meta';
  const name=document.createElement('strong');name.textContent=item.nickname||'익명';
  const time=document.createElement('span');time.textContent=new Date(item.time).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
