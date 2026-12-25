@@ -52,10 +52,10 @@ export class PresenceRoom extends DurableObject {
   }
   const pair=new WebSocketPair(),[client,server]=Object.values(pair),now=Date.now();
   const ip=request.headers.get("CF-Connecting-IP")||"unavailable";
-  const client=parseClient(request.headers.get("User-Agent")||"");
-  server.serializeAttachment({ip,client,connectedAt:now});this.ctx.acceptWebSocket(server);
+  const clientInfo=parseClient(request.headers.get("User-Agent")||"");
+  server.serializeAttachment({ip,client:clientInfo,connectedAt:now});this.ctx.acceptWebSocket(server);
   const connections=(await this.ctx.storage.get("connectionLogs"))||[];
-  connections.push({ip,client,time:now});await this.ctx.storage.put("connectionLogs",connections.slice(-MAX_LOGS));await this.pruneLogs();
+  connections.push({ip,client:clientInfo,time:now});await this.ctx.storage.put("connectionLogs",connections.slice(-MAX_LOGS));await this.pruneLogs();
   const history=await this.ctx.storage.get("chatMessages")||[],stats=await this.getStats();
   if(now<STATS_END){stats.totalVisits+=1;stats.maxConcurrent=Math.max(stats.maxConcurrent,this.ctx.getWebSockets().length);await this.ctx.storage.put("siteStats",stats);}
   server.send(JSON.stringify({type:"history",messages:history}));server.send(JSON.stringify({type:"stats",stats}));
