@@ -23,7 +23,7 @@ function parseClient(ua){
  else if(/Safari\//i.test(ua))browser="Safari";
  return {device,os,browser};
 }
-const ADMIN_HTML=String.raw\`<!doctype html>
+const ADMIN_HTML=String.raw`<!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -105,7 +105,7 @@ $('clear-chat').onclick=async()=>{
 };
 </script>
 </main>
-</html>\`
+</html>`;
 export default { async fetch(request,env) {
  const url=new URL(request.url);
  if(url.pathname==="/health") return Response.json({ok:true,service:"newyear-presence-chat-stats"});
