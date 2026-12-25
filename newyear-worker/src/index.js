@@ -23,17 +23,22 @@ function parseClient(ua){
  else if(/Safari\//i.test(ua))browser="Safari";
  return {device,os,browser};
 }
-const ADMIN_HTML="<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>관리자 기록</title><style>*{box-sizing:border-box}body{margin:0;padding:22px;background:#0b1028;color:#f4f6ff;font:14px system-ui}main{max-width:900px;margin:auto}section{margin:18px 0;padding:16px;border:1px solid #384365;border-radius:14px;background:#121a38}input,button{padding:12px;border-radius:10px;border:1px solid #657098;background:#182144;color:white}input{width:min(100%,420px)}.entry{padding:12px 0;border-bottom:1px solid #303a5b;overflow-wrap:anywhere}.ip{color:#ffd995;font-weight:bold}small{color:#aeb9d8}</style><main><h1>🔒 새해 사이트 관리자 기록</h1><p>접속 IP 및 채팅 기록은 관리자만 볼 수 있으며 최대 14일 보관됩니다.</p><section><input id=\"token\" type=\"password\" placeholder=\"관리자 토큰\"><button id=\"load\">기록 불러오기</button><p id=\"status\"></p></section><section><h2>최근 접속 기록</h2><div id=\"connections\">인증 후 표시됩니다.</div></section><section><h2>최근 채팅 기록</h2><div id=\"messages\">인증 후 표시됩니다.</div></section><script>\nconst $=id=>document.getElementById(id);function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));}\nfunction render(id,items,chat){const el=$(id);el.replaceChildren();if(!items.length){el.textContent='기록이 없습니다.';return;}for(const x of items){const d=document.createElement('div');d.className='entry';const info=x.client||{};const device=[info.device,info.os,info.browser].filter(Boolean).map(esc).join(' · ');d.innerHTML='<div class=\"ip\">'+esc(x.ip)+'</div>'+(device?'<small>'+device+'</small>':'<small>기기 정보 없음</small>')+(chat?'<div><b>'+esc(x.nickname)+'</b>: '+esc(x.message)+'</div>':'')+'<small>'+esc(new Date(x.time).toLocaleString('ko-KR'))+'</small>';el.append(d);}}\n$('load').onclick=async()=>{ $('status').textContent='불러오는 중…';try{const r=await fetch('/admin/logs',{headers:{Authorization:'Bearer '+$('token').value}});if(!r.ok)throw Error(r.status===401?'토큰이 올바르지 않습니다.':'요청 실패 '+r.status);const d=await r.json();render('connections',d.connections||[],false);render('messages',d.messages||[],true);$('status').textContent='불러오기 완료';}catch(e){$('status').textContent=e.message;}};\n</script></main></html>";
+const ADMIN_HTML="<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>관리자 기록</title><style>*{box-sizing:border-box}body{margin:0;padding:22px;background:#0b1028;color:#f4f6ff;font:14px system-ui}main{max-width:900px;margin:auto}section{margin:18px 0;padding:16px;border:1px solid #384365;border-radius:14px;background:#121a38}input,button{padding:12px;border-radius:10px;border:1px solid #657098;background:#182144;color:white}input{width:min(100%,420px)}.entry{padding:12px 0;border-bottom:1px solid #303a5b;overflow-wrap:anywhere}.ip{color:#ffd995;font-weight:bold}small{color:#aeb9d8}</style><main><h1>🔒 새해 사이트 관리자 기록</h1><p>접속 IP 및 채팅 기록은 관리자만 볼 수 있으며 최대 14일 보관됩니다.</p><section><input id=\"token\" type=\"password\" placeholder=\"관리자 토큰\"><button id=\"load\">기록 불러오기</button><p id=\"status\"></p></section><section><h2>최근 접속 기록</h2><div id=\"connections\">인증 후 표시됩니다.</div></section><section><div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap\"><h2>최근 채팅 기록</h2><button id=\"clear-chat\" style=\"background:#7d293e;border-color:#c65a70\">전체 채팅 초기화</button></div><p><small>개별 삭제는 각 메시지 오른쪽 버튼에서 할 수 있습니다.</small></p><div id=\"messages\">인증 후 표시됩니다.</div></section><script>\nconst $=id=>document.getElementById(id);function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));}\nfunction render(id,items,chat){const el=$(id);el.replaceChildren();if(!items.length){el.textContent='기록이 없습니다.';return;}for(const x of items){const d=document.createElement('div');d.className='entry';const info=x.client||{};const device=[info.device,info.os,info.browser].filter(Boolean).map(esc).join(' · ');d.innerHTML='<div class="ip">'+esc(x.ip)+'</div>'+(device?'<small>'+device+'</small>':'<small>기기 정보 없음</small>')+(chat?'<div><b>'+esc(x.nickname)+'</b>: '+esc(x.message)+'</div>':'')+'<small>'+esc(new Date(x.time).toLocaleString('ko-KR'))+'</small>';if(chat){const del=document.createElement('button');del.textContent='삭제';del.style.cssText='float:right;padding:6px 10px;background:#70283a;border-color:#b64d62';del.onclick=()=>deleteChat(x);d.append(del);}el.append(d);}}async function adminPost(path,body){const r=await fetch(path,{method:'POST',headers:{Authorization:'Bearer '+$('token').value,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw Error(r.status===401?'토큰이 올바르지 않습니다.':'요청 실패 '+r.status);return r.json();}
+async function deleteChat(x){if(!confirm('이 채팅을 삭제할까요?'))return;try{await adminPost('/admin/chat/delete',{id:x.id,time:x.time,nickname:x.nickname,message:x.message});$('status').textContent='채팅 삭제 완료';$('load').click();}catch(e){$('status').textContent=e.message;}}
+$('load').onclick=async()=>{ $('status').textContent='불러오는 중…';try{const r=await fetch('/admin/logs',{headers:{Authorization:'Bearer '+$('token').value}});if(!r.ok)throw Error(r.status===401?'토큰이 올바르지 않습니다.':'요청 실패 '+r.status);const d=await r.json();render('connections',d.connections||[],false);render('messages',d.messages||[],true);$('status').textContent='불러오기 완료';}catch(e){$('status').textContent=e.message;}};\n$('clear-chat').onclick=async()=>{if(!confirm('공개 채팅 내역과 관리자 채팅 기록을 모두 삭제할까요? 이 작업은 되돌릴 수 없습니다.'))return;try{await adminPost('/admin/chat/clear');$('status').textContent='채팅 전체 초기화 완료';$('load').click();}catch(e){$('status').textContent=e.message;}};
+</script></main></html>";
 export default { async fetch(request,env) {
  const url=new URL(request.url);
  if(url.pathname==="/health") return Response.json({ok:true,service:"newyear-presence-chat-stats"});
  if(url.pathname==="/admin") return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
- if(url.pathname==="/admin/logs") {
-  if(request.method!=="GET") return new Response("Method not allowed",{status:405});
+ if(["/admin/logs","/admin/chat/delete","/admin/chat/clear"].includes(url.pathname)) {
   const expected=env.ADMIN_TOKEN,supplied=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");
   if(!expected||!supplied||supplied!==expected) return new Response("Unauthorized",{status:401});
+  if(url.pathname==="/admin/logs"&&request.method!=="GET") return new Response("Method not allowed",{status:405});
+  if(url.pathname!=="/admin/logs"&&request.method!=="POST") return new Response("Method not allowed",{status:405});
   const id=env.PRESENCE.idFromName("newyear-global");
-  return env.PRESENCE.get(id).fetch(new Request("https://internal/admin/logs"));
+  const body=url.pathname==="/admin/logs"?undefined:await request.text();
+  return env.PRESENCE.get(id).fetch(new Request("https://internal"+url.pathname,{method:request.method,headers:{"content-type":"application/json"},body}));
  }
  if(url.pathname!=="/ws"&&url.pathname!=="/chat") return new Response("Not found",{status:404});
  if(request.headers.get("Upgrade")!=="websocket") return new Response("WebSocket upgrade required",{status:426});
@@ -49,6 +54,24 @@ export class PresenceRoom extends DurableObject {
   if(url.pathname==="/admin/logs"){
    await this.pruneLogs();
    return Response.json({connections:(await this.ctx.storage.get("connectionLogs"))||[],messages:(await this.ctx.storage.get("chatAudit"))||[]},{headers:{"cache-control":"no-store"}});
+  }
+  if(url.pathname==="/admin/chat/clear"&&request.method==="POST"){
+   await this.ctx.storage.put("chatMessages",[]);
+   await this.ctx.storage.put("chatAudit",[]);
+   const payload=JSON.stringify({type:"chat:clear"});
+   for(const socket of this.ctx.getWebSockets()){try{socket.send(payload);}catch{}}
+   return Response.json({ok:true});
+  }
+  if(url.pathname==="/admin/chat/delete"&&request.method==="POST"){
+   let target;try{target=await request.json();}catch{return new Response("Bad request",{status:400});}
+   const messages=(await this.ctx.storage.get("chatMessages"))||[];
+   const audit=(await this.ctx.storage.get("chatAudit"))||[];
+   const matches=x=>target.id?x.id===target.id:(x.time===target.time&&x.nickname===target.nickname&&x.message===target.message);
+   await this.ctx.storage.put("chatMessages",messages.filter(x=>!matches(x)));
+   await this.ctx.storage.put("chatAudit",audit.filter(x=>!matches(x)));
+   const payload=JSON.stringify({type:"chat:delete",id:target.id,time:target.time,nickname:target.nickname,message:target.message});
+   for(const socket of this.ctx.getWebSockets()){try{socket.send(payload);}catch{}}
+   return Response.json({ok:true});
   }
   const pair=new WebSocketPair(),[client,server]=Object.values(pair),now=Date.now();
   const ip=request.headers.get("CF-Connecting-IP")||"unavailable";
@@ -71,8 +94,8 @@ export class PresenceRoom extends DurableObject {
   const nickname=String(data.nickname||"익명").trim().replace(/[<>]/g,"").slice(0,16)||"익명";
   const messageText=String(data.message||"").trim().slice(0,300);if(!messageText)return;
   this.lastSent.set(ws,now);const attachment=ws.deserializeAttachment()||{},ip=attachment.ip||"unavailable",client=attachment.client||{};
-  const item={nickname,message:messageText,time:now};
-  const audit=(await this.ctx.storage.get("chatAudit"))||[];audit.push({ip,client,nickname,message:messageText,time:now});
+  const item={id:crypto.randomUUID(),nickname,message:messageText,time:now};
+  const audit=(await this.ctx.storage.get("chatAudit"))||[];audit.push({id:item.id,ip,client,nickname,message:messageText,time:now});
   await this.ctx.storage.put("chatAudit",audit.slice(-MAX_LOGS));
   const stats=await this.getStats();if(now<STATS_END){stats.totalMessages+=1;await this.ctx.storage.put("siteStats",stats);}
   const history=await this.ctx.storage.get("chatMessages")||[];history.push(item);await this.ctx.storage.put("chatMessages",history.slice(-60));
