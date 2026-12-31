@@ -155,7 +155,7 @@ body.weather-fog::after{content:"";position:fixed;inset:0;z-index:1;pointer-even
 </style>
 </head>
 <body>
-<button id="weather-pill" title="눌러서 내 위치 날씨로 변경">
+<button id="weather-pill" title="눌러서 내 위치 날씨로 변경 · 위치 좌표는 날씨 조회에만 사용되고 사이트 서버에는 저장되지 않음">
  <span id="weather-icon">🌤️</span><span id="weather-info"><strong id="weather-temp">날씨 확인 중</strong><small id="weather-label">서울 기준 · 실시간</small></span>
 </button>
 <div id="newyear-event" role="status" aria-live="polite">
@@ -496,7 +496,7 @@ async function loadWeather(lat,lon,label){
   document.body.classList.add(description.theme);
   weatherIcon.textContent=description.icon;
   weatherTemp.textContent=Math.round(Number(current.temperature_2m))+'°C · '+description.text;
-  weatherLabel.textContent=label+' · 실시간';
+  weatherLabel.textContent=label+' · Open-Meteo';
   weatherButton.title='현재 날씨: '+description.text+'. 눌러서 내 위치 날씨로 변경';
  }catch(error){
   weatherIcon.textContent='🌐';weatherTemp.textContent='날씨 연결 실패';weatherLabel.textContent='잠시 후 다시 확인';
