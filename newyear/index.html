@@ -542,7 +542,8 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
  if(preview){document.getElementById('cutscene-preview-tag').hidden=false;play(0);}
  else{const check=()=>{const elapsed=(Date.now()-target)/1000;if(elapsed>=0&&elapsed<30&&!started)play(elapsed);};check();setInterval(check,100);}
 })();
-\n// ---------- Real weather background ----------
+
+// ---------- Real weather background ----------
 const weatherButton=document.getElementById('weather-pill');
 const weatherIcon=document.getElementById('weather-icon');
 const weatherTemp=document.getElementById('weather-temp');
