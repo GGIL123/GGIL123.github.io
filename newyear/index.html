@@ -88,9 +88,76 @@ button:active{transform:scale(.97)}
 .event-stat span{display:block;margin-top:8px;color:#c4cce5;font-size:clamp(10px,2.6vw,12px);white-space:nowrap}
 #event-summary .event-footnote{margin:18px 0 0;color:#c5cce3;font-size:12px;line-height:1.8}
 @media(max-width:370px){.event-stats{gap:5px}.event-stat{padding:13px 3px}.event-stat span{font-size:9px}}
+
+[hidden]{display:none!important}
+#weather-pill{position:fixed;z-index:7;top:calc(16px + env(safe-area-inset-top));right:16px;min-width:0;width:auto;max-width:210px;display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(18,25,55,.76);box-shadow:0 8px 28px rgba(0,0,0,.25);backdrop-filter:blur(14px);text-align:left}
+#weather-icon{font-size:23px;line-height:1}
+#weather-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+#weather-temp{font-size:15px;font-weight:750;white-space:nowrap}
+#weather-label{font-size:10px;color:#c1cbe7;white-space:nowrap}
+#weather-pill:active{transform:scale(.97)}
+body.weather-clear-day{background:radial-gradient(ellipse at 50% 0%,rgba(245,190,105,.34),transparent 55%),linear-gradient(155deg,#315b83 0%,#192d50 52%,#111a35 100%);background-attachment:fixed}
+body.weather-clear-night{background:radial-gradient(ellipse at 50% 0%,rgba(88,109,177,.22),transparent 55%),linear-gradient(155deg,#111b3b 0%,#10152d 52%,#080d20 100%);background-attachment:fixed}
+body.weather-cloudy{background:linear-gradient(155deg,#526176 0%,#303b53 48%,#151d34 100%);background-attachment:fixed}
+body.weather-fog{background:linear-gradient(155deg,#929eaa 0%,#596779 48%,#28354a 100%);background-attachment:fixed}
+body.weather-rain{background:linear-gradient(155deg,#34475e 0%,#202e48 48%,#10182e 100%);background-attachment:fixed}
+body.weather-snow{background:linear-gradient(155deg,#8a9eae 0%,#52677f 48%,#263951 100%);background-attachment:fixed}
+body.weather-storm{background:linear-gradient(155deg,#292b45 0%,#181b33 52%,#080d20 100%);background-attachment:fixed}
+body.weather-cloudy::before,body.weather-fog::before,body.weather-rain::before,body.weather-snow::before,body.weather-storm::before{opacity:.12}
+body.weather-rain::after,body.weather-storm::after{content:"";position:fixed;inset:-30% 0 0;z-index:1;pointer-events:none;opacity:.34;background-image:repeating-linear-gradient(105deg,transparent 0 18px,rgba(205,225,255,.45) 19px,transparent 20px 38px);background-size:100% 100%;animation:rain-fall .55s linear infinite}
+body.weather-snow::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.65;background-image:radial-gradient(3px 3px at 10% 12%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 45% 35%,#fff 50%,transparent 60%),radial-gradient(3px 3px at 80% 70%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 25% 85%,#fff 50%,transparent 60%);background-size:170px 190px;animation:snow-fall 8s linear infinite}
+body.weather-fog::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(225,235,245,.20),transparent);animation:fog-drift 9s ease-in-out infinite alternate}
+@keyframes rain-fall{to{transform:translate3d(-35px,90px,0)}}
+@keyframes snow-fall{to{background-position:70px 190px,15px 210px,-35px 170px,80px 190px}}
+@keyframes fog-drift{to{transform:translateX(8%);opacity:.55}}
+#game-launch{background:linear-gradient(135deg,#7c5ce8,#4a3c9b);border-color:rgba(204,190,255,.45);box-shadow:0 7px 25px rgba(85,61,171,.3)}
+#game-overlay{position:fixed;z-index:30;inset:0;display:flex;align-items:center;justify-content:center;padding:9px;background:rgba(4,7,19,.88);backdrop-filter:blur(12px)}
+.game-shell{width:min(430px,100%);height:min(94svh,850px);display:flex;flex-direction:column;gap:9px}
+.game-header{display:flex;align-items:center;justify-content:space-between;padding:4px 3px;color:#fff}
+.game-brand{display:flex;flex-direction:column;gap:2px}
+.game-brand strong{font-size:16px;letter-spacing:.16em}
+.game-brand small{font-size:10px;color:#aeb9dc}
+#game-live-score{font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;color:#e9ddff}
+#game-close{min-width:36px;width:36px;height:36px;padding:0;border-radius:50%;font-size:21px}
+.game-stage{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid rgba(255,255,255,.17);border-radius:23px;background:linear-gradient(180deg,#10162e,#202448 55%,#15172d);box-shadow:0 18px 70px rgba(0,0,0,.5)}
+#game-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.game-hud{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 2px 7px #080b1c;font-size:12px;font-weight:700}
+.game-hud span{padding:7px 10px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(5,8,24,.45);backdrop-filter:blur(8px)}
+.game-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:15px;background:linear-gradient(180deg,rgba(5,8,24,.40),rgba(5,8,24,.88))}
+.game-panel{width:100%;max-height:100%;overflow-y:auto;padding:20px 17px;border:1px solid rgba(220,211,255,.2);border-radius:20px;background:rgba(12,16,39,.92);box-shadow:0 15px 45px rgba(0,0,0,.34);text-align:center}
+.game-kicker{color:#c5b4ff;font-size:10px;font-weight:800;letter-spacing:.2em}
+.game-panel h2{margin:9px 0 8px;font-size:clamp(21px,6vw,28px);letter-spacing:-.04em}
+.game-description{margin:0 auto 14px;max-width:290px;color:#c5cce5;font-size:12px;line-height:1.7}
+#game-nickname{display:block;width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:#171d3d;color:white;font-size:15px;outline:none}
+#game-nickname::placeholder{color:#8490b4}
+#game-start,#game-retry{width:100%;margin-top:9px;background:linear-gradient(120deg,#7656e9,#5845b5);border-color:#a697ff}
+.game-privacy{margin:10px 0 0;color:#99a5c7;font-size:10px;line-height:1.6}
+.game-rankbox{margin-top:15px;padding:12px;border:1px solid rgba(255,255,255,.11);border-radius:14px;background:rgba(255,255,255,.045);text-align:left}
+.game-rankbox h3{margin:0 0 9px;font-size:12px;color:#e6ddff}
+.game-ranking{margin:0;padding-left:24px;color:#e8ebfa;font-size:11px}
+.game-ranking li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.game-ranking li:last-child{border:0}
+.game-ranking .rank-score{float:right;color:#cfbfff;font-weight:800}
+.game-ranking .rank-empty{list-style:none;margin-left:-24px;color:#9da8c8}
+.game-result-title{margin:7px 0;color:#c6cce4;font-size:14px}
+#game-result-word{display:block;margin:8px auto 13px;color:#d9c7ff;font-size:clamp(31px,9vw,43px);font-weight:900;text-shadow:0 0 25px rgba(151,113,255,.5)}
+#game-result-score{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums}
+#game-save-status{min-height:18px;margin:8px 0;color:#aeb9dc;font-size:11px}
+.game-over-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#game-retry,#game-exit{width:100%;margin-top:0}
+#game-exit{background:rgba(255,255,255,.08)}
+.game-controls{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none}
+.game-controls button{pointer-events:auto;width:62px;height:62px;min-width:62px;padding:0;border:1px solid rgba(255,255,255,.32);border-radius:50%;background:rgba(10,13,35,.62);font-size:25px;backdrop-filter:blur(10px);touch-action:none}
+#game-over-screen .game-panel{padding-top:24px}
+@media(max-height:680px){.game-shell{height:96svh}.game-panel{padding:13px}.game-rankbox{margin-top:9px}.game-description{margin-bottom:9px}}
+@media(max-width:390px){#weather-pill{right:10px;top:10px;padding:7px 10px;gap:6px}#weather-label{font-size:9px}#weather-icon{font-size:19px}#visits{left:10px;top:10px;padding:9px 11px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){body.weather-rain::after,body.weather-snow::after,body.weather-fog::after{animation:none}}
 </style>
 </head>
 <body>
+<button id="weather-pill" title="눌러서 내 위치 날씨로 변경">
+ <span id="weather-icon">🌤️</span><span id="weather-info"><strong id="weather-temp">날씨 확인 중</strong><small id="weather-label">서울 기준 · 실시간</small></span>
+</button>
 <div id="newyear-event" role="status" aria-live="polite">
  <div id="event-greeting"><div class="event-sparkle">🎆 ✨ 🎉</div><h1>Happy Newyear</h1></div>
  <div id="event-summary" hidden>
@@ -166,6 +233,7 @@ button:active{transform:scale(.97)}
 </div>
 <div class="actions">
 <button id="share">공유하기</button>
+<button id="game-launch">🎮 2027 RUN</button>
 </div>
 </main>
 <button id="boom" class="fireworks-fab" aria-label="불꽃놀이" title="불꽃놀이">
@@ -189,6 +257,47 @@ button:active{transform:scale(.97)}
  </form>
  <div id="chat-note">공개 채팅 · 도배/악성 메시지 금지 · 접속 IP·기기 정보·채팅 기록 관리자 확인 가능 · 최대 14일 보관</div>
 </section>
+
+<div id="game-overlay" hidden>
+ <div class="game-shell">
+  <div class="game-header">
+   <div class="game-brand"><strong>2027 RUN</strong><small>피하고, 달리고, 새해를 향해!</small></div>
+   <div id="game-live-score">SCORE 000</div>
+   <button id="game-close" aria-label="게임 닫기">×</button>
+  </div>
+  <div class="game-stage" id="game-stage">
+   <canvas id="game-canvas"></canvas>
+   <div class="game-hud"><span>🏃 RUNNER</span><span id="game-hud-score">0 M</span></div>
+   <div id="game-controls" class="game-controls" hidden>
+    <button id="game-left" aria-label="왼쪽 이동">←</button>
+    <button id="game-right" aria-label="오른쪽 이동">→</button>
+   </div>
+   <div id="game-start-screen" class="game-screen">
+    <div class="game-panel">
+     <div class="game-kicker">NEW YEAR SURVIVAL</div>
+     <h2>2027, 끝까지 달려!</h2>
+     <p class="game-description">위에서 떨어지는 보라색·검은색 단어 공을 피해 달려봐. 공에 부딪히면 그 순간의 키워드가 올해의 주의 단어로 공개돼!</p>
+     <input id="game-nickname" maxlength="16" placeholder="랭킹에 표시할 닉네임" autocomplete="nickname">
+     <button id="game-start">달리기 시작</button>
+     <p class="game-privacy">닉네임·점수·충돌 키워드는 랭킹에 공개돼. 접속 IP는 관리자만 확인하며 최대 14일 보관돼. IP만으로 실제 사람을 확정할 수는 없어.</p>
+     <div class="game-rankbox"><h3>🏆 TOP 10 · 최고 기록</h3><ol id="game-ranking-start" class="game-ranking"><li class="rank-empty">랭킹 불러오는 중…</li></ol></div>
+    </div>
+   </div>
+   <div id="game-over-screen" class="game-screen" hidden>
+    <div class="game-panel">
+     <div class="game-kicker">RUN COMPLETE</div>
+     <h2>이번 달리기는 여기까지!</h2>
+     <p class="game-result-title">2027 내가 조심해야 할 것은...</p>
+     <strong id="game-result-word">방심</strong>
+     <div>최종 점수 <span id="game-result-score">0</span></div>
+     <p id="game-save-status">기록 저장 중…</p>
+     <div class="game-over-actions"><button id="game-retry">다시 달리기</button><button id="game-exit">닫기</button></div>
+     <div class="game-rankbox"><h3>🏆 TOP 10 · 최고 기록</h3><ol id="game-ranking-end" class="game-ranking"><li class="rank-empty">랭킹 불러오는 중…</li></ol></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
@@ -357,6 +466,212 @@ function frame(){
 frame();
 document.getElementById('boom').onclick=()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4));
 setInterval(()=>{if(Math.random()<.65)burst();},850);
+
+// ---------- Real weather background ----------
+const weatherButton=document.getElementById('weather-pill');
+const weatherIcon=document.getElementById('weather-icon');
+const weatherTemp=document.getElementById('weather-temp');
+const weatherLabel=document.getElementById('weather-label');
+const weatherClasses=['weather-clear-day','weather-clear-night','weather-cloudy','weather-fog','weather-rain','weather-snow','weather-storm'];
+function describeWeather(code,isDay){
+ if(code===0)return {icon:isDay?'☀️':'🌙',text:isDay?'맑음':'맑은 밤',theme:isDay?'weather-clear-day':'weather-clear-night'};
+ if(code===1)return {icon:isDay?'🌤️':'🌙',text:'대체로 맑음',theme:isDay?'weather-clear-day':'weather-clear-night'};
+ if(code===2)return {icon:'⛅',text:'구름 조금',theme:'weather-cloudy'};
+ if(code===3)return {icon:'☁️',text:'흐림',theme:'weather-cloudy'};
+ if(code===45||code===48)return {icon:'🌫️',text:'안개',theme:'weather-fog'};
+ if(code>=51&&code<=67)return {icon:'🌧️',text:'이슬비·비',theme:'weather-rain'};
+ if((code>=71&&code<=77)||(code>=85&&code<=86))return {icon:'❄️',text:'눈',theme:'weather-snow'};
+ if(code>=80&&code<=82)return {icon:'🌧️',text:'소나기',theme:'weather-rain'};
+ if(code>=95)return {icon:'⛈️',text:'뇌우',theme:'weather-storm'};
+ return {icon:'☁️',text:'날씨',theme:'weather-cloudy'};
+}
+async function loadWeather(lat,lon,label){
+ try{
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,weather_code,is_day&timezone=auto';
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok)throw new Error('weather '+response.status);
+  const data=await response.json(),current=data.current;
+  const description=describeWeather(Number(current.weather_code),Number(current.is_day)===1);
+  document.body.classList.remove(...weatherClasses);
+  document.body.classList.add(description.theme);
+  weatherIcon.textContent=description.icon;
+  weatherTemp.textContent=Math.round(Number(current.temperature_2m))+'°C · '+description.text;
+  weatherLabel.textContent=label+' · 실시간';
+  weatherButton.title='현재 날씨: '+description.text+'. 눌러서 내 위치 날씨로 변경';
+ }catch(error){
+  weatherIcon.textContent='🌐';weatherTemp.textContent='날씨 연결 실패';weatherLabel.textContent='잠시 후 다시 확인';
+  console.warn('Weather request failed:',error);
+ }
+}
+let weatherLocationLabel='서울 기준';
+loadWeather(37.5665,126.9780,weatherLocationLabel);
+setInterval(()=>loadWeather(37.5665,126.9780,weatherLocationLabel),15*60*1000);
+weatherButton.addEventListener('click',()=>{
+ if(!navigator.geolocation){weatherLabel.textContent='위치 기능을 지원하지 않음';return;}
+ weatherLabel.textContent='위치 확인 중…';
+ navigator.geolocation.getCurrentPosition(position=>{
+  weatherLocationLabel='내 위치';
+  loadWeather(position.coords.latitude,position.coords.longitude,weatherLocationLabel);
+ },()=>{
+  weatherLabel.textContent='위치 권한 거부 · 서울 기준';
+  weatherLocationLabel='서울 기준';
+  loadWeather(37.5665,126.9780,weatherLocationLabel);
+ },{enableHighAccuracy:false,timeout:9000,maximumAge:300000});
+});
+// ---------- 2027 RUN mini-game ----------
+const GAME_API='https://ggil123-github-io.bubbledotdev.workers.dev';
+const gameOverlay=document.getElementById('game-overlay');
+const gameCanvas=document.getElementById('game-canvas');
+const gameCtx=gameCanvas.getContext('2d');
+const gameStage=document.getElementById('game-stage');
+const gameStartScreen=document.getElementById('game-start-screen');
+const gameOverScreen=document.getElementById('game-over-screen');
+const gameControls=document.getElementById('game-controls');
+const gameNicknameInput=document.getElementById('game-nickname');
+const gameLiveScore=document.getElementById('game-live-score');
+const gameHudScore=document.getElementById('game-hud-score');
+const gameWords=['좌절','포기','불안','방심','유혹','비교','조급함','후회','흔들림','두려움','망설임','집중력'];
+let run={active:false,nickname:'',elapsed:0,score:0,playerX:.5,targetX:.5,balls:[],roadOffset:0,spawnClock:0,lastFrame:0,hitWord:'방심'};
+let gameWidth=0,gameHeight=0,gameFrame=0,gamePointerDown=false;
+function resizeGameCanvas(){
+ const rect=gameCanvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const ratio=Math.min(window.devicePixelRatio||1,2);
+ gameWidth=rect.width;gameHeight=rect.height;
+ gameCanvas.width=Math.round(gameWidth*ratio);gameCanvas.height=Math.round(gameHeight*ratio);
+ gameCtx.setTransform(ratio,0,0,ratio,0,0);
+ drawRunnerScene();
+}
+function drawRunnerScene(){
+ if(!gameWidth||!gameHeight)return;
+ const c=gameCtx,w=gameWidth,h=gameHeight;
+ c.clearRect(0,0,w,h);
+ const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#12162f');sky.addColorStop(.55,'#232346');sky.addColorStop(1,'#0d1428');
+ c.fillStyle=sky;c.fillRect(0,0,w,h);
+ const roadLeft=w*.08,roadRight=w*.92,roadWidth=roadRight-roadLeft;
+ c.fillStyle='#252846';c.fillRect(roadLeft,0,roadWidth,h);
+ c.fillStyle='rgba(181,151,255,.13)';c.fillRect(roadLeft,0,4,h);c.fillRect(roadRight-4,0,4,h);
+ c.strokeStyle='rgba(211,206,255,.19)';c.lineWidth=2;c.setLineDash([24,24]);
+ c.lineDashOffset=run.roadOffset%48;
+ for(let lane=1;lane<=2;lane++){const x=roadLeft+roadWidth*lane/3;c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
+ c.setLineDash([]);
+ for(let i=0;i<7;i++){
+  const y=((i*110+run.roadOffset*1.45)%(h+90))-45;
+  c.fillStyle='rgba(205,193,255,.13)';c.fillRect(roadLeft+9,y,3,35);
+  c.fillRect(roadRight-12,y+18,3,35);
+ }
+ for(const ball of run.balls){
+  const glow=c.createRadialGradient(ball.x-7,ball.y-9,3,ball.x,ball.y,ball.r*1.6);
+  glow.addColorStop(0,ball.dark?'#817b9b':'#d9c8ff');glow.addColorStop(.28,ball.dark?'#3c3a55':'#8a5cf5');glow.addColorStop(.72,ball.dark?'#171725':'#482b96');glow.addColorStop(1,'rgba(10,8,25,0)');
+  c.fillStyle=glow;c.beginPath();c.arc(ball.x,ball.y,ball.r*1.55,0,Math.PI*2);c.fill();
+  c.fillStyle=ball.dark?'#171622':'#6035ba';c.beginPath();c.arc(ball.x,ball.y,ball.r,0,Math.PI*2);c.fill();
+  c.strokeStyle=ball.dark?'rgba(194,184,221,.45)':'rgba(226,211,255,.55)';c.lineWidth=1.4;c.stroke();
+  c.fillStyle='#fff';c.font='bold '+Math.max(10,Math.min(13,ball.r*.43))+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(ball.word,ball.x,ball.y+1);
+ }
+ const px=run.playerX*w,py=h*.79;
+ c.save();c.translate(px,py);
+ c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,17,20,8,0,0,Math.PI*2);c.fill();
+ c.strokeStyle='#d7c8ff';c.lineWidth=7;c.lineCap='round';
+ const stride=run.active?Math.sin(run.elapsed*15)*5:0;
+ c.beginPath();c.moveTo(-6,8);c.lineTo(-9+stride,20);c.moveTo(6,8);c.lineTo(9-stride,20);c.stroke();
+ c.strokeStyle='#b6a8ed';c.lineWidth=6;c.beginPath();c.moveTo(-9,-5);c.lineTo(-17-stride*.5,5);c.moveTo(9,-5);c.lineTo(17+stride*.5,5);c.stroke();
+ c.fillStyle='#f0c8aa';c.beginPath();c.arc(0,-14,9,0,Math.PI*2);c.fill();
+ c.fillStyle='#e8ddff';c.beginPath();c.roundRect(-10,-7,20,19,7);c.fill();
+ c.fillStyle='#5e4bb6';c.beginPath();c.arc(0,-17,9,Math.PI,Math.PI*2);c.fill();
+ c.restore();
+}
+function setRunnerPosition(value){run.targetX=Math.max(.15,Math.min(.85,value));}
+function startRunner(){
+ const nickname=gameNicknameInput.value.trim().replace(/[<>]/g,'').slice(0,16);
+ if(!nickname){gameNicknameInput.focus();gameNicknameInput.placeholder='닉네임을 먼저 입력해 줘';return;}
+ run={active:true,nickname:nickname,elapsed:0,score:0,playerX:.5,targetX:.5,balls:[],roadOffset:0,spawnClock:0,lastFrame:0,hitWord:'방심'};
+ gameStartScreen.hidden=true;gameOverScreen.hidden=true;gameControls.hidden=false;
+ gameLiveScore.textContent='SCORE 000';gameHudScore.textContent='0 M';
+ resizeGameCanvas();cancelAnimationFrame(gameFrame);gameFrame=requestAnimationFrame(runFrame);
+}
+function runFrame(timestamp){
+ if(!run.active)return;
+ if(!run.lastFrame)run.lastFrame=timestamp;
+ const dt=Math.min(.045,(timestamp-run.lastFrame)/1000);run.lastFrame=timestamp;
+ run.elapsed+=dt;run.score=Math.floor(run.elapsed*10);run.roadOffset+=dt*(145+run.elapsed*2);
+ run.playerX+=(run.targetX-run.playerX)*Math.min(1,dt*12);
+ run.spawnClock+=dt;
+ const interval=Math.max(.48,1.08-run.elapsed*.012);
+ if(run.spawnClock>=interval){
+  run.spawnClock=0;
+  const radius=24+Math.random()*5;
+  run.balls.push({x:gameWidth*(.15+Math.random()*.70),y:-radius-8,r:radius,speed:175+run.elapsed*3.5+Math.random()*35,word:gameWords[Math.floor(Math.random()*gameWords.length)],dark:Math.random()<.45});
+ }
+ const playerY=gameHeight*.79,playerX=run.playerX*gameWidth;
+ for(const ball of run.balls){ball.y+=ball.speed*dt;if(Math.abs(ball.y-playerY)<ball.r+14&&Math.abs(ball.x-playerX)<ball.r+15){run.hitWord=ball.word;finishRunner();return;}}
+ run.balls=run.balls.filter(ball=>ball.y<gameHeight+60);
+ gameLiveScore.textContent='SCORE '+String(run.score).padStart(3,'0');
+ gameHudScore.textContent=run.score+' M';
+ drawRunnerScene();gameFrame=requestAnimationFrame(runFrame);
+}
+async function refreshGameRanking(){
+ const lists=[document.getElementById('game-ranking-start'),document.getElementById('game-ranking-end')];
+ try{
+  const response=await fetch(GAME_API+'/game/ranking',{cache:'no-store'});
+  if(!response.ok)throw new Error('랭킹 연결 실패');
+  const data=await response.json(),ranking=Array.isArray(data.ranking)?data.ranking:[];
+  for(const list of lists){
+   list.replaceChildren();
+   if(!ranking.length){const li=document.createElement('li');li.className='rank-empty';li.textContent='아직 기록이 없어. 첫 기록을 남겨봐!';list.append(li);continue;}
+   ranking.forEach((item,index)=>{
+    const li=document.createElement('li');
+    const name=document.createElement('span');name.textContent=(index+1)+'위  '+item.nickname+' · '+(item.word||'');
+    const score=document.createElement('span');score.className='rank-score';score.textContent=Number(item.score||0).toLocaleString('ko-KR');
+    li.append(name,score);list.append(li);
+   });
+  }
+ }catch(error){
+  for(const list of lists){list.replaceChildren();const li=document.createElement('li');li.className='rank-empty';li.textContent='랭킹을 불러오지 못했어.';list.append(li);}
+ }
+}
+async function finishRunner(){
+ if(!run.active)return;
+ run.active=false;cancelAnimationFrame(gameFrame);gameControls.hidden=true;
+ document.getElementById('game-result-word').textContent=run.hitWord;
+ document.getElementById('game-result-score').textContent=run.score.toLocaleString('ko-KR');
+ document.getElementById('game-save-status').textContent='기록 저장 중…';
+ gameOverScreen.hidden=false;drawRunnerScene();
+ try{
+  const response=await fetch(GAME_API+'/game/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname:run.nickname,score:run.score,word:run.hitWord,durationMs:Math.round(run.elapsed*1000)})});
+  if(!response.ok)throw new Error(response.status===429?'잠시 후 다시 기록을 저장해 줘.':'기록 저장 실패');
+  document.getElementById('game-save-status').textContent='기록 저장 완료 · 닉네임별 최고 점수가 반영돼!';
+ }catch(error){document.getElementById('game-save-status').textContent=error.message+' · 인터넷 연결을 확인해 줘.';}
+ await refreshGameRanking();
+}
+function openRunner(){
+ gameOverlay.hidden=false;gameStartScreen.hidden=false;gameOverScreen.hidden=true;gameControls.hidden=true;
+ gameLiveScore.textContent='SCORE 000';run.active=false;resizeGameCanvas();refreshGameRanking();
+}
+function closeRunner(){run.active=false;cancelAnimationFrame(gameFrame);gameOverlay.hidden=true;gameControls.hidden=true;}
+document.getElementById('game-launch').addEventListener('click',openRunner);
+document.getElementById('game-close').addEventListener('click',closeRunner);
+document.getElementById('game-exit').addEventListener('click',closeRunner);
+document.getElementById('game-start').addEventListener('click',startRunner);
+document.getElementById('game-retry').addEventListener('click',startRunner);
+document.getElementById('game-left').addEventListener('click',()=>setRunnerPosition(run.targetX-.22));
+document.getElementById('game-right').addEventListener('click',()=>setRunnerPosition(run.targetX+.22));
+gameCanvas.addEventListener('pointerdown',event=>{
+ if(!run.active)return;gamePointerDown=true;gameCanvas.setPointerCapture(event.pointerId);
+ const rect=gameCanvas.getBoundingClientRect();setRunnerPosition((event.clientX-rect.left)/rect.width);
+});
+gameCanvas.addEventListener('pointermove',event=>{
+ if(!run.active||!gamePointerDown)return;
+ const rect=gameCanvas.getBoundingClientRect();setRunnerPosition((event.clientX-rect.left)/rect.width);
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>gameCanvas.addEventListener(name,()=>{gamePointerDown=false;}));
+window.addEventListener('keydown',event=>{
+ if(!run.active)return;
+ if(event.key==='ArrowLeft'||event.key==='a'||event.key==='A'){event.preventDefault();setRunnerPosition(run.targetX-.18);}
+ if(event.key==='ArrowRight'||event.key==='d'||event.key==='D'){event.preventDefault();setRunnerPosition(run.targetX+.18);}
+});
+window.addEventListener('resize',()=>{if(!gameOverlay.hidden)resizeGameCanvas();});
+gameNicknameInput.addEventListener('keydown',event=>{if(event.key==='Enter')startRunner();});
+
 </script>
 </body>
 </html>
