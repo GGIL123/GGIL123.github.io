@@ -779,7 +779,6 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
    phaseLabel('A NEW LIGHT RISES','THE CITY COMES ALIVE AGAIN',alpha,height*.61);
    if(t>=nextPulse){launchFirework(width*(.18+Math.random()*.64),height*(.17+Math.random()*.32),.52);nextPulse+=1.1;}
   }else if(t<21){
-   drawYearFormation(t);
    const alpha=smooth((t-17)/1.5);
    phaseLabel('A BRAND NEW YEAR BEGINS','A FUTURE FILLED WITH POSSIBILITIES',alpha,height*.76);
   }else if(t<27){
@@ -819,12 +818,13 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
  window.__playNewYearCutscene=play;
  if(preview){play(0);}
  else{
+  let syncTimer=null;
   const check=()=>{
    const elapsed=(Date.now()-target)/1000;
    if(elapsed>=0&&elapsed<DURATION&&!started)play(elapsed);
-   if(elapsed>=DURATION)clearInterval(syncTimer);
+   if(elapsed>=DURATION&&syncTimer){clearInterval(syncTimer);syncTimer=null;}
   };
-  check();const syncTimer=setInterval(check,100);
+  check();syncTimer=setInterval(check,100);
  }
 })();
 
