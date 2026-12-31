@@ -504,7 +504,7 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
  const GOLD='#f5cf79',BLUE='#79baff',WHITE='#fff4d6';
  const DURATION=30;
  let width=0,height=0,dpr=1,raf=0,started=false,startAt=0,elapsedNow=0;
- let stars=[],buildings=[],fireworks=[],yearParticles=[],frozenDust=[],audio=null,audioNodes=[],masterGain=null,soundOn=false;
+ let stars=[],buildings=[],fireworks=[],yearParticles=[],frozenDust=[],audio=null,audioNodes=[],masterGain=null,soundOn=false,soundManuallyOff=false;
  let nextPulse=10.1,nextFirework=21.05,yearTargets=[];
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  const smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v);};
@@ -644,7 +644,7 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
    if(!audio)audio=new AC();
    if(audio.state==='suspended')audio.resume().then(()=>{
-    if(started&&!soundOn)startSound(elapsedNow);
+    if(started&&!soundOn&&!soundManuallyOff)startSound(elapsedNow);
    }).catch(()=>{});
    else if(started&&!soundOn)startSound(elapsedNow);
   }catch(error){console.warn('Audio unavailable',error);}
@@ -653,7 +653,8 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
  window.addEventListener('keydown',unlockAudio);
  soundButton.addEventListener('pointerdown',event=>event.stopPropagation());
  soundButton.addEventListener('click',()=>{
-  if(soundOn){stopSound();return;}
+  if(soundOn){soundManuallyOff=true;stopSound();return;}
+  soundManuallyOff=false;
   try{
    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
    if(!audio)audio=new AC();
@@ -812,7 +813,7 @@ setInterval(()=>{if(Math.random()<.65)burst();},850);
   soundButton.hidden=false;
   if(previewTag)previewTag.hidden=false;
   startAt=performance.now()-(offset||0)*1000;
-  if(audio&&audio.state==='running')startSound(offset||0);
+  if(audio&&audio.state==='running'&&!soundManuallyOff)startSound(offset||0);
   cancelAnimationFrame(raf);raf=requestAnimationFrame(render);
  }
  window.__playNewYearCutscene=play;
