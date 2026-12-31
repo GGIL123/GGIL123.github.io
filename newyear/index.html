@@ -152,6 +152,18 @@ body.weather-fog::after{content:"";position:fixed;inset:0;z-index:1;pointer-even
 @media(max-height:680px){.game-shell{height:96svh}.game-panel{padding:13px}.game-rankbox{margin-top:9px}.game-description{margin-bottom:9px}}
 @media(max-width:390px){#weather-pill{right:10px;top:10px;padding:7px 10px;gap:6px}#weather-label{font-size:9px}#weather-icon{font-size:19px}#visits{left:10px;top:10px;padding:9px 11px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){body.weather-rain::after,body.weather-snow::after,body.weather-fog::after{animation:none}}
+
+#newyear-cutscene{position:fixed;inset:0;z-index:1000;background:#030817;color:#fff;display:none;overflow:hidden}
+#newyear-cutscene.active{display:block}
+#newyear-cutscene canvas{position:absolute;inset:0;width:100%;height:100%}
+#cutscene-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,4,16,.72) 100%)}
+#cutscene-title{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%);text-align:center;opacity:0;text-shadow:0 0 28px rgba(255,205,110,.7),0 0 70px rgba(95,170,255,.38);pointer-events:none}
+#cutscene-year{font-size:clamp(76px,22vw,220px);font-weight:900;letter-spacing:-.075em;background:linear-gradient(120deg,#fff7d7,#e5b957 38%,#fff4c5 55%,#77b8ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cutscene-caption{font-size:clamp(14px,3vw,25px);letter-spacing:.38em;color:#fff2cc;margin-top:4px}
+#cutscene-end{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;text-align:center;opacity:0;font-size:clamp(30px,8vw,76px);font-weight:850;letter-spacing:-.04em;color:#fff0c8;text-shadow:0 0 30px #d7a64d,0 0 80px #477fc7;pointer-events:none}
+#cutscene-progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#5b9eea,#f5cf79);box-shadow:0 0 14px #eac46e}
+#cutscene-preview-tag{position:absolute;top:16px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid #ffffff44;border-radius:99px;background:#07132caa;color:#dce9ff;font-size:11px;letter-spacing:.12em}
+@media(prefers-reduced-motion:reduce){#newyear-cutscene{animation:none}}
 </style>
 </head>
 <body>
@@ -171,7 +183,15 @@ body.weather-fog::after{content:"";position:fixed;inset:0;z-index:1;pointer-even
   <p class="event-footnote">함께해 줘서 고마워요! 🎆<br>누적 접속자는 브라우저 연결 횟수 기준이에요.</p>
  </div>
 </div>
-<div class="moon" aria-hidden="true"></div>
+
+<div id="newyear-cutscene" aria-hidden="true">
+ <canvas id="cutscene-canvas"></canvas><div id="cutscene-vignette"></div>
+ <div id="cutscene-title"><div id="cutscene-year">2027</div><div id="cutscene-caption">A NEW BEGINNING</div></div>
+ <div id="cutscene-end">Happy Newyear 🎉</div>
+ <div id="cutscene-progress"></div>
+ <div id="cutscene-preview-tag" hidden>ADMIN PREVIEW · 30 SEC</div>
+</div>
+\n<div class="moon" aria-hidden="true"></div>
 <div class="cityscape" aria-hidden="true">
 <svg viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
  <path d="M0 250Q180 205 360 244T720 238T1080 245T1440 225V300H0Z" fill="#20294b"/>
@@ -467,7 +487,62 @@ frame();
 document.getElementById('boom').onclick=()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.4));
 setInterval(()=>{if(Math.random()<.65)burst();},850);
 
-// ---------- Real weather background ----------
+
+// ---------- 2027 cinematic New Year cutscene ----------
+(()=>{
+ const root=document.getElementById('newyear-cutscene'),canvas=document.getElementById('cutscene-canvas');
+ if(!root||!canvas)return;
+ const c=canvas.getContext('2d');const year=document.getElementById('cutscene-title'),end=document.getElementById('cutscene-end'),bar=document.getElementById('cutscene-progress');
+ const preview=new URLSearchParams(location.search).get('cutscene')==='preview';
+ let started=false,startAt=0,raf=0,w=0,h=0,dpr=1,particles=[],audio=null,audioNodes=[];
+ const gold='#f6cf78',blue='#79baff';
+ function resize(){dpr=Math.min(devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);}
+ addEventListener('resize',resize);resize();
+ function startSound(){
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   audio=audio||new AC();if(audio.state==='suspended')audio.resume();
+   const master=audio.createGain();master.gain.value=.12;master.connect(audio.destination);audioNodes.push(master);
+   const pad=audio.createGain();pad.gain.value=.0001;pad.connect(master);
+   const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1250;filter.connect(pad);
+   [110,164.81,220,329.63].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type=i===3?'sine':'triangle';o.frequency.value=f;g.gain.value=i===0?.22:.10;o.connect(g);g.connect(filter);o.start();audioNodes.push(o);});
+   const now=audio.currentTime;pad.gain.setValueAtTime(.0001,now);pad.gain.exponentialRampToValueAtTime(.48,now+7);pad.gain.setValueAtTime(.48,now+18);pad.gain.exponentialRampToValueAtTime(.0001,now+30);
+   const notes=[220,261.63,329.63,392,440,523.25];notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.0001;o.connect(g);g.connect(master);o.start(now+10+i*.55);g.gain.setValueAtTime(.0001,now+10+i*.55);g.gain.linearRampToValueAtTime(.12,now+11+i*.55);g.gain.exponentialRampToValueAtTime(.0001,now+18+i*.55);audioNodes.push(o);});
+   [10,15,21,23,25,27].forEach((t,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(75,audio.currentTime+t);o.frequency.exponentialRampToValueAtTime(34,audio.currentTime+t+.65);g.gain.setValueAtTime(.0001,audio.currentTime+t);g.gain.linearRampToValueAtTime(.5,audio.currentTime+t+.03);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+t+.9);o.connect(g);g.connect(master);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+1);});
+  }catch(e){console.warn('Cutscene audio unavailable',e);}
+ }
+ function stopSound(){for(const n of audioNodes){try{if(n.stop)n.stop();else n.disconnect();}catch{}}audioNodes=[];}
+ function burst(x,y,power=1){const count=Math.round(90*power);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=(1+Math.random()*5.5)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*55,max:110,size:1+Math.random()*2.5,hue:Math.random()<.68?42+Math.random()*13:205+Math.random()*25});}}
+ function drawCity(t){
+  const horizon=h*.72,zoom=1+Math.sin(t/30*Math.PI)*.13,shift=Math.sin(t*.23)*w*.035;
+  c.save();c.translate(w/2+shift,horizon);c.scale(zoom,zoom);c.translate(-w/2,-horizon);
+  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#030817');sky.addColorStop(.65,'#10264a');sky.addColorStop(1,'#172344');c.fillStyle=sky;c.fillRect(-w,-h,w*3,h*2);
+  const moonX=w*.77,moonY=h*.19,glow=c.createRadialGradient(moonX,moonY,8,moonX,moonY,h*.23);glow.addColorStop(0,'rgba(255,232,177,.42)');glow.addColorStop(1,'rgba(72,140,220,0)');c.fillStyle=glow;c.fillRect(0,0,w,h);
+  c.beginPath();c.arc(moonX,moonY,Math.min(w,h)*.065,0,Math.PI*2);c.fillStyle='#f6edcf';c.shadowColor='#e9d69c';c.shadowBlur=32;c.fill();c.shadowBlur=0;
+  for(let i=0;i<34;i++){const bw=w*(.025+((i*37)%19)/1000),bh=h*(.12+((i*53)%28)/100);const x=i*w/33-w*.02,y=horizon-bh;c.fillStyle=i%3?'#18284a':'#23395f';c.fillRect(x,y,bw,bh);for(let yy=y+10;yy<horizon-5;yy+=13)for(let xx=x+6;xx<x+bw-3;xx+=11){c.fillStyle=((i*7+Math.floor(xx)+Math.floor(yy))%4===0)?'#8fc6ee':'rgba(255,211,125,.8)';c.globalAlpha=.55+.35*Math.sin(t*.8+i+xx);c.fillRect(xx,yy,3,5);}c.globalAlpha=1;}
+  c.fillStyle='#0a1530';c.fillRect(0,horizon,w,h-horizon);c.restore();
+ }
+ function render(now){
+  const elapsed=Math.max(0,(now-startAt)/1000),t=Math.min(30,elapsed),p=t/30;
+  c.clearRect(0,0,w,h);
+  c.save();const cameraZoom=1+(t<5?t*.012:t<15?.06+(t-5)*.002:t<21?.08-(t-15)*.004:.055);c.translate(w/2,h/2);c.scale(cameraZoom,cameraZoom);c.translate(-w/2,-h/2);drawCity(t);
+  const dim=t<5?1-t*.075:t<10?.62:t<15?.62+(t-10)*.038:t<21?.81:t<27?.95:.9;c.fillStyle='rgba(1,5,17,'+(1-dim)+')';c.fillRect(0,0,w,h);
+  const pulse=t>=10?Math.max(0,1-Math.abs(t-10)/2.6):0;if(pulse){const g=c.createRadialGradient(w/2,h*.48,0,w/2,h*.48,Math.max(w,h)*.8);g.addColorStop(0,'rgba(255,224,157,'+(pulse*.95)+')');g.addColorStop(.35,'rgba(93,164,255,'+(pulse*.24)+')');g.addColorStop(1,'rgba(2,8,25,0)');c.fillStyle=g;c.fillRect(0,0,w,h);}
+  if(t>5&&t<10){for(let i=0;i<90;i++){const x=(i*97%w),y=(i*173%h);c.fillStyle='rgba(255,224,160,'+(.3+.3*Math.sin(i+t))+')';c.fillRect(x,y,2,2);}}
+  c.restore();
+  if(t>7){const n=t>21?5: t>15?2:1;for(let i=0;i<n;i++){if(Math.random()<(t>21?.24:.06))burst(w*(.12+Math.random()*.76),h*(.12+Math.random()*.42),t>21?1.25:.8);}}
+  particles=particles.filter(q=>q.life>0);for(const q of particles){q.x+=q.vx;q.y+=q.vy;q.vy+=.025;q.vx*=.988;q.vy*=.988;q.life--;c.globalAlpha=Math.max(0,q.life/q.max);c.fillStyle='hsl('+q.hue+' 95% 72%)';c.shadowColor=c.fillStyle;c.shadowBlur=8;c.fillRect(q.x,q.y,q.size,q.size);}c.globalAlpha=1;c.shadowBlur=0;
+  const yp=t>=15?Math.min(1,(t-15)/1.3):0;year.style.opacity=String(yp*(t<21?1:t<27?.92:0));year.style.transform='translate(-50%,-50%) scale('+(0.72+yp*.28+Math.sin(t*1.8)*.008)+')';
+  end.style.opacity=String(t>=27?Math.min(1,(t-27)/1.1):0);
+  bar.style.width=(p*100)+'%';
+  if(t<30){raf=requestAnimationFrame(render);}else{root.classList.remove('active');root.setAttribute('aria-hidden','true');stopSound();if(preview)history.replaceState(null,'',location.pathname);}
+ }
+ function play(offset=0){if(started&&!preview)return;started=true;root.classList.add('active');root.setAttribute('aria-hidden','false');particles=[];year.style.opacity='0';end.style.opacity='0';startAt=performance.now()-offset*1000;startSound();cancelAnimationFrame(raf);raf=requestAnimationFrame(render);}
+ window.__playNewYearCutscene=play;
+ if(preview){document.getElementById('cutscene-preview-tag').hidden=false;play(0);}
+ else{const check=()=>{const elapsed=(Date.now()-target)/1000;if(elapsed>=0&&elapsed<30&&!started)play(elapsed);};check();setInterval(check,100);}
+})();
+\n// ---------- Real weather background ----------
 const weatherButton=document.getElementById('weather-pill');
 const weatherIcon=document.getElementById('weather-icon');
 const weatherTemp=document.getElementById('weather-temp');
