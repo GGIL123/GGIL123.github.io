@@ -154,7 +154,7 @@ export class PresenceRoom extends DurableObject {
   }
   if(url.pathname==="/game/score"&&request.method==="POST"){
    let data;try{data=await request.json();}catch{return new Response("Bad request",{status:400});}
-   const nickname=String(data.nickname||"").replace(/[<>]/g,"").replace(/[\\x00-\\x1f]/g,"").trim();
+   const nickname=String(data.nickname||"").replace(/[<>]/g,"").split("").filter(c=>c.charCodeAt(0)>=32).join("").trim();
    if(!nickname||Array.from(nickname).length>16)return new Response("Invalid nickname",{status:400});
    const score=Math.max(0,Math.min(100000,Math.floor(Number(data.score)||0)));
    const durationMs=Math.max(0,Math.min(3600000,Math.floor(Number(data.durationMs)||0)));
