@@ -503,15 +503,15 @@ async function loadWeather(lat,lon,label){
   console.warn('Weather request failed:',error);
  }
 }
-let weatherLocationLabel='서울 기준';
-loadWeather(37.5665,126.9780,weatherLocationLabel);
-setInterval(()=>loadWeather(37.5665,126.9780,weatherLocationLabel),15*60*1000);
+let weatherLocationLabel='서울 기준',weatherLat=37.5665,weatherLon=126.9780;
+loadWeather(weatherLat,weatherLon,weatherLocationLabel);
+setInterval(()=>loadWeather(weatherLat,weatherLon,weatherLocationLabel),15*60*1000);
 weatherButton.addEventListener('click',()=>{
  if(!navigator.geolocation){weatherLabel.textContent='위치 기능을 지원하지 않음';return;}
  weatherLabel.textContent='위치 확인 중…';
  navigator.geolocation.getCurrentPosition(position=>{
-  weatherLocationLabel='내 위치';
-  loadWeather(position.coords.latitude,position.coords.longitude,weatherLocationLabel);
+  weatherLocationLabel='내 위치';weatherLat=position.coords.latitude;weatherLon=position.coords.longitude;
+  loadWeather(weatherLat,weatherLon,weatherLocationLabel);
  },()=>{
   weatherLabel.textContent='위치 권한 거부 · 서울 기준';
   weatherLocationLabel='서울 기준';
@@ -606,7 +606,7 @@ function runFrame(timestamp){
  for(const ball of run.balls){ball.y+=ball.speed*dt;if(Math.abs(ball.y-playerY)<ball.r+14&&Math.abs(ball.x-playerX)<ball.r+15){run.hitWord=ball.word;finishRunner();return;}}
  run.balls=run.balls.filter(ball=>ball.y<gameHeight+60);
  gameLiveScore.textContent='SCORE '+String(run.score).padStart(3,'0');
- gameHudScore.textContent=run.score+' M';
+ gameHudScore.textContent=run.score+' 점';
  drawRunnerScene();gameFrame=requestAnimationFrame(runFrame);
 }
 async function refreshGameRanking(){
