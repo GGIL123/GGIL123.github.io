@@ -61,20 +61,22 @@ small{color:#aeb9d8}
 <div id="messages">인증 후 표시됩니다.</div>
 </section>
 <section><h2>최근 미니게임 기록 · 관리자 전용 IP</h2><p><small>닉네임, 점수, 충돌 키워드, IP가 표시됩니다. IP는 최대 14일 보관됩니다.</small></p><div id="games">인증 후 표시됩니다.</div></section>
+<section><h2>🎬 2027 새해 컷씬 미리보기</h2><p><small>실제 새해 이벤트와 별도로 미리보기 화면을 엽니다.</small></p><button id="preview-cutscene">30초 컷씬 미리보기</button></section>
+<div id="cutscene-preview-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:#050817ed;padding:3vh 3vw;align-items:center;justify-content:center"><div style="width:min(100%,1000px);height:94vh;background:#101831;border:1px solid #657098;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b>2027 새해 컷씬 미리보기</b><button id="close-cutscene-preview">닫기</button></div><iframe id="cutscene-preview-frame" title="2027 새해 컷씬 미리보기" style="border:0;border-radius:8px;background:#000;flex:1;width:100%"></iframe></div></div>
 <script>
 const $=id=>document.getElementById(id);
 
 const previewModal=$('cutscene-preview-modal'),previewFrame=$('cutscene-preview-frame'),previewButton=$('preview-cutscene'),closePreview=$('close-cutscene-preview');
 if(previewModal&&previewFrame&&previewButton&&closePreview){
  previewButton.onclick=()=>{
-  previewModal.classList.add('open');
+  previewModal.style.display='flex';
   previewFrame.src='https://ggil123.github.io/newyear/?cutscene=preview&v='+Date.now();
  };
  closePreview.onclick=()=>{
-  previewModal.classList.remove('open');previewFrame.src='about:blank';
+  previewModal.style.display='none';previewFrame.src='about:blank';
  };
  previewModal.addEventListener('click',event=>{
-  if(event.target===previewModal){previewModal.classList.remove('open');previewFrame.src='about:blank';}
+  if(event.target===previewModal){previewModal.style.display='none';previewFrame.src='about:blank';}
  });
 }
 
