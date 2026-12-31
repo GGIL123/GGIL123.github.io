@@ -110,6 +110,20 @@ export default { async fetch(request,env) {
  const url=new URL(request.url);
  if(url.pathname==="/health") return Response.json({ok:true,service:"newyear-presence-chat-stats"});
  if(url.pathname==="/admin") return new Response(ADMIN_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
+ if(url.pathname==="/game/ranking"||url.pathname==="/game/score"){
+  const origin=request.headers.get("Origin");
+  const cors={"Access-Control-Allow-Origin":ALLOWED_ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"};
+  if(origin!==ALLOWED_ORIGIN)return new Response("Forbidden origin",{status:403});
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{...cors,"Access-Control-Max-Age":"86400"}});
+  if(url.pathname==="/game/ranking"&&request.method!=="GET")return new Response("Method not allowed",{status:405,headers:cors});
+  if(url.pathname==="/game/score"&&request.method!=="POST")return new Response("Method not allowed",{status:405,headers:cors});
+  const id=env.PRESENCE.idFromName("newyear-global");
+  const headers={"content-type":"application/json","x-client-ip":request.headers.get("CF-Connecting-IP")||"unavailable","x-client-ua":request.headers.get("User-Agent")||""};
+  const init={method:request.method,headers};
+  if(request.method==="POST")init.body=await request.text();
+  const response=await env.PRESENCE.get(id).fetch(new Request("https://internal"+url.pathname,init));
+  return new Response(await response.text(),{status:response.status,headers:{...Object.fromEntries(response.headers),...cors}});
+ }
  if(["/admin/logs","/admin/chat/delete","/admin/chat/clear"].includes(url.pathname)) {
   const expected=env.ADMIN_TOKEN,supplied=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");
   if(!expected||!supplied||supplied!==expected) return new Response("Unauthorized",{status:401});
@@ -132,7 +146,40 @@ export class PresenceRoom extends DurableObject {
   const url=new URL(request.url);
   if(url.pathname==="/admin/logs"){
    await this.pruneLogs();
-   return Response.json({connections:(await this.ctx.storage.get("connectionLogs"))||[],messages:(await this.ctx.storage.get("chatAudit"))||[]},{headers:{"cache-control":"no-store"}});
+   return Response.json({connections:(await this.ctx.storage.get("connectionLogs"))||[],messages:(await this.ctx.storage.get("chatAudit"))||[],games:(await this.ctx.storage.get("gameAudit"))||[]},{headers:{"cache-control":"no-store"}});
+  }
+  if(url.pathname==="/game/ranking"&&request.method==="GET"){
+   const scores=(await this.ctx.storage.get("gameLeaderboard"))||[];
+   return Response.json({ranking:scores.slice(0,10).map(({nickname,score,word,time})=>({nickname,score,word,time}))},{headers:{"cache-control":"no-store"}});
+  }
+  if(url.pathname==="/game/score"&&request.method==="POST"){
+   let data;try{data=await request.json();}catch{return new Response("Bad request",{status:400});}
+   const nickname=String(data.nickname||"").replace(/[<>\\u0000-\\u001f]/g,"").trim();
+   if(!nickname||Array.from(nickname).length>16)return new Response("Invalid nickname",{status:400});
+   const score=Math.max(0,Math.min(100000,Math.floor(Number(data.score)||0)));
+   const durationMs=Math.max(0,Math.min(3600000,Math.floor(Number(data.durationMs)||0)));
+   const allowedWords=["좌절","포기","불안","방심","유혹","비교","조급함","후회","흔들림","두려움","망설임","집중력"];
+   const word=allowedWords.includes(data.word)?data.word:"방심";
+   const ip=request.headers.get("x-client-ip")||"unavailable",now=Date.now();
+   const rates=(await this.ctx.storage.get("gameRates"))||{};
+   if(rates[ip]&&now-rates[ip]<3000)return new Response("Too many submissions",{status:429});
+   rates[ip]=now;
+   for(const [key,value] of Object.entries(rates))if(now-value>60*60*1000)delete rates[key];
+   await this.ctx.storage.put("gameRates",rates);
+   const client=parseClient(request.headers.get("x-client-ua")||"");
+   const audit=(await this.ctx.storage.get("gameAudit"))||[];
+   audit.push({id:crypto.randomUUID(),nickname,score,word,durationMs,ip,client,time:now});
+   await this.ctx.storage.put("gameAudit",audit.slice(-MAX_LOGS));
+   const leaderboard=(await this.ctx.storage.get("gameLeaderboard"))||[];
+   const key=nickname.toLocaleLowerCase("ko-KR");
+   const index=leaderboard.findIndex(x=>x.nickname.toLocaleLowerCase("ko-KR")===key);
+   const record={nickname,score,word,time:now};
+   if(index<0)leaderboard.push(record);
+   else if(score>leaderboard[index].score)leaderboard[index]=record;
+   leaderboard.sort((a,b)=>b.score-a.score||a.time-b.time);
+   await this.ctx.storage.put("gameLeaderboard",leaderboard.slice(0,100));
+   await this.pruneLogs();
+   return Response.json({ok:true,ranking:leaderboard.slice(0,10).map(({nickname,score,word,time})=>({nickname,score,word,time}))});
   }
   if(url.pathname==="/admin/chat/clear"&&request.method==="POST"){
    await this.ctx.storage.put("chatMessages",[]);
@@ -186,6 +233,8 @@ export class PresenceRoom extends DurableObject {
   const c=(await this.ctx.storage.get("connectionLogs"))||[],m=(await this.ctx.storage.get("chatAudit"))||[];
   await this.ctx.storage.put("connectionLogs",c.filter(x=>x.time>=cutoff).slice(-MAX_LOGS));
   await this.ctx.storage.put("chatAudit",m.filter(x=>x.time>=cutoff).slice(-MAX_LOGS));
+  const g=(await this.ctx.storage.get("gameAudit"))||[];
+  await this.ctx.storage.put("gameAudit",g.filter(x=>x.time>=cutoff).slice(-MAX_LOGS));
  }
  async getStats(){return await this.ctx.storage.get("siteStats")||{totalVisits:0,maxConcurrent:0,totalMessages:0};}
  async broadcastStats(){const stats=await this.getStats(),payload=JSON.stringify({type:"stats",stats});for(const s of this.ctx.getWebSockets()){try{s.send(payload);}catch{}}}
