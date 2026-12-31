@@ -639,7 +639,7 @@ async function finishRunner(){
  try{
   const response=await fetch(GAME_API+'/game/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nickname:run.nickname,score:run.score,word:run.hitWord,durationMs:Math.round(run.elapsed*1000)})});
   if(!response.ok)throw new Error(response.status===429?'잠시 후 다시 기록을 저장해 줘.':'기록 저장 실패');
-  document.getElementById('game-save-status').textContent='기록 저장 완료 · 닉네임별 최고 점수가 반영돼!';
+  document.getElementById('game-save-status').textContent='기록 저장 완료 · 닉네임별 최고 점수가 반영돼';
  }catch(error){document.getElementById('game-save-status').textContent=error.message+' · 인터넷 연결을 확인해 줘.';}
  await refreshGameRanking();
 }
