@@ -60,6 +60,7 @@ small{color:#aeb9d8}
 <p><small>개별 삭제는 각 메시지 오른쪽 버튼에서 할 수 있습니다.</small></p>
 <div id="messages">인증 후 표시됩니다.</div>
 </section>
+<section><h2>최근 미니게임 기록 · 관리자 전용 IP</h2><p><small>닉네임, 점수, 충돌 키워드, IP가 표시됩니다. IP는 최대 14일 보관됩니다.</small></p><div id="games">인증 후 표시됩니다.</div></section>
 <script>
 const $=id=>document.getElementById(id);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -79,6 +80,18 @@ function render(id,items,chat){
   el.append(d);
  }
 }
+function renderGames(items){
+ const el=$('games');el.replaceChildren();
+ if(!items.length){el.textContent='게임 기록이 없습니다.';return;}
+ [...items].reverse().forEach(x=>{
+  const d=document.createElement('div');d.className='entry';
+  const title=document.createElement('b');title.textContent=(x.nickname||'이름 없음')+' · '+Number(x.score||0).toLocaleString('ko-KR')+'점';
+  const ip=document.createElement('div');ip.className='ip';ip.textContent='IP: '+(x.ip||'unavailable');
+  const detail=document.createElement('small');detail.textContent='주의 키워드: '+(x.word||'-')+' · '+new Date(x.time).toLocaleString('ko-KR');
+  const device=document.createElement('small');const info=x.client||{};device.textContent=[info.device,info.os,info.browser].filter(Boolean).join(' · ');
+  d.append(title,ip,detail,document.createElement('br'),device);el.append(d);
+ });
+}
 async function adminPost(path,body){
  const r=await fetch(path,{method:'POST',headers:{Authorization:'Bearer '+$('token').value,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
  if(!r.ok)throw Error(r.status===401?'토큰이 올바르지 않습니다.':'요청 실패 '+r.status);
@@ -94,7 +107,7 @@ $('load').onclick=async()=>{
  try{
   const r=await fetch('/admin/logs',{headers:{Authorization:'Bearer '+$('token').value}});
   if(!r.ok)throw Error(r.status===401?'토큰이 올바르지 않습니다.':'요청 실패 '+r.status);
-  const d=await r.json();render('connections',d.connections||[],false);render('messages',d.messages||[],true);
+  const d=await r.json();render('connections',d.connections||[],false);render('messages',d.messages||[],true);renderGames(d.games||[]);
   $('status').textContent='불러오기 완료';
  }catch(e){$('status').textContent=e.message;}
 };
