@@ -64,17 +64,19 @@ small{color:#aeb9d8}
 <script>
 const $=id=>document.getElementById(id);
 
-const previewModal=$('cutscene-preview-modal'),previewFrame=$('cutscene-preview-frame');
-$('preview-cutscene').onclick=()=>{
- previewModal.classList.add('open');
- previewFrame.src='https://ggil123.github.io/newyear/?cutscene=preview&v='+Date.now();
-};
-$('close-cutscene-preview').onclick=()=>{
- previewModal.classList.remove('open');previewFrame.src='about:blank';
-};
-previewModal.addEventListener('click',event=>{
- if(event.target===previewModal){previewModal.classList.remove('open');previewFrame.src='about:blank';}
-});
+const previewModal=$('cutscene-preview-modal'),previewFrame=$('cutscene-preview-frame'),previewButton=$('preview-cutscene'),closePreview=$('close-cutscene-preview');
+if(previewModal&&previewFrame&&previewButton&&closePreview){
+ previewButton.onclick=()=>{
+  previewModal.classList.add('open');
+  previewFrame.src='https://ggil123.github.io/newyear/?cutscene=preview&v='+Date.now();
+ };
+ closePreview.onclick=()=>{
+  previewModal.classList.remove('open');previewFrame.src='about:blank';
+ };
+ previewModal.addEventListener('click',event=>{
+  if(event.target===previewModal){previewModal.classList.remove('open');previewFrame.src='about:blank';}
+ });
+}
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(id,items,chat){
