@@ -169,7 +169,8 @@ export class PresenceRoom extends DurableObject {
    let data;try{data=await request.json();}catch{return new Response("Bad request",{status:400});}
    const nickname=String(data.nickname||"").replace(/[<>]/g,"").split("").filter(c=>c.charCodeAt(0)>=32).join("").trim();
    if(!nickname||Array.from(nickname).length>16)return new Response("Invalid nickname",{status:400});
-   const score=Math.max(0,Math.min(100000,Math.floor(Number(data.score)||0)));
+   const requestedScore=Math.max(0,Math.min(100000,Math.floor(Number(data.score)||0)));
+   const score=Math.min(requestedScore,Math.ceil(durationMs/100)+10);
    const durationMs=Math.max(0,Math.min(3600000,Math.floor(Number(data.durationMs)||0)));
    const allowedWords=["좌절","포기","불안","방심","유혹","비교","조급함","후회","흔들림","두려움","망설임","집중력"];
    const word=allowedWords.includes(data.word)?data.word:"방심";
