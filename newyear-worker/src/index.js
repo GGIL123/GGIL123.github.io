@@ -62,7 +62,8 @@ small{color:#aeb9d8}
 </section>
 <section><h2>최근 미니게임 기록 · 관리자 전용 IP</h2><p><small>닉네임, 점수, 충돌 키워드, IP가 표시됩니다. IP는 최대 14일 보관됩니다.</small></p><div id="games">인증 후 표시됩니다.</div></section>
 <script>
-const $=id=>document.getElementById(id);\n
+const $=id=>document.getElementById(id);
+
 const previewModal=$('cutscene-preview-modal'),previewFrame=$('cutscene-preview-frame');
 $('preview-cutscene').onclick=()=>{
  previewModal.classList.add('open');
