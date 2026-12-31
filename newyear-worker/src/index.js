@@ -154,7 +154,7 @@ export default { async fetch(request,env) {
  return env.PRESENCE.get(id).fetch(request);
 }};
 export class PresenceRoom extends DurableObject {
- constructor(ctx,env){super(ctx,env);this.lastSent=new WeakMap();}
+ constructor(ctx,env){super(ctx,env);this.lastSent=new WeakMap();this.lastGameSubmit=new Map();}
  async fetch(request){
   const url=new URL(request.url);
   if(url.pathname==="/admin/logs"){
@@ -174,11 +174,10 @@ export class PresenceRoom extends DurableObject {
    const allowedWords=["좌절","포기","불안","방심","유혹","비교","조급함","후회","흔들림","두려움","망설임","집중력"];
    const word=allowedWords.includes(data.word)?data.word:"방심";
    const ip=request.headers.get("x-client-ip")||"unavailable",now=Date.now();
-   const rates=(await this.ctx.storage.get("gameRates"))||{};
-   if(rates[ip]&&now-rates[ip]<3000)return new Response("Too many submissions",{status:429});
-   rates[ip]=now;
-   for(const [key,value] of Object.entries(rates))if(now-value>60*60*1000)delete rates[key];
-   await this.ctx.storage.put("gameRates",rates);
+   const lastSubmit=this.lastGameSubmit.get(ip)||0;
+   if(now-lastSubmit<3000)return new Response("Too many submissions",{status:429});
+   this.lastGameSubmit.set(ip,now);
+   for(const [key,value] of this.lastGameSubmit)if(now-value>60*1000)this.lastGameSubmit.delete(key);
    const client=parseClient(request.headers.get("x-client-ua")||"");
    const audit=(await this.ctx.storage.get("gameAudit"))||[];
    audit.push({id:crypto.randomUUID(),nickname,score,word,durationMs,ip,client,time:now});
