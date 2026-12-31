@@ -62,7 +62,19 @@ small{color:#aeb9d8}
 </section>
 <section><h2>최근 미니게임 기록 · 관리자 전용 IP</h2><p><small>닉네임, 점수, 충돌 키워드, IP가 표시됩니다. IP는 최대 14일 보관됩니다.</small></p><div id="games">인증 후 표시됩니다.</div></section>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);\n
+const previewModal=$('cutscene-preview-modal'),previewFrame=$('cutscene-preview-frame');
+$('preview-cutscene').onclick=()=>{
+ previewModal.classList.add('open');
+ previewFrame.src='https://ggil123.github.io/newyear/?cutscene=preview&v='+Date.now();
+};
+$('close-cutscene-preview').onclick=()=>{
+ previewModal.classList.remove('open');previewFrame.src='about:blank';
+};
+previewModal.addEventListener('click',event=>{
+ if(event.target===previewModal){previewModal.classList.remove('open');previewFrame.src='about:blank';}
+});
+
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(id,items,chat){
  const el=$(id);el.replaceChildren();
