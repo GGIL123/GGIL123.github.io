@@ -61,7 +61,7 @@ small{color:#aeb9d8}
 <div id="messages">인증 후 표시됩니다.</div>
 </section>
 <section><h2>최근 미니게임 기록 · 관리자 전용 IP</h2><p><small>닉네임, 점수, 충돌 키워드, IP가 표시됩니다. IP는 최대 14일 보관됩니다.</small></p><div id="games">인증 후 표시됩니다.</div></section>
-<section><h2>🎬 2027 새해 컷씬 미리보기</h2><p><small>새 탭에서 30초 전체 컷씬을 재생합니다. 실제 자정 이벤트와는 별개입니다.</small></p><a href="https://ggil123.github.io/newyear/?cutscene=preview&v=20261231b" target="_blank" rel="noopener" style="display:inline-block;padding:13px 18px;border-radius:10px;background:linear-gradient(110deg,#d6ad58,#5b93d5);color:#071326;font-weight:800;text-decoration:none">▶ 30초 컷씬 미리보기 열기</a></section>
+<section><h2>🎬 2027 새해 컷씬 미리보기</h2><p><small>새 탭에서 30초 전체 컷씬을 재생합니다. 실제 자정 이벤트와는 별개입니다.</small></p><a href="https://ggil123.github.io/newyear/?cutscene=preview&v=20261231c" target="_blank" rel="noopener" style="display:inline-block;padding:13px 18px;border-radius:10px;background:linear-gradient(110deg,#d6ad58,#5b93d5);color:#071326;font-weight:800;text-decoration:none">▶ 30초 컷씬 미리보기 열기</a></section>
 <script>
 const $=id=>document.getElementById(id);
 
