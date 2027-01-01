@@ -248,6 +248,10 @@ textarea.field{min-height:100px;resize:vertical}
  .mobile-nav button{border:0;border-radius:7px;background:transparent;color:#849188;padding:5px 2px;font-size:8px;font-weight:800}
  .mobile-nav button span{display:block;margin-bottom:3px;font-size:15px}
  .mobile-nav button.active{background:var(--accent-soft);color:var(--accent)}
+ .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:15px}
+ .more-link{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fbfcfa;color:#52665a;text-align:left;font-size:10px;font-weight:800}
+ .more-link span{width:23px;text-align:center;color:var(--accent);font-size:15px}
+ .more-link:hover{background:var(--accent-soft);border-color:#cbdccc}
  .page-heading{align-items:flex-start;flex-direction:column;margin-bottom:14px;gap:7px}.page-heading h1{font-size:26px}
  .hero-card{min-height:205px;padding:21px 18px}.hero-card h2{max-width:245px;font-size:25px}.hero-card p{max-width:235px;font-size:9px}.hero-art{right:-19px;bottom:-14px;transform:scale(.74);transform-origin:bottom right;opacity:.65}
  .quick-stats{grid-template-columns:repeat(2,1fr);margin:15px 0 18px}.stat-card{padding:10px 11px;border-bottom:1px solid var(--line)}.stat-card:nth-child(2){border-right:0}.stat-value{font-size:18px}
@@ -327,7 +331,7 @@ textarea.field{min-height:100px;resize:vertical}
   <section class="view" id="view-campus">
    <div class="page-heading"><div><div class="eyebrow">EXPLORE THE WORLD</div><h1>캠퍼스 지도 ⌖</h1><p>건물을 선택하면 시설 정보를 확인할 수 있습니다.</p></div><div class="today-chip">10 PLACES · 1 CAMPUS</div></div>
    <section class="panel"><div class="panel-head"><h3>＋ 병원 전체 배치도</h3><span style="font-size:9px;color:#9aa89f">ISOMETRIC CAMPUS</span></div><div class="panel-body"><div class="campus-map" style="position:relative;border-radius:15px;overflow:hidden;background:linear-gradient(160deg,#dff1f5,#eff7e9);"><svg viewBox="0 0 1000 570" style="display:block;width:100%;height:auto" role="img" aria-label="병원 배치도"><defs><pattern id="mapgrass" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M4 10l3 -4m0 4l3 -4" stroke="#85b982" stroke-width="1" opacity=".5"/></pattern></defs><polygon points="500,25 955,285 500,545 45,285" fill="#b5dcae" stroke="#8ac08b" stroke-width="5"/><polygon points="500,25 955,285 500,545 45,285" fill="url(#mapgrass)"/><path d="M500 285L500 130M500 285L230 235M500 285L760 225M500 285L250 395M500 285L745 400M500 285L500 455" stroke="#f7efd9" stroke-width="24" fill="none" stroke-linecap="round"/><polygon points="500,245 555,275 500,306 445,275" fill="#dce8d9" stroke="#fff" stroke-width="4"/><circle cx="500" cy="275" r="17" fill="#82cbd1" stroke="#fff" stroke-width="3"/><g class="map-building" data-place="observatory" tabindex="0" role="button"><polygon points="230,135 315,183 230,230 145,183" fill="#e9cc8d" stroke="#fff" stroke-width="3"/><polygon points="145,183 230,230 230,260 145,213" fill="#c7ad7d"/><polygon points="230,230 315,183 315,213 230,260" fill="#b9945c"/><text x="230" y="177" text-anchor="middle" font-size="27">◎</text><text x="230" y="286" text-anchor="middle" fill="#365d47" font-size="16" font-weight="900">전망 정자</text></g><g class="map-building" data-place="ward" tabindex="0" role="button"><polygon points="500,72 620,140 500,208 380,140" fill="#f8fff8" stroke="#fff" stroke-width="4"/><polygon points="380,140 500,208 500,250 380,182" fill="#c9e1ce"/><polygon points="500,208 620,140 620,182 500,250" fill="#a9d0b2"/><text x="500" y="137" text-anchor="middle" font-size="34">＋</text><text x="500" y="292" text-anchor="middle" fill="#365d47" font-size="16" font-weight="900">본관 병동</text></g><g class="map-building" data-place="dining" tabindex="0" role="button"><polygon points="765,130 845,175 765,220 685,175" fill="#f3dca5" stroke="#fff" stroke-width="3"/><polygon points="685,175 765,220 765,250 685,205" fill="#d7bd87"/><polygon points="765,220 845,175 845,205 765,250" fill="#c9a76a"/><text x="765" y="171" text-anchor="middle" font-size="27">≋</text><text x="765" y="277" text-anchor="middle" fill="#365d47" font-size="15" font-weight="900">햇살 식당</text></g><g class="map-building" data-place="pool" tabindex="0" role="button"><polygon points="225,330 310,378 225,426 140,378" fill="#9ed4df" stroke="#fff" stroke-width="3"/><polygon points="140,378 225,426 225,455 140,407" fill="#83b9c8"/><polygon points="225,426 310,378 310,407 225,455" fill="#68a4b7"/><text x="225" y="374" text-anchor="middle" font-size="27">≈</text><text x="225" y="478" text-anchor="middle" fill="#365d47" font-size="15" font-weight="900">수영장</text></g><g class="map-building" data-place="arcade" tabindex="0" role="button"><polygon points="760,330 850,380 760,430 670,380" fill="#9bd0a8" stroke="#fff" stroke-width="3"/><polygon points="670,380 760,430 760,460 670,410" fill="#83b995"/><polygon points="760,430 850,380 850,410 760,460" fill="#649c79"/><text x="760" y="375" text-anchor="middle" font-size="27">⊞</text><text x="760" y="485" text-anchor="middle" fill="#365d47" font-size="15" font-weight="900">게임 센터</text></g><g class="map-building" data-place="greenhouse" tabindex="0" role="button"><polygon points="380,420 450,460 380,500 310,460" fill="#a5d2a6" stroke="#fff" stroke-width="3"/><text x="380" y="456" text-anchor="middle" font-size="25">♧</text><text x="380" y="525" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">온실</text></g><g class="map-building" data-place="library" tabindex="0" role="button"><polygon points="500,430 570,470 500,510 430,470" fill="#c3e0e8" stroke="#fff" stroke-width="3"/><text x="500" y="466" text-anchor="middle" font-size="25">▤</text><text x="500" y="535" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">도서관</text></g><g class="map-building" data-place="lounge" tabindex="0" role="button"><polygon points="650,420 725,462 650,504 575,462" fill="#e4e8d3" stroke="#fff" stroke-width="3"/><text x="650" y="458" text-anchor="middle" font-size="25">▰</text><text x="650" y="530" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">라운지</text></g><g class="map-building" data-place="gym" tabindex="0" role="button"><polygon points="865,450 930,487 865,524 800,487" fill="#f0dca9" stroke="#fff" stroke-width="3"/><text x="865" y="484" text-anchor="middle" font-size="24">◉</text><text x="865" y="550" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">체육관</text></g><g class="map-building" data-place="lobby" tabindex="0" role="button"><polygon points="500,245 570,285 500,325 430,285" fill="#d4e7ec" stroke="#fff" stroke-width="3"/><text x="500" y="288" text-anchor="middle" font-size="26">▯</text><text x="500" y="352" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">중앙 로비</text></g></svg></div></div></section>
-   <div style="height:17px"></div><div class="section-toolbar"><div><strong style="font-size:13px">장소별 안내</strong><div style="margin-top:4px;color:#98a59c;font-size:10px">원하는 건물을 선택해 자세한 설명을 확인해 봐.</div></div><span class="today-chip">10 LOCATIONS</span></div>
+   <div style="height:17px"></div><div class="section-toolbar"><div><strong style="font-size:13px">장소별 안내</strong><div style="margin-top:4px;color:#98a59c;font-size:10px">건물을 선택하면 시설별 상세 정보를 확인할 수 있습니다.</div></div><span class="today-chip">10 LOCATIONS</span></div>
    <div class="place-card-grid" id="placeCards"></div>
   </section>
 
@@ -355,7 +359,7 @@ textarea.field{min-height:100px;resize:vertical}
     <section class="panel"><div class="panel-head"><h3>▤ 오늘의 도전</h3><span style="font-size:9px;color:#99a69e">DAILY QUEST</span></div><div class="panel-body"><div class="quest-list"><div class="quest"><span class="quest-icon">⌖</span><div class="quest-copy"><strong>캠퍼스 둘러보기</strong><small>시설 정보 확인</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">▯</span><div class="quest-copy"><strong>병실 상세 확인</strong><small>병실 상세 화면 열어보기</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">✦</span><div class="quest-copy"><strong>별 모으기 도전</strong><small>별 10개 수집</small></div><span class="quest-reward">+20 P</span></div></div></div></section>
     <section class="panel"><div class="panel-head"><h3>◇ 내 활동 기록</h3><button data-go="collection">도감 →</button></div><div class="panel-body"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8a9b90"><span>수집 배지</span><strong id="questBadgeCount" style="color:var(--deep)">0 / 5</strong></div><div class="progress"><span id="badgeProgress"></span></div><p style="color:#9aa79f;font-size:9px;line-height:1.6;margin:11px 0 0">과제를 완료하면 배지와 포인트가 지급됩니다.</p></div></section>
    </div>
-   <div class="game-play" id="gamePlay" style="display:none"><h3 id="gameTitle" style="margin:0 0 7px;font-size:14px">별 모으기</h3><p id="gameInstruction">아래 별 버튼을 10번 눌러봐!</p><button id="starButton">✦</button><div class="progress"><span id="starProgress"></span></div><p id="starCount">0 / 10</p></div>
+   <div class="game-play" id="gamePlay" style="display:none"><h3 id="gameTitle" style="margin:0 0 7px;font-size:14px">별 모으기</h3><p id="gameInstruction">별 버튼을 10회 선택하면 도전이 완료됩니다.</p><button id="starButton">✦</button><div class="progress"><span id="starProgress"></span></div><p id="starCount">0 / 10</p></div>
   </section>
 
   <section class="view" id="view-events">
@@ -400,7 +404,7 @@ textarea.field{min-height:100px;resize:vertical}
  <button data-page="campus"><span>⌖</span>지도</button>
  <button data-page="rooms"><span>▯</span>병실</button>
  <button data-page="board"><span>▤</span>게시판</button>
- <button data-page="play"><span>✦</span>놀이터</button>
+ <button id="moreMenuButton"><span>＋</span>더 보기</button>
 </nav>
 
 <div class="modal-bg" id="roomModal"><div class="modal">
@@ -423,6 +427,7 @@ textarea.field{min-height:100px;resize:vertical}
  <button class="primary-btn" type="submit">등록</button>
 </form></div>
 <div class="modal-bg" id="noticeModal"><div class="modal"><div class="modal-head"><h2>공지</h2><button class="modal-x" data-close="noticeModal">✕</button></div><p class="modal-desc">메뉴와 시설 안내가 업데이트되었습니다. 홈, 캠퍼스, 병실, 게시판, 놀이터를 이용할 수 있습니다.</p><button class="primary-btn" data-close="noticeModal">확인</button></div></div>
+<div class="modal-bg" id="moreMenuModal"><div class="modal"><div class="modal-head"><h2>전체 메뉴</h2><button class="modal-x" data-close="moreMenuModal">✕</button></div><p class="modal-desc">추가 메뉴를 선택하세요.</p><div class="more-grid"><button class="more-link" data-page="play" data-close="moreMenuModal"><span>▶</span>놀이터</button><button class="more-link" data-page="events" data-close="moreMenuModal"><span>▦</span>일정 · 이벤트</button><button class="more-link" data-page="mail" data-close="moreMenuModal"><span>✉</span>우편함</button><button class="more-link" data-page="collection" data-close="moreMenuModal"><span>◇</span>수집 도감</button><button class="more-link" data-page="profile" data-close="moreMenuModal"><span>◉</span>내 프로필</button><button class="more-link" data-page="settings" data-close="moreMenuModal"><span>⚙</span>환경 설정</button></div></div></div>
 <div class="modal-bg" id="searchModal"><div class="modal search-modal"><div class="modal-head"><h2>전체 검색</h2><button class="modal-x" data-close="searchModal">✕</button></div><div class="search-row"><span style="color:#819087">⌕</span><input id="searchInput" type="search" placeholder="메뉴, 시설, 병실 검색" autocomplete="off"></div><div class="search-results" id="searchResults"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -432,7 +437,7 @@ textarea.field{min-height:100px;resize:vertical}
  const defaults={nickname:"방문자",avatar:"●",theme:"mint",motion:false,points:0,chosenRoom:null,furniture:{bed:true,desk:true,plant:true,lamp:false},visitorRule:"누구나 방문 가능",posts:[],mails:[],stars:0,badges:[]};
  let data;
  try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(storeKey)||"{}"));const oldAvatars={"🐣":"●","🐰":"○","🐻":"◆","🐸":"◇","🦊":"■","🐼":"□","🐱":"▲","🐧":"△"};if(oldAvatars[data.avatar])data.avatar=oldAvatars[data.avatar];data.furniture=Object.assign({},defaults.furniture,data.furniture||{});if(!Array.isArray(data.posts))data.posts=[];if(!Array.isArray(data.mails))data.mails=[];if(!Array.isArray(data.badges))data.badges=[]}catch(e){data=Object.assign({},defaults)}
- function persist(){try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){notify("저장 공간에 접근할 수 없어. 브라우저 설정을 확인해 봐.")}}
+ function persist(){try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){notify("저장 공간에 접근할 수 없어. 브라우저 설정을 확인하세요.")}}
  function notify(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove("show"),2400)}
  const pages=["home","campus","rooms","board","play","events","mail","collection","profile","settings"];
  const titles={home:"홈",campus:"캠퍼스 지도",rooms:"개인 병실",board:"게시판",play:"놀이터",events:"일정 · 이벤트",mail:"우편함",collection:"수집 도감",profile:"내 프로필",settings:"환경 설정"};
@@ -464,6 +469,7 @@ textarea.field{min-height:100px;resize:vertical}
  $("#saveProfile").addEventListener("click",saveProfile);
  $("#topProfile").addEventListener("click",()=>go("profile"));
  $("#settingsButton").addEventListener("click",()=>go("settings"));
+ $("#moreMenuButton").addEventListener("click",()=>$("#moreMenuModal").classList.add("show"));
  $("#notificationButton").addEventListener("click",()=>$("#noticeModal").classList.add("show"));
  function getSearchEntries(){
   return [
@@ -487,7 +493,7 @@ textarea.field{min-height:100px;resize:vertical}
  const today=new Date();$("#todayLabel").textContent=today.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"})+" · CAMPUS";
  const places=[
   ["ward","＋","본관 병동","개인 병실 17개가 모여 있는 병원의 중심 건물.","main"],
-  ["lobby","▯","중앙 로비","친구들과 처음 만나는 캠퍼스의 중심 장소.","blue"],
+  ["lobby","▯","중앙 로비","캠퍼스에 처음 도착하는 이용자를 위한 중앙 공간.","blue"],
   ["dining","≋","햇살 식당","창가 테이블과 디저트 코너가 있는 식당.","gold"],
   ["lounge","▰","구름 라운지","편한 소파와 작은 테이블이 있는 휴식 공간.","pink"],
   ["arcade","⊞","게임 센터","아케이드와 미니게임을 즐기는 공간.","green"],
