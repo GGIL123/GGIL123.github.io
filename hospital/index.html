@@ -257,7 +257,7 @@ function renderRoom(){
  $("myRoomTitle").textContent=r.room_no+"호";$("myRoomSub").textContent=(r.owner_name?esc(r.owner_name)+"의 개인실":"미등록 공간")+" · "+(mine?"내 공간":isAdmin?"관리자 보기":"방문 중");
  $("roomOwnerLabel").textContent=r.owner_name?"OWNER · "+r.owner_name:"UNCLAIMED";
  $("roomCanvasCaption").textContent=editable?"가구를 누른 채 이동해 배치할 수 있습니다.":"방 소유자만 가구 배치를 변경할 수 있습니다.";
- $("visitorMode").value=r.visitors||"open";$("visitorMode").disabled=!mine||!apiOnline;
+ $("visitorMode").value=r.visitors||"open";$("visitorMode").disabled=!mine;
  $("addFurniture").disabled=!editable;$("resetFurniture").disabled=!editable;
  const decor=Array.isArray(r.decor)?r.decor:defaultFurniture();furniture=JSON.parse(JSON.stringify(decor));
  renderFurniture(editable);
@@ -300,6 +300,7 @@ function renderAdmin(){
  $("adminRoomList").innerHTML=rooms.map(r=>'<div class="admin-row"><span>'+r.room_no+'호 · '+esc(r.owner_name||"비어 있음")+'</span><button data-resetroom="'+r.room_no+'">초기화</button></div>').join("");
  $("adminPostList").innerHTML=posts.map(p=>'<div class="admin-row"><span>'+esc(p.title)+' <small>· '+esc(p.nickname||"")+'</small></span><button data-delpost="'+p.id+'">삭제</button></div>').join("")||'<div class="empty">게시글 없음</div>';
  document.querySelectorAll("[data-delnotice]").forEach(b=>b.onclick=async()=>{try{await api("/api/admin/notices/"+b.dataset.delnotice,"DELETE");await refreshData();renderAdmin();toast("공지를 삭제했습니다.");}catch(e){toast(e.message);}});
+ document.querySelectorAll("[data-transferroom]").forEach(b=>b.onclick=async()=>{const nickname=prompt("양도할 계정의 닉네임을 입력하세요.");if(!nickname)return;try{await api("/api/admin/rooms/"+b.dataset.transferroom+"/transfer","POST",{nickname:nickname.trim()});await refreshData();renderAdmin();toast("방 소유권을 양도했습니다.");}catch(e){toast(e.message);}});
  document.querySelectorAll("[data-resetroom]").forEach(b=>b.onclick=async()=>{if(!confirm(b.dataset.resetroom+"호를 초기화할까요?"))return;try{await api("/api/admin/rooms/"+b.dataset.resetroom+"/reset","POST",{});await refreshData();renderAdmin();toast("방을 초기화했습니다.");}catch(e){toast(e.message);}});
  document.querySelectorAll("[data-delpost]").forEach(b=>b.onclick=async()=>{if(!confirm("게시글을 삭제할까요?"))return;try{await api("/api/admin/posts/"+b.dataset.delpost,"DELETE");await refreshData();renderAdmin();toast("게시글을 삭제했습니다.");}catch(e){toast(e.message);}});
 }
