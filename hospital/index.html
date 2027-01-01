@@ -465,14 +465,16 @@ textarea.field{min-height:100px;resize:vertical}
  $("#topProfile").addEventListener("click",()=>go("profile"));
  $("#settingsButton").addEventListener("click",()=>go("settings"));
  $("#notificationButton").addEventListener("click",()=>$("#noticeModal").classList.add("show"));
- const searchEntries=[
-  ...pages.map(p=>({label:titles[p],sub:"메뉴",page:p,icon:"⌂"})),
-  ...places.map(p=>({label:p[2],sub:"캠퍼스 시설",place:p[0],icon:p[1]})),
-  ...Array.from({length:17},(_,i)=>({label:(101+i)+"호",sub:"개인 병실",room:101+i,icon:"▯"}))
- ];
+ function getSearchEntries(){
+  return [
+   ...pages.map(p=>({label:titles[p],sub:"메뉴",page:p,icon:"⌂"})),
+   ...places.map(p=>({label:p[2],sub:"캠퍼스 시설",place:p[0],icon:p[1]})),
+   ...Array.from({length:17},(_,i)=>({label:(101+i)+"호",sub:"개인 병실",room:101+i,icon:"▯"}))
+  ];
+ }
  function renderSearch(q){
   const term=q.trim().toLowerCase();
-  const results=searchEntries.filter(x=>(x.label+" "+x.sub).toLowerCase().includes(term)).slice(0,12);
+  const results=getSearchEntries().filter(x=>(x.label+" "+x.sub).toLowerCase().includes(term)).slice(0,12);
   $("#searchResults").innerHTML=results.length?results.map((x,i)=>'<button class="search-result" data-search-index="'+i+'"><span style="width:24px;text-align:center;font-size:15px;color:var(--accent)">'+x.icon+'</span><span>'+x.label+'<small>'+x.sub+'</small></span><span class="search-key">열기</span></button>').join(""):'<div class="empty-state">검색 결과가 없습니다.</div>';
   $("#searchResults [data-search-index]").forEach((b,i)=>b.addEventListener("click",()=>{
    const x=results[i];$("#searchModal").classList.remove("show");
