@@ -302,7 +302,7 @@ textarea.field{min-height:105px;resize:vertical}
     <div class="stat-card"><div class="stat-top">오늘의 방문 <span class="stat-icon">☀️</span></div><div class="stat-value">환영해!</div><div class="stat-note">즐거운 하루 보내기</div></div>
    </div>
    <div class="home-grid">
-    <section class="panel"><div class="panel-head"><h3>🗺️ 캠퍼스 미리보기</h3><button data-go="campus">전체 지도 →</button></div><div class="panel-body"><div class="mini-map"><div class="map-pin main-pin">🏥</div><div class="map-pin pin-a">🌳</div><div class="map-pin pin-b">🍽️</div><div class="map-pin pin-c">🕹️</div><div class="map-pin pin-d">🔭</div><div class="map-caption">10개의 공간을 탐험해 봐!</div></div><div class="place-strip"><button class="place-chip" data-place-jump="lobby"><span>🚪</span>로비</button><button class="place-chip" data-place-jump="dining"><span>🍽️</span>식당</button><button class="place-chip" data-place-jump="arcade"><span>🕹️</span>게임 센터</button><button class="place-chip" data-place-jump="garden"><span>🌿</span>정원</button></div></div></section>
+    <section class="panel"><div class="panel-head"><h3>🗺️ 캠퍼스 미리보기</h3><button data-go="campus">전체 지도 →</button></div><div class="panel-body"><div class="mini-map"><div class="map-pin main-pin">🏥</div><div class="map-pin pin-a">🌳</div><div class="map-pin pin-b">🍽️</div><div class="map-pin pin-c">🕹️</div><div class="map-pin pin-d">🔭</div><div class="map-caption">10개의 공간을 탐험해 봐!</div></div><div class="place-strip"><button class="place-chip" data-place-jump="lobby"><span>🚪</span>로비</button><button class="place-chip" data-place-jump="dining"><span>🍽️</span>식당</button><button class="place-chip" data-place-jump="arcade"><span>🕹️</span>게임 센터</button><button class="place-chip" data-place-jump="greenhouse"><span>🌿</span>정원</button></div></div></section>
     <section class="panel"><div class="panel-head"><h3>📌 병원 알림</h3><button data-go="board">게시판 →</button></div><div class="panel-body"><div class="notice-list"><div class="notice-item"><div class="notice-icon">🌱</div><div><strong>캠퍼스가 새단장했어!</strong><small>새로운 장소와 메뉴를 둘러봐.</small><span class="notice-tag">안내</span></div></div><div class="notice-item"><div class="notice-icon">🛏️</div><div><strong>나만의 병실을 꾸며봐</strong><small>가구 배치 미리보기를 이용할 수 있어.</small><span class="notice-tag">공간</span></div></div><div class="notice-item"><div class="notice-icon">🎮</div><div><strong>놀이터 오픈!</strong><small>별 모으기 미니게임에 도전해 봐.</small><span class="notice-tag">활동</span></div></div></div><div class="event-card"><div class="event-date">01<small>JAN</small></div><div><strong>새해 캠퍼스 산책</strong><p>올해의 첫날, 새로운 공간 구경하기</p></div></div></div></section>
    </div>
   </section>
@@ -541,7 +541,7 @@ textarea.field{min-height:105px;resize:vertical}
  $("#gamePlay").style.display="none";
  $$("[data-game]").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.game!=="stars"){notify("다른 미니게임은 다음 업데이트에서 열릴 예정이야.");return}
-  $("#gamePlay").style.display="block";$("#gamePlay").scrollIntoView({behavior:"smooth",block:"center"});$("#starCount").textContent=data.stars+" / 10";
+  $("#gamePlay").style.display="block";$("#gamePlay").scrollIntoView({behavior:"smooth",block:"center"});$("#starCount").textContent=data.stars+" / 10";$("#starProgress").style.width=Math.min(100,data.stars*10)+"%";
  }));
  $("#starButton").addEventListener("click",()=>{
   if(data.stars>=10){notify("오늘의 별 모으기 도전을 완료했어!");return}
