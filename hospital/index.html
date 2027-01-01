@@ -2,347 +2,566 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eef7ef">
-<title>정신병원 | CAMPUS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f8f3">
+<title>정신병원 | OUR LITTLE WORLD</title>
 <style>
-:root{--ink:#243b31;--muted:#82948a;--green:#39956b;--green-dark:#287751;--line:#dce9df;--cream:#f8fbf7;--shadow:0 16px 44px #264d3510}
+:root{
+ --bg:#f2f7f2;--surface:#fff;--surface2:#f8fbf8;--ink:#263b31;--muted:#83958b;--line:#e2ebe4;
+ --green:#4ca779;--green2:#72c393;--deep:#287a53;--mint:#e7f5eb;--blue:#7db5d0;--gold:#e8bd70;
+ --shadow:0 12px 32px #244a3310;--radius:20px;--nav:#fbfdfb;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f1f7f1;color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif}
-button{font:inherit;cursor:pointer}
-.topbar{height:68px;padding:0 clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;background:#ffffffed;border-bottom:1px solid #e4ede5;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:950;letter-spacing:-.7px}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(145deg,#73c995,#38976b);box-shadow:0 5px 13px #3c9a6b30;font-size:22px}
-.top-right{display:flex;align-items:center;gap:14px}
-.top-caption{font-size:10px;color:#91a198;font-weight:850;letter-spacing:1.5px}
-.open-status{display:flex;align-items:center;gap:8px;background:#f0f8f2;border:1px solid #dceee1;border-radius:99px;padding:8px 12px;color:#498a64;font-size:11px;font-weight:900}
-.open-status i{width:7px;height:7px;background:#55b77f;border-radius:50%;box-shadow:0 0 0 4px #55b77f20}
-.page{width:min(1500px,100%);margin:auto;padding:28px clamp(12px,2.8vw,38px) 54px}
-.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 3px 20px}
-.overline{font-size:10px;font-weight:950;letter-spacing:2px;color:#529a70}
-h1{margin:6px 0 6px;font-size:clamp(28px,3.6vw,42px);letter-spacing:-1.8px;line-height:1.1}
-.intro p{margin:0;color:#819289;font-size:13px}
-.weather{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);white-space:nowrap}
-.weather-icon{font-size:25px}
-.weather b{display:block;font-size:12px}
-.weather small{display:block;margin-top:3px;color:#94a39a;font-size:10px}
-.map-shell{overflow:hidden;border:1px solid #d8e6db;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
-.map-toolbar{height:58px;padding:0 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e8efe9}
-.map-title{font-size:14px;font-weight:950;letter-spacing:-.2px}
-.map-title span{margin-left:8px;color:#98a69e;font-size:9px;font-weight:900;letter-spacing:1.5px}
-.map-stats{display:flex;gap:7px}
-.map-stats span{padding:7px 10px;border:1px solid #e7eee8;border-radius:9px;background:#fafdfa;color:#71877a;font-size:10px;font-weight:850}
-.map-stage{position:relative;overflow:hidden;background:linear-gradient(180deg,#dff1f7 0%,#eaf5ee 54%,#e1f0df 100%)}
-.map-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 16% 12%,#fff9,transparent 25%),radial-gradient(ellipse at 84% 17%,#fff8,transparent 22%);pointer-events:none}
-.map-stage svg{position:relative;z-index:1;display:block;width:100%;height:auto}
-.map-tag{position:absolute;top:15px;left:16px;z-index:2;padding:8px 11px;border-radius:10px;border:1px solid #ffffffbd;background:#ffffffc9;color:#678477;font-size:9px;font-weight:950;letter-spacing:1.5px;backdrop-filter:blur(9px)}
-.map-help{position:absolute;right:16px;top:15px;z-index:2;padding:8px 11px;border-radius:10px;border:1px solid #ffffffbd;background:#ffffffc9;color:#718a7c;font-size:10px;font-weight:800;backdrop-filter:blur(9px)}
-.poi{cursor:pointer;outline:none;transition:filter .16s}
-.poi:hover{filter:brightness(1.06) drop-shadow(0 7px 5px #31563b25)}
-.poi:focus .roof{stroke:#258b5c;stroke-width:5}
-.poi.selected .roof{stroke:#258b5c;stroke-width:5}
-.poi-label{font-family:inherit;font-size:18px;font-weight:950;fill:#345d47;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
-.poi-sub{font-family:inherit;font-size:11px;font-weight:850;fill:#789383;paint-order:stroke;stroke:#fff;stroke-width:3px}
-.building-shadow{fill:#466c4b;opacity:.17;filter:url(#blur)}
-.detail-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:15px 19px 16px;border-top:1px solid #e5eee7;background:#fff}
-.detail-main{display:flex;align-items:center;gap:13px;min-width:0}
-.detail-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#edf8ef,#dcefe1);font-size:24px}
-.detail-copy strong{display:block;font-size:14px}
-.detail-copy p{margin:4px 0 0;color:#85978c;font-size:11px;line-height:1.5}
-.detail-actions{display:flex;gap:8px}
-.btn{border:1px solid #dce9df;border-radius:11px;padding:10px 14px;background:#f8fbf8;color:#50755f;font-size:11px;font-weight:900;white-space:nowrap}
-.btn.main{border-color:transparent;background:linear-gradient(135deg,#66bd8a,#38966b);color:#fff;box-shadow:0 5px 12px #429d6d2b}
-.rooms-section{margin-top:29px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 3px 12px}
-.section-head h2{margin:0;font-size:19px;letter-spacing:-.7px}
-.section-head p{margin:0;color:#8a9b91;font-size:11px}
-.room-grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:8px}
-.room-tile{border:1px solid #dce9df;border-radius:14px;background:#fff;padding:12px 4px 10px;text-align:center;color:#587462;box-shadow:0 4px 13px #284d3508;transition:transform .15s,border-color .15s,background .15s}
-.room-tile:hover{transform:translateY(-3px);border-color:#9bcfad;background:#f7fcf8}
-.room-door{display:block;width:23px;height:24px;margin:0 auto 7px;position:relative;border:2px solid #91b79d;border-bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#e4f1e7,#f9fff9)}
-.room-door:after{content:"";position:absolute;right:4px;bottom:4px;width:3px;height:3px;border-radius:50%;background:#80ac8c}
-.room-tile b{display:block;font-size:12px}
-.room-tile small{display:block;margin-top:4px;color:#9ba99f;font-size:9px}
-.bottom-note{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:19px;padding:14px 17px;background:#eaf4ec;border:1px solid #dceade;border-radius:15px;color:#6e8778;font-size:11px;line-height:1.6}
-.bottom-note strong{color:#4c7059}
-.footer{text-align:center;padding:23px 0 0;color:#a0aea5;font-size:10px}
-.modal-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:#1c3a2c75;backdrop-filter:blur(5px)}
-.modal-backdrop.visible{display:flex}
-.modal{width:min(420px,100%);padding:22px;border:1px solid #e2ece5;border-radius:22px;background:#fff;box-shadow:0 24px 80px #183a2945}
-.modal-head{display:flex;align-items:center;justify-content:space-between}
-.modal h2{margin:0;font-size:22px}
-.close{width:34px;height:34px;border:0;border-radius:10px;background:#eff6f0;color:#5e7a68}
-.modal p{margin:12px 0 17px;color:#829389;font-size:12px;line-height:1.7}
-.modal label{display:block;color:#5d7968;font-size:11px;font-weight:900}
-.modal input,.modal select{display:block;width:100%;margin:7px 0 13px;padding:12px;border:1px solid #dce9df;border-radius:11px;background:#fbfdfb;color:var(--ink);font:inherit}
-.modal .btn{width:100%;padding:12px}
-.modal .btn+.btn{margin-top:8px}
-.toast{position:fixed;z-index:40;left:50%;bottom:22px;max-width:calc(100vw - 28px);padding:11px 16px;border-radius:12px;background:#294e3b;color:#fff;font-size:12px;text-align:center;opacity:0;transform:translate(-50%,15px);pointer-events:none;transition:.2s}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:14px}
+body[data-theme="blue"]{--green:#579abd;--green2:#8bc3de;--deep:#347c9e;--mint:#e8f4fa;--bg:#f1f7fa}
+body[data-theme="lavender"]{--green:#8d83bd;--green2:#b0a7d6;--deep:#655b9a;--mint:#f0eef9;--bg:#f5f3fa}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #80c99e;outline-offset:2px}
+.appbar{height:70px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:11px;min-width:230px;border:0;background:none;padding:0;color:var(--ink);text-align:left}
+.brand-mark{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;color:white;font-size:22px;font-weight:900;background:linear-gradient(145deg,var(--green2),var(--deep));box-shadow:0 6px 14px color-mix(in srgb,var(--green) 25%,transparent)}
+.brand-name{font-size:17px;font-weight:950;letter-spacing:-.7px}
+.brand-sub{display:block;font-size:9px;color:#99a79e;font-weight:850;letter-spacing:1.6px;margin-top:2px}
+.bar-center{display:flex;align-items:center;gap:8px;color:#8a9b91;font-size:11px;font-weight:800}
+.bar-pill{padding:7px 11px;background:var(--surface2);border:1px solid var(--line);border-radius:99px}
+.bar-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{position:relative;width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#6c8375;display:grid;place-items:center;font-size:17px}
+.icon-btn .badge-dot{position:absolute;right:7px;top:6px;width:7px;height:7px;border:1px solid white;background:#e7a65c;border-radius:50%}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-size:11px;font-weight:850}
+.user-face{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff0d4;font-size:17px}
+.layout{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:226px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.sidebar{position:sticky;top:70px;height:calc(100vh - 70px);padding:21px 14px 17px 19px;border-right:1px solid var(--line);background:var(--nav);display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.nav-label{padding:0 11px;color:#a1aea5;font-size:9px;font-weight:950;letter-spacing:1.7px}
+.nav-group{display:grid;gap:4px}
+.nav-link{width:100%;border:0;background:transparent;border-radius:12px;padding:10px 11px;display:flex;align-items:center;gap:11px;text-align:left;color:#74867b;font-size:12px;font-weight:800;transition:.15s}
+.nav-link:hover{background:#f0f7f1;color:var(--deep)}
+.nav-link.active{background:var(--mint);color:var(--deep);box-shadow:inset 3px 0 var(--green)}
+.nav-icon{width:21px;text-align:center;font-size:17px}
+.nav-count{margin-left:auto;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#fff0d7;color:#a87432;display:grid;place-items:center;font-size:9px}
+.sidebar-spacer{flex:1}
+.side-profile{padding:12px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f5faf6)}
+.side-profile-top{display:flex;align-items:center;gap:9px}
+.side-avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#fff0d4;font-size:19px}
+.side-profile strong{display:block;font-size:11px}
+.side-profile small{display:block;color:#98a69d;font-size:9px;margin-top:3px}
+.side-edit{width:100%;margin-top:10px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px;color:#688071;font-size:10px;font-weight:850}
+.main{min-width:0;padding:25px clamp(14px,2.4vw,34px) 70px}
+.view{display:none;animation:fadeUp .22s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:0 2px 20px}
+.eyebrow{font-size:9px;letter-spacing:1.9px;font-weight:950;color:var(--green)}
+h1{margin:5px 0 6px;font-size:clamp(25px,3vw,36px);letter-spacing:-1.5px;line-height:1.12}
+.page-heading p{margin:0;color:var(--muted);font-size:12px}
+.today-chip{padding:9px 12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:#708479;font-size:10px;font-weight:850;white-space:nowrap}
+.hero-card{position:relative;min-height:220px;overflow:hidden;border-radius:23px;padding:27px 30px;color:#fff;background:linear-gradient(112deg,#367f61 0%,#55a97b 54%,#91c99a 100%);box-shadow:0 14px 32px #3b8f6324}
+.hero-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 28%,#ffffff40 0 2px,transparent 3px),radial-gradient(circle at 85% 70%,#ffffff32 0 3px,transparent 4px),radial-gradient(circle at 64% 13%,#ffffff22 0 2px,transparent 3px);background-size:47px 43px,61px 57px,39px 41px;opacity:.6}
+.hero-card:after{content:"";position:absolute;width:290px;height:290px;right:5%;top:-80px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 28px #ffffff0e,0 0 0 58px #ffffff0a}
+.hero-copy{position:relative;z-index:2;max-width:540px}
+.hero-label{font-size:9px;font-weight:950;letter-spacing:2px;color:#d5f1df}
+.hero-card h2{margin:10px 0 8px;font-size:clamp(24px,3vw,34px);letter-spacing:-1.2px}
+.hero-card p{margin:0;color:#e4f4e8;font-size:12px;line-height:1.7}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border:1px solid #ffffff55;border-radius:11px;background:#ffffff20;color:#fff;font-size:11px;font-weight:900}
+.hero-art{position:absolute;z-index:1;right:8%;bottom:-11px;width:260px;height:190px}
+.hero-art .sun-disc{position:absolute;right:36px;top:0;width:82px;height:82px;border-radius:50%;background:#ffebaa;box-shadow:0 0 0 14px #ffebaa27}
+.hero-art .cloud-shape{position:absolute;right:110px;top:18px;font-size:43px;color:#fff;opacity:.85}
+.hero-art .building-art{position:absolute;right:29px;bottom:16px;width:184px;height:110px}
+.quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:15px}
+.stat-card{padding:14px 15px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 4px 16px #274b3407}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:#84968b;font-size:10px;font-weight:850}
+.stat-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--mint);font-size:16px}
+.stat-value{margin-top:7px;font-size:22px;font-weight:950;letter-spacing:-.8px}
+.stat-note{margin-top:2px;color:#9aa89f;font-size:9px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:14px;margin-top:15px}
+.panel{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 5px 20px #244a3307;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid #edf2ee}
+.panel-head h3{margin:0;font-size:13px;letter-spacing:-.3px}
+.panel-head button{border:0;background:none;color:var(--green);font-size:10px;font-weight:900}
+.panel-body{padding:15px 17px}
+.mini-map{position:relative;height:205px;overflow:hidden;border-radius:13px;background:linear-gradient(145deg,#dff1f2,#eef6df)}
+.mini-map:before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(35deg,transparent 0 34px,#ffffff50 35px 37px)}
+.mini-map:after{content:"";position:absolute;width:300px;height:130px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-23deg);background:#b2d8ab;border:2px solid #9fc99b;border-radius:35% 20% 30% 25%;box-shadow:0 8px 0 #8bb98b}
+.map-pin{position:absolute;z-index:2;display:grid;place-items:center;width:38px;height:38px;border:2px solid #fff;border-radius:13px;background:#fff;box-shadow:0 5px 12px #456c4a30;font-size:19px}
+.map-pin.main-pin{left:48%;top:36%;width:47px;height:47px;background:#e5f5e9}
+.map-pin.pin-a{left:18%;top:53%}.map-pin.pin-b{right:17%;top:27%}.map-pin.pin-c{right:26%;bottom:13%}.map-pin.pin-d{left:28%;top:16%}
+.map-caption{position:absolute;z-index:3;left:11px;bottom:10px;padding:6px 9px;background:#ffffffd9;border-radius:8px;color:#65806e;font-size:9px;font-weight:900}
+.place-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+.place-chip{border:1px solid #e8efe9;background:#fbfdfb;border-radius:11px;padding:10px 5px;text-align:center;color:#678072;font-size:10px;font-weight:850}
+.place-chip span{display:block;margin-bottom:4px;font-size:18px}
+.notice-list{display:grid;gap:11px}
+.notice-item{display:flex;gap:10px;align-items:flex-start}
+.notice-icon{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:#f2f7f2;display:grid;place-items:center;font-size:15px}
+.notice-item strong{display:block;font-size:11px}
+.notice-item small{display:block;margin-top:3px;color:#9aa89f;font-size:9px;line-height:1.5}
+.notice-tag{display:inline-block;margin-top:5px;padding:3px 6px;border-radius:5px;background:#f0f7f1;color:#669173;font-size:8px;font-weight:900}
+.event-card{margin-top:14px;padding:14px;border:1px solid #e7eee8;border-radius:14px;background:linear-gradient(110deg,#f6fbf6,#f4f8fb);display:flex;align-items:center;gap:12px}
+.event-date{width:44px;height:48px;display:grid;place-items:center;border-radius:11px;background:#fff;border:1px solid #e7eee8;color:var(--green);font-size:17px;font-weight:950}
+.event-date small{font-size:8px;color:#9aa89f}
+.event-card strong{display:block;font-size:11px}
+.event-card p{margin:4px 0 0;color:#8c9b91;font-size:9px}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-card{position:relative;min-height:150px;padding:16px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 5px 20px #244a3307;text-align:left;transition:.16s;color:var(--ink)}
+.feature-card:hover{transform:translateY(-3px);border-color:#b6d9c1;box-shadow:0 12px 25px #244a3310}
+.feature-visual{height:80px;margin:-2px -2px 12px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:39px;background:linear-gradient(145deg,#eff8f0,#e0f0e6);position:relative;overflow:hidden}
+.feature-visual:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 17px,#ffffff4d 18px 19px)}
+.feature-card strong{display:block;font-size:12px}
+.feature-card p{margin:4px 0 0;color:#8d9c92;font-size:10px;line-height:1.5}
+.feature-arrow{position:absolute;right:14px;bottom:14px;color:#9eb5a5}
+.room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.room-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:13px;text-align:left;color:var(--ink);transition:.15s}
+.room-card:hover{transform:translateY(-2px);border-color:#abd5b9}
+.room-art{height:87px;border-radius:11px;margin-bottom:10px;position:relative;overflow:hidden;background:linear-gradient(145deg,#e9f4ef,#f7eddb)}
+.room-art:before{content:"";position:absolute;left:15%;right:15%;bottom:14px;height:35px;background:#fff;border:2px solid #d6e6dc;border-radius:7px;box-shadow:0 8px 0 #cbded0}
+.room-art:after{content:"";position:absolute;left:25%;bottom:24px;width:34%;height:17px;border-radius:5px;background:#9dcbb0}
+.room-num{font-size:12px;font-weight:950}
+.room-state{float:right;color:#92a298;font-size:9px;font-weight:800}
+.room-desc{margin-top:5px;color:#95a39a;font-size:9px}
+.place-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.place-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fff;text-align:left;color:var(--ink);transition:.15s}
+.place-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.place-cover{height:112px;display:grid;place-items:center;font-size:42px;position:relative;background:linear-gradient(145deg,#e4f3eb,#c8e2d2)}
+.place-cover.blue{background:linear-gradient(145deg,#e1f1f7,#c3dfeb)}
+.place-cover.gold{background:linear-gradient(145deg,#fff3d9,#f0dfb3)}
+.place-cover.pink{background:linear-gradient(145deg,#faeaf0,#f0d6e0)}
+.place-cover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 26px,#ffffff32 27px 28px)}
+.place-info{padding:12px}
+.place-info strong{font-size:12px}
+.place-info p{margin:4px 0 0;color:#8b9b91;font-size:10px;line-height:1.5}
+.place-go{display:inline-block;margin-top:9px;color:var(--green);font-size:9px;font-weight:950}
+.section-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.segmented{display:flex;gap:4px;padding:4px;background:#eaf1eb;border-radius:11px}
+.segmented button{border:0;border-radius:8px;padding:7px 11px;background:transparent;color:#819188;font-size:10px;font-weight:900}
+.segmented button.active{background:#fff;color:var(--deep);box-shadow:0 2px 6px #244a3310}
+.primary-btn{border:0;border-radius:11px;padding:10px 14px;background:linear-gradient(135deg,var(--green2),var(--deep));color:#fff;font-size:11px;font-weight:950;box-shadow:0 5px 12px color-mix(in srgb,var(--green) 20%,transparent)}
+.ghost-btn{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:#71867a;font-size:10px;font-weight:900}
+.post-list{display:grid;gap:9px}
+.post{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.post-mark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#f0f7f1;display:grid;place-items:center;font-size:16px}
+.post-main{min-width:0;flex:1}
+.post-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:950}
+.post-title em{font-style:normal;padding:3px 6px;border-radius:5px;background:#fff3db;color:#ad8242;font-size:8px}
+.post-main p{margin:6px 0;color:#74877b;font-size:10px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.post-meta{color:#a0ada4;font-size:9px}
+.post-actions{display:flex;gap:6px}
+.text-action{border:0;background:none;color:#94a298;font-size:9px;padding:3px}
+.game-banner{position:relative;overflow:hidden;padding:22px;border-radius:20px;background:linear-gradient(115deg,#4d8e72,#83bd91);color:#fff}
+.game-banner h2{margin:0 0 6px;font-size:21px}
+.game-banner p{margin:0;color:#e4f3e7;font-size:11px;line-height:1.6}
+.game-banner .big-game-icon{position:absolute;right:7%;top:10px;font-size:80px;opacity:.32}
+.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.activity-card{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.activity-icon{font-size:26px}
+.activity-card h3{margin:8px 0 5px;font-size:12px}
+.activity-card p{min-height:32px;margin:0;color:#8c9b91;font-size:10px;line-height:1.55}
+.activity-card button{width:100%;margin-top:12px}
+.quest-list{display:grid;gap:8px}
+.quest{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid #e9efe9;border-radius:11px;background:#fbfdfb}
+.quest-icon{font-size:18px}
+.quest-copy{flex:1}
+.quest-copy strong{display:block;font-size:10px}
+.quest-copy small{display:block;margin-top:3px;color:#9ba89f;font-size:9px}
+.quest-reward{color:#b28b49;font-size:9px;font-weight:950}
+.progress{height:6px;border-radius:99px;background:#edf2ed;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--deep));border-radius:99px;transition:width .2s}
+.calendar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.calendar-item{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.calendar-date{width:47px;height:49px;flex:0 0 47px;border-radius:12px;background:#f0f7f1;display:grid;place-items:center;color:var(--deep);font-size:18px;font-weight:950}
+.calendar-date small{display:block;margin-top:-7px;color:#92a399;font-size:8px}
+.calendar-item strong{display:block;font-size:11px}
+.calendar-item p{margin:4px 0 0;color:#8e9e94;font-size:9px}
+.mail-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:13px}
+.mail-compose{padding:17px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.mail-compose h3{margin:0 0 7px;font-size:13px}
+.mail-compose p{margin:0 0 13px;color:#8c9b91;font-size:10px;line-height:1.6}
+.field{display:block;width:100%;margin:7px 0 11px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfdfb;color:var(--ink);font-size:11px}
+textarea.field{min-height:105px;resize:vertical}
+.mail-list{display:grid;gap:8px;align-content:start}
+.mail-item{padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.mail-item strong{font-size:11px}
+.mail-item p{margin:5px 0;color:#7e9085;font-size:10px;line-height:1.6;white-space:pre-wrap}
+.mail-item small{color:#a2aea5;font-size:9px}
+.profile-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:13px}
+.profile-card{padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff;text-align:center}
+.profile-large{width:76px;height:76px;margin:0 auto 11px;border-radius:25px;background:#fff0d4;display:grid;place-items:center;font-size:38px}
+.profile-card h3{margin:0;font-size:16px}
+.profile-card p{margin:5px 0;color:#91a097;font-size:10px}
+.profile-card .primary-btn{margin-top:12px}
+.profile-form{padding:19px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.profile-form h3{margin:0 0 14px;font-size:13px}
+.avatar-picker{display:flex;gap:7px;flex-wrap:wrap}
+.avatar-choice{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:21px}
+.avatar-choice.selected{border:2px solid var(--green);background:var(--mint)}
+.settings-list{display:grid;gap:9px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.setting-row strong{display:block;font-size:11px}
+.setting-row small{display:block;margin-top:4px;color:#8d9d92;font-size:9px;line-height:1.5}
+.switch{width:42px;height:24px;flex:0 0 42px;border:0;border-radius:99px;background:#dce6de;padding:3px;transition:.15s}
+.switch:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:.15s}
+.switch.on{background:var(--green)}
+.switch.on:after{transform:translateX(18px)}
+.theme-options{display:flex;gap:7px}
+.theme-option{width:27px;height:27px;border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.theme-option[data-theme-choice="mint"]{background:#57a978}.theme-option[data-theme-choice="blue"]{background:#6aa8c8}.theme-option[data-theme-choice="lavender"]{background:#8d83bd}
+.mobile-nav{display:none}
+.modal-bg{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:17px;background:#1d392b75;backdrop-filter:blur(5px)}
+.modal-bg.show{display:flex}
+.modal{width:min(440px,100%);max-height:90vh;overflow:auto;padding:21px;border:1px solid #e1ece4;border-radius:21px;background:#fff;box-shadow:0 25px 80px #163d2b45}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal h2{margin:0;font-size:20px;letter-spacing:-.6px}
+.modal-x{width:33px;height:33px;border:0;border-radius:10px;background:#f0f6f1;color:#6f8376}
+.modal-desc{margin:11px 0 16px;color:#829389;font-size:11px;line-height:1.7}
+.modal label{display:block;margin-top:10px;color:#607968;font-size:10px;font-weight:900}
+.modal .primary-btn,.modal .ghost-btn{width:100%;margin-top:9px}
+.furniture-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:9px}
+.furniture-item{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fbfdfb;color:#6e8275;font-size:10px;font-weight:800}
+.furniture-item input{accent-color:var(--green)}
+.toast{position:fixed;z-index:70;left:50%;bottom:24px;max-width:calc(100vw - 28px);padding:11px 16px;border-radius:12px;background:#294d39;color:#fff;font-size:11px;text-align:center;opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:1050px){.room-grid{grid-template-columns:repeat(9,minmax(0,1fr))}}
-@media(max-width:650px){
- .topbar{height:59px;padding:0 13px}.brand{font-size:16px}.top-caption{display:none}.page{padding:19px 10px 40px}
- .intro{align-items:flex-start;flex-direction:column;gap:11px;margin-bottom:14px}.intro p{font-size:11px}.weather{padding:8px 11px}
- .map-shell{border-radius:17px}.map-toolbar{height:49px;padding:0 11px}.map-title{font-size:12px}.map-title span{display:none}.map-stats{gap:4px}.map-stats span{font-size:8px;padding:6px 7px}
- .map-tag{top:8px;left:8px;padding:6px 7px;font-size:7px}.map-help{top:8px;right:8px;padding:6px 7px;font-size:8px}
- .poi-label{font-size:25px}.poi-sub{font-size:15px}
- .detail-bar{grid-template-columns:1fr;padding:12px;gap:10px}.detail-icon{width:42px;height:42px;flex-basis:42px}.detail-copy p{font-size:10px}.detail-actions{display:grid;grid-template-columns:1fr 1fr}.btn{padding:10px 8px}
- .rooms-section{margin-top:22px}.section-head h2{font-size:16px}.section-head p{font-size:9px}.room-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.room-tile{padding:10px 2px}.room-tile b{font-size:11px}
- .bottom-note{align-items:flex-start;flex-direction:column;gap:4px;padding:12px;font-size:10px}
+.empty-state{padding:25px;text-align:center;color:#92a197;font-size:11px;line-height:1.8}
+.empty-state b{display:block;margin-bottom:5px;color:#617a69;font-size:12px}
+.game-play{margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
+.game-play button{width:100%;max-width:300px;min-height:100px;border:0;border-radius:16px;background:linear-gradient(145deg,#fcefcf,#f8df9e);color:#966f2d;font-size:26px;font-weight:950}
+.game-play p{color:#8a9a90;font-size:10px}
+@media(max-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr)}.room-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card-grid,.place-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{right:1%}}
+@media(max-width:780px){
+ .appbar{height:59px;padding:0 12px}.brand{min-width:0}.brand-mark{width:34px;height:34px}.brand-name{font-size:15px}.brand-sub,.bar-center{display:none}.bar-actions{gap:6px}.user-chip{padding:3px}.user-chip span:last-child{display:none}
+ .layout{display:block;min-height:calc(100vh - 59px)}.sidebar{display:none}.main{padding:19px 12px 92px}
+ .mobile-nav{position:fixed;z-index:25;left:9px;right:9px;bottom:max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 5px;border:1px solid #dfe9e1;border-radius:17px;background:#fffffff2;box-shadow:0 8px 30px #23472f20;backdrop-filter:blur(16px)}
+ .mobile-nav button{border:0;border-radius:11px;background:transparent;color:#8b9b91;padding:5px 2px;font-size:8px;font-weight:850}
+ .mobile-nav button span{display:block;margin-bottom:3px;font-size:18px}
+ .mobile-nav button.active{background:var(--mint);color:var(--deep)}
+ .page-heading{align-items:flex-start;flex-direction:column;margin-bottom:14px;gap:8px}.page-heading h1{font-size:27px}
+ .hero-card{min-height:210px;padding:21px 19px}.hero-card h2{max-width:250px;font-size:26px}.hero-card p{max-width:260px;font-size:10px}.hero-art{right:-15px;bottom:-15px;transform:scale(.78);transform-origin:bottom right;opacity:.86}
+ .quick-stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat-card{padding:11px}.stat-value{font-size:19px}
+ .home-grid{grid-template-columns:1fr;gap:10px}.mini-map{height:178px}.place-strip{grid-template-columns:repeat(4,1fr)}
+ .card-grid,.place-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-card{min-height:138px;padding:12px}.feature-visual{height:70px}
+ .room-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.room-art{height:76px}
+ .activity-grid{grid-template-columns:1fr 1fr;gap:8px}.calendar-grid{grid-template-columns:1fr}
+ .mail-layout,.profile-layout{grid-template-columns:1fr}.profile-card{padding:16px}
+ .section-toolbar{align-items:flex-start;flex-direction:column}.today-chip{font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:380px){.main{padding-left:9px;padding-right:9px}.hero-art{opacity:.55}.hero-copy{max-width:100%}.hero-card h2{font-size:23px}.place-strip{gap:4px}.place-chip{font-size:9px}.activity-grid{grid-template-columns:1fr}.feature-card p{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body>
-<header class="topbar">
- <div class="brand"><span class="brand-mark">✚</span> 정신병원</div>
- <div class="top-right"><span class="top-caption">A LITTLE WORLD OF OUR OWN</span><span class="open-status"><i></i> CAMPUS OPEN</span></div>
-</header>
-<main class="page">
- <section class="intro">
-  <div><div class="overline">WELCOME TO THE CAMPUS</div><h1>우리 병원에 온 걸 환영해! ☀️</h1><p>건물과 산책로를 둘러보고, 마음에 드는 병실을 살펴봐.</p></div>
-  <div class="weather"><span class="weather-icon">🌤️</span><div><b>맑은 날씨</b><small>캠퍼스 곳곳에 햇살이 비쳐</small></div></div>
- </section>
- <section class="map-shell">
-  <div class="map-toolbar"><div class="map-title">CAMPUS MAP <span>ISOMETRIC VIEW · GROUND FLOOR</span></div><div class="map-stats"><span>10 LOCATIONS</span><span>17 ROOMS</span></div></div>
-  <div class="map-stage">
-   <div class="map-tag">✦ HOSPITAL DISTRICT</div><div class="map-help">건물을 눌러 상세 정보 보기</div>
-   <svg id="campusMap" viewBox="0 0 1180 760" role="img" aria-label="정신병원 아이소메트릭 캠퍼스 지도">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dff2fa"/><stop offset="1" stop-color="#eff8ee"/></linearGradient>
-     <linearGradient id="lawn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bde0b6"/><stop offset=".52" stop-color="#a7d3a3"/><stop offset="1" stop-color="#8fc18f"/></linearGradient>
-     <linearGradient id="roofMint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafffb"/><stop offset="1" stop-color="#c9e4d0"/></linearGradient>
-     <linearGradient id="roofBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9e5f1"/><stop offset="1" stop-color="#78b1ca"/></linearGradient>
-     <linearGradient id="roofGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9e8b4"/><stop offset="1" stop-color="#d8ae68"/></linearGradient>
-     <linearGradient id="roofGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bd4a9"/><stop offset="1" stop-color="#4e9d70"/></linearGradient>
-     <linearGradient id="wallMint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fff9"/><stop offset="1" stop-color="#c9e1cf"/></linearGradient>
-     <linearGradient id="wallBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fdff"/><stop offset="1" stop-color="#b8d3e0"/></linearGradient>
-     <linearGradient id="wallGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#e3c58b"/></linearGradient>
-     <pattern id="grassTexture" width="38" height="34" patternUnits="userSpaceOnUse"><path d="M5 12l3 -5m0 5l4 -6M25 28l3 -5m0 5l3 -4" stroke="#70ad73" stroke-width="1.3" opacity=".55"/><circle cx="17" cy="18" r="1.6" fill="#edf8cf"/><circle cx="33" cy="7" r="1.1" fill="#70ad73"/></pattern>
-     <pattern id="tileTexture" width="34" height="28" patternUnits="userSpaceOnUse"><path d="M0 0H34M0 0V28" stroke="#b8d5c0" stroke-width="1.2"/><circle cx="17" cy="14" r="1.2" fill="#d7e9d9"/></pattern>
-     <pattern id="roofTexture" width="28" height="19" patternUnits="userSpaceOnUse"><path d="M0 9H28M7 0V9M21 9V19" stroke="#fff" stroke-width="1.4" opacity=".32"/></pattern>
-     <pattern id="waterTexture" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M1 7q8 -5 16 0t16 0M-12 18q8 -5 16 0t16 0" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/></pattern>
-     <pattern id="brickTexture" width="34" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H34M0 10H34M17 0V10M8 10V20" fill="none" stroke="#bd916a" stroke-width="1" opacity=".35"/></pattern>
-     <filter id="blur" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
-    </defs>
-    <rect width="1180" height="760" fill="url(#sky)"/>
-    <circle cx="1000" cy="103" r="39" fill="#ffe5a0"/><circle cx="1000" cy="103" r="58" fill="#ffe5a0" opacity=".2"/>
-    <g fill="#fff" opacity=".83"><path d="M105 135q-7 -18 15 -23q10 -24 34 -9q26 -5 29 21q19 5 10 18H119q-19 0 -14 -7Z"/><path d="M835 105q-4 -14 13 -18q8 -20 26 -7q20 -3 22 17q14 4 7 13h-59q-13 0 -9 -5Z"/></g>
-    <path d="M0 580Q200 505 365 558T720 555T1180 548V760H0Z" fill="#d4ebd2" opacity=".55"/>
-    <polygon points="590,60 1138,378 590,698 42,378" fill="#6caa73" opacity=".18" filter="url(#blur)"/>
-    <polygon points="590,45 1145,365 590,690 35,365" fill="url(#lawn)" stroke="#82bd86" stroke-width="7"/>
-    <polygon points="590,45 1145,365 590,690 35,365" fill="url(#grassTexture)" opacity=".78"/>
-    <polygon points="590,45 1145,365 590,690 35,365" fill="none" stroke="#f4fff0" stroke-width="3" stroke-dasharray="10 11" opacity=".75"/>
-    <!-- main pedestrian routes -->
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-     <path d="M590 420C590 365 590 320 590 265M590 420C500 365 400 300 285 265M590 420C710 355 790 310 875 265M590 420C470 420 350 425 250 445M590 420C720 420 850 420 960 425M590 420C515 485 455 545 390 585M590 420L590 590M590 420C690 475 750 530 800 575M590 420C760 480 900 545 1015 590" stroke="#d4c6a3" stroke-width="34"/>
-     <path d="M590 420C590 365 590 320 590 265M590 420C500 365 400 300 285 265M590 420C710 355 790 310 875 265M590 420C470 420 350 425 250 445M590 420C720 420 850 420 960 425M590 420C515 485 455 545 390 585M590 420L590 590M590 420C690 475 750 530 800 575M590 420C760 480 900 545 1015 590" stroke="#f5eedc" stroke-width="25"/>
-     <path d="M590 420C590 365 590 320 590 265M590 420C500 365 400 300 285 265M590 420C710 355 790 310 875 265M590 420C470 420 350 425 250 445M590 420C720 420 850 420 960 425M590 420C515 485 455 545 390 585M590 420L590 590M590 420C690 475 750 530 800 575M590 420C760 480 900 545 1015 590" stroke="#d8c9a8" stroke-width="1.5" stroke-dasharray="4 13"/>
-    </g>
-    <!-- west pond -->
-    <ellipse cx="255" cy="545" rx="96" ry="40" fill="#4d8990" opacity=".2"/>
-    <polygon points="255,482 340,530 255,578 170,530" fill="#74c6d1" stroke="#e0fbf2" stroke-width="5"/>
-    <polygon points="255,482 340,530 255,578 170,530" fill="url(#waterTexture)"/>
-    <g fill="none" stroke="#fff" stroke-width="3" opacity=".72"><path d="M211 526q13 -7 26 0t26 0"/><path d="M264 546q11 -6 22 0t22 0"/></g>
-    <text x="255" y="601" text-anchor="middle" fill="#4e8184" font-size="14" font-weight="900">작은 연못</text>
-    <!-- east activity court -->
-    <polygon points="1050,497 1120,538 1050,579 980,538" fill="#a9d0d3" stroke="#f5fff8" stroke-width="4"/>
-    <polygon points="1050,497 1120,538 1050,579 980,538" fill="url(#tileTexture)"/>
-    <path d="M1050 497V579M980 538H1120M1032 508L1068 568M1068 508L1032 568" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>
-    <circle cx="1050" cy="538" r="14" fill="none" stroke="#fff" stroke-width="2"/>
-    <text x="1050" y="607" text-anchor="middle" fill="#527b79" font-size="13" font-weight="900">야외 코트</text>
-    <!-- garden beds -->
-    <g>
-     <polygon points="392,430 445,460 392,490 339,460" fill="#8bbb79" stroke="#f5f5d9" stroke-width="4"/>
-     <g fill="#f8d3ad"><circle cx="375" cy="458" r="5"/><circle cx="397" cy="448" r="5"/><circle cx="411" cy="465" r="5"/></g>
-     <g fill="#fff0c7"><circle cx="390" cy="466" r="4"/><circle cx="425" cy="457" r="4"/><circle cx="359" cy="463" r="4"/></g>
-     <polygon points="810,465 857,492 810,519 763,492" fill="#8bbb79" stroke="#f5f5d9" stroke-width="4"/>
-     <g fill="#f0b6ca"><circle cx="796" cy="491" r="5"/><circle cx="814" cy="481" r="5"/><circle cx="829" cy="498" r="5"/></g>
-    </g>
-    <!-- fountain plaza -->
-    <polygon points="590,377 676,426 590,475 504,426" fill="#e4e8d6" stroke="#c6d8c6" stroke-width="3"/>
-    <path d="M590 377V475M504 426H676" stroke="#c6d8c6" stroke-width="2" stroke-dasharray="5 7"/>
-    <g transform="translate(590 420)">
-     <ellipse cy="17" rx="47" ry="25" fill="#4d7656" opacity=".18"/>
-     <polygon points="0,-23 38,-2 0,19 -38,-2" fill="#dce9dd" stroke="#fff" stroke-width="3"/>
-     <ellipse cy="-3" rx="28" ry="14" fill="#7ecbd2" stroke="#fff" stroke-width="2"/>
-     <path d="M0 -9Q-12 -30 0 -42Q12 -29 0 -9" fill="#9bdde7" stroke="#f2ffff" stroke-width="2"/>
-     <circle cy="-42" r="4" fill="#fff"/>
-    </g>
-    <text x="590" y="484" text-anchor="middle" fill="#61836c" font-size="13" font-weight="900">중앙 분수광장</text>
-    <g id="buildingLayer"></g>
-    <g id="treeLayer"></g>
-    <g id="lampLayer"></g>
-    <g fill="#fff" opacity=".9"><path d="M76 294q-5 -15 12 -19q7 -19 25 -7q20 -3 21 15q13 4 7 12H87q-13 0 -11 -1Z"/><path d="M1070 205q-4 -12 11 -15q7 -17 23 -6q18 -2 19 14q12 3 6 10h-50q-11 0 -9 -3Z"/></g>
-   </svg>
-  </div>
-  <div class="detail-bar">
-   <div class="detail-main"><div class="detail-icon" id="detailIcon">🗺️</div><div class="detail-copy"><strong id="detailName">캠퍼스 중앙 광장</strong><p id="detailText">지도에서 건물을 선택하면 이곳에서 장소 소개를 볼 수 있어.</p></div></div>
-   <div class="detail-actions"><button class="btn" id="resetMap">지도 전체 보기</button><button class="btn main" id="detailAction">장소 선택하기</button></div>
-  </div>
- </section>
- <section class="rooms-section" id="rooms">
-  <div class="section-head"><div><h2>병실 둘러보기</h2><p>본관의 개인 병실 17개 · 번호를 눌러 확인해 봐</p></div><p>ROOM 101 — 117</p></div>
-  <div class="room-grid" id="roomGrid"></div>
- </section>
- <div class="bottom-note"><span><strong>캠퍼스 안내</strong>　본관 주변에 휴식·놀이·자연 공간이 모여 있는 작은 병원이야.</span><span>실제 방 소유·방문 권한은 서버 연결 후 활성화돼.</span></div>
- <div class="footer">MENTAL HOSPITAL CAMPUS · OUR LITTLE WORLD</div>
-</main>
-<div class="modal-backdrop" id="roomModal">
- <div class="modal">
-  <div class="modal-head"><h2 id="roomTitle">101호</h2><button class="close" id="closeModal">✕</button></div>
-  <p id="roomDescription">병실 상세 정보</p>
-  <label for="nickname">표시할 닉네임</label><input id="nickname" maxlength="20" placeholder="닉네임 입력">
-  <label for="visitorRule">방문 허용 범위 미리보기</label>
-  <select id="visitorRule"><option>누구나 방문 가능</option><option>친구만 방문 가능</option><option>초대한 사람만</option><option>방문 불가</option></select>
-  <button class="btn main" id="claimRoom">이 방 선택하기</button>
-  <button class="btn" id="viewWindow">🪟 창문 바깥 풍경</button>
+<body data-theme="mint">
+<header class="appbar">
+ <button class="brand" data-go="home" aria-label="홈으로">
+  <span class="brand-mark">✚</span><span><span class="brand-name">정신병원</span><span class="brand-sub">OUR LITTLE WORLD</span></span>
+ </button>
+ <div class="bar-center"><span class="bar-pill">🏥 캠퍼스 01</span><span>작은 우리들의 세계</span></div>
+ <div class="bar-actions">
+  <button class="icon-btn" id="notificationButton" aria-label="알림">♧<i class="badge-dot"></i></button>
+  <button class="icon-btn" id="settingsButton" aria-label="설정">⚙</button>
+  <button class="user-chip" id="topProfile"><span class="user-face" id="topAvatar">🐣</span><span id="topNickname">방문자</span></button>
  </div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="nav-label">MAIN MENU</div>
+  <nav class="nav-group">
+   <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>홈</button>
+   <button class="nav-link" data-page="campus"><span class="nav-icon">🗺️</span>캠퍼스 지도</button>
+   <button class="nav-link" data-page="rooms"><span class="nav-icon">🚪</span>개인 병실</button>
+  </nav>
+  <div class="nav-label">COMMUNITY</div>
+  <nav class="nav-group">
+   <button class="nav-link" data-page="board"><span class="nav-icon">▤</span>게시판</button>
+   <button class="nav-link" data-page="mail"><span class="nav-icon">✉</span>우편함</button>
+   <button class="nav-link" data-page="events"><span class="nav-icon">▦</span>일정 · 이벤트</button>
+  </nav>
+  <div class="nav-label">FUN & PLAY</div>
+  <nav class="nav-group">
+   <button class="nav-link" data-page="play"><span class="nav-icon">✦</span>놀이터</button>
+   <button class="nav-link" data-page="collection"><span class="nav-icon">▧</span>수집 도감</button>
+  </nav>
+  <div class="nav-label">MY PAGE</div>
+  <nav class="nav-group">
+   <button class="nav-link" data-page="profile"><span class="nav-icon">◉</span>내 프로필</button>
+   <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>환경 설정</button>
+  </nav>
+  <div class="sidebar-spacer"></div>
+  <div class="side-profile">
+   <div class="side-profile-top"><div class="side-avatar" id="sideAvatar">🐣</div><div><strong id="sideNickname">방문자</strong><small>나의 캠퍼스 카드</small></div></div>
+   <button class="side-edit" data-page="profile">프로필 관리 ↗</button>
+  </div>
+ </aside>
+ <main class="main">
+  <section class="view active" id="view-home">
+   <div class="page-heading"><div><div class="eyebrow">WELCOME BACK</div><h1><span id="helloName">방문자</span>님, 오늘도 반가워! ☀️</h1><p>어디서 시간을 보내볼까? 병원 곳곳을 자유롭게 둘러봐.</p></div><div class="today-chip" id="todayLabel">CAMPUS DAY</div></div>
+   <div class="hero-card">
+    <div class="hero-copy"><div class="hero-label">A PLACE FOR EVERYONE</div><h2>오늘의 작은 모험,<br>여기서 시작!</h2><p>친구들과 만나고, 나만의 방을 꾸미고,<br>캠퍼스 구석구석 새로운 걸 찾아봐.</p><button class="hero-cta" data-go="campus">캠퍼스 둘러보기 <span>→</span></button></div>
+    <div class="hero-art"><div class="sun-disc"></div><div class="cloud-shape">☁</div><svg class="building-art" viewBox="0 0 220 130" aria-hidden="true"><ellipse cx="110" cy="116" rx="97" ry="12" fill="#245a4140"/><polygon points="110,12 204,62 110,112 16,62" fill="#e8f4e8"/><polygon points="16,62 110,112 110,128 16,78" fill="#b7d9bf"/><polygon points="110,112 204,62 204,78 110,128" fill="#8ebd9d"/><polygon points="110,2 186,43 110,83 34,43" fill="#fff" stroke="#d6e9da" stroke-width="3"/><polygon points="34,43 110,83 110,112 34,72" fill="#d7ebdb"/><polygon points="110,83 186,43 186,72 110,112" fill="#b1d5bc"/><rect x="94" y="62" width="32" height="49" rx="5" fill="#79b1c4" stroke="#fff" stroke-width="4"/><path d="M110 64v45" stroke="#fff" stroke-width="2"/><rect x="59" y="51" width="17" height="17" rx="3" fill="#8bbfd0"/><rect x="145" y="51" width="17" height="17" rx="3" fill="#8bbfd0"/><path d="M110 14v27M97 27h26" stroke="#63ae80" stroke-width="7" stroke-linecap="round"/></svg></div>
+   </div>
+   <div class="quick-stats">
+    <div class="stat-card"><div class="stat-top">내 활동 포인트 <span class="stat-icon">✦</span></div><div class="stat-value" id="pointCount">0 P</div><div class="stat-note">활동을 하면 포인트가 쌓여</div></div>
+    <div class="stat-card"><div class="stat-top">내 병실 <span class="stat-icon">🚪</span></div><div class="stat-value" id="myRoomStat">미선택</div><div class="stat-note">나만의 공간을 확인해 봐</div></div>
+    <div class="stat-card"><div class="stat-top">수집한 배지 <span class="stat-icon">🏅</span></div><div class="stat-value" id="badgeCount">0개</div><div class="stat-note">활동으로 배지를 모아봐</div></div>
+    <div class="stat-card"><div class="stat-top">오늘의 방문 <span class="stat-icon">☀️</span></div><div class="stat-value">환영해!</div><div class="stat-note">즐거운 하루 보내기</div></div>
+   </div>
+   <div class="home-grid">
+    <section class="panel"><div class="panel-head"><h3>🗺️ 캠퍼스 미리보기</h3><button data-go="campus">전체 지도 →</button></div><div class="panel-body"><div class="mini-map"><div class="map-pin main-pin">🏥</div><div class="map-pin pin-a">🌳</div><div class="map-pin pin-b">🍽️</div><div class="map-pin pin-c">🕹️</div><div class="map-pin pin-d">🔭</div><div class="map-caption">10개의 공간을 탐험해 봐!</div></div><div class="place-strip"><button class="place-chip" data-place-jump="lobby"><span>🚪</span>로비</button><button class="place-chip" data-place-jump="dining"><span>🍽️</span>식당</button><button class="place-chip" data-place-jump="arcade"><span>🕹️</span>게임 센터</button><button class="place-chip" data-place-jump="garden"><span>🌿</span>정원</button></div></div></section>
+    <section class="panel"><div class="panel-head"><h3>📌 병원 알림</h3><button data-go="board">게시판 →</button></div><div class="panel-body"><div class="notice-list"><div class="notice-item"><div class="notice-icon">🌱</div><div><strong>캠퍼스가 새단장했어!</strong><small>새로운 장소와 메뉴를 둘러봐.</small><span class="notice-tag">안내</span></div></div><div class="notice-item"><div class="notice-icon">🛏️</div><div><strong>나만의 병실을 꾸며봐</strong><small>가구 배치 미리보기를 이용할 수 있어.</small><span class="notice-tag">공간</span></div></div><div class="notice-item"><div class="notice-icon">🎮</div><div><strong>놀이터 오픈!</strong><small>별 모으기 미니게임에 도전해 봐.</small><span class="notice-tag">활동</span></div></div></div><div class="event-card"><div class="event-date">01<small>JAN</small></div><div><strong>새해 캠퍼스 산책</strong><p>올해의 첫날, 새로운 공간 구경하기</p></div></div></div></section>
+   </div>
+  </section>
+
+  <section class="view" id="view-campus">
+   <div class="page-heading"><div><div class="eyebrow">EXPLORE THE WORLD</div><h1>캠퍼스 지도 🗺️</h1><p>건물을 선택해 장소 정보를 확인하고 새로운 공간을 찾아봐.</p></div><div class="today-chip">10 PLACES · 1 CAMPUS</div></div>
+   <section class="panel"><div class="panel-head"><h3>🏥 병원 전체 배치도</h3><span style="font-size:9px;color:#9aa89f">ISOMETRIC CAMPUS</span></div><div class="panel-body"><div class="campus-map" style="position:relative;border-radius:15px;overflow:hidden;background:linear-gradient(160deg,#dff1f5,#eff7e9);"><svg viewBox="0 0 1000 570" style="display:block;width:100%;height:auto" role="img" aria-label="병원 배치도"><defs><pattern id="mapgrass" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M4 10l3 -4m0 4l3 -4" stroke="#85b982" stroke-width="1" opacity=".5"/></pattern></defs><polygon points="500,25 955,285 500,545 45,285" fill="#b5dcae" stroke="#8ac08b" stroke-width="5"/><polygon points="500,25 955,285 500,545 45,285" fill="url(#mapgrass)"/><path d="M500 285L500 130M500 285L230 235M500 285L760 225M500 285L250 395M500 285L745 400M500 285L500 455" stroke="#f7efd9" stroke-width="24" fill="none" stroke-linecap="round"/><polygon points="500,245 555,275 500,306 445,275" fill="#dce8d9" stroke="#fff" stroke-width="4"/><circle cx="500" cy="275" r="17" fill="#82cbd1" stroke="#fff" stroke-width="3"/><g class="map-building" data-place="observatory" tabindex="0" role="button"><polygon points="230,135 315,183 230,230 145,183" fill="#e9cc8d" stroke="#fff" stroke-width="3"/><polygon points="145,183 230,230 230,260 145,213" fill="#c7ad7d"/><polygon points="230,230 315,183 315,213 230,260" fill="#b9945c"/><text x="230" y="177" text-anchor="middle" font-size="27">🔭</text><text x="230" y="286" text-anchor="middle" fill="#365d47" font-size="16" font-weight="900">전망 정자</text></g><g class="map-building" data-place="ward" tabindex="0" role="button"><polygon points="500,72 620,140 500,208 380,140" fill="#f8fff8" stroke="#fff" stroke-width="4"/><polygon points="380,140 500,208 500,250 380,182" fill="#c9e1ce"/><polygon points="500,208 620,140 620,182 500,250" fill="#a9d0b2"/><text x="500" y="137" text-anchor="middle" font-size="34">🏥</text><text x="500" y="292" text-anchor="middle" fill="#365d47" font-size="16" font-weight="900">본관 병동</text></g><g class="map-building" data-place="dining" tabindex="0" role="button"><polygon points="765,130 845,175 765,220 685,175" fill="#f3dca5" stroke="#fff" stroke-width="3"/><polygon points="685,175 765,220 765,250 685,205" fill="#d7bd87"/><polygon points="765,220 845,175 845,205 765,250" fill="#c9a76a"/><text x="765" y="171" text-anchor="middle" font-size="27">🍽️</text><text x="765" y="277" text-anchor="middle" fill="#365d47" font-size="15" font-weight="900">햇살 식당</text></g><g class="map-building" data-place="pool" tabindex="0" role="button"><polygon points="225,330 310,378 225,426 140,378" fill="#9ed4df" stroke="#fff" stroke-width="3"/><polygon points="140,378 225,426 225,455 140,407" fill="#83b9c8"/><polygon points="225,426 310,378 310,407 225,455" fill="#68a4b7"/><text x="225" y="374" text-anchor="middle" font-size="27">🏊</text><text x="225" y="478" text-anchor="middle" fill="#365d47" font-size="15" font-weight="900">수영장</text></g><g class="map-building" data-place="arcade" tabindex="0" role="button"><polygon points="760,330 850,380 760,430 670,380" fill="#9bd0a8" stroke="#fff" stroke-width="3"/><polygon points="670,380 760,430 760,460 670,410" fill="#83b995"/><polygon points="760,430 850,380 850,410 760,460" fill="#649c79"/><text x="760" y="375" text-anchor="middle" font-size="27">🕹️</text><text x="760" y="485" text-anchor="middle" fill="#365d47" font-size="15" font-weight="900">게임 센터</text></g><g class="map-building" data-place="greenhouse" tabindex="0" role="button"><polygon points="380,420 450,460 380,500 310,460" fill="#a5d2a6" stroke="#fff" stroke-width="3"/><text x="380" y="456" text-anchor="middle" font-size="25">🌱</text><text x="380" y="525" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">온실</text></g><g class="map-building" data-place="library" tabindex="0" role="button"><polygon points="500,430 570,470 500,510 430,470" fill="#c3e0e8" stroke="#fff" stroke-width="3"/><text x="500" y="466" text-anchor="middle" font-size="25">📚</text><text x="500" y="535" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">도서관</text></g><g class="map-building" data-place="lounge" tabindex="0" role="button"><polygon points="650,420 725,462 650,504 575,462" fill="#e4e8d3" stroke="#fff" stroke-width="3"/><text x="650" y="458" text-anchor="middle" font-size="25">🛋️</text><text x="650" y="530" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">라운지</text></g><g class="map-building" data-place="gym" tabindex="0" role="button"><polygon points="865,450 930,487 865,524 800,487" fill="#f0dca9" stroke="#fff" stroke-width="3"/><text x="865" y="484" text-anchor="middle" font-size="24">🏀</text><text x="865" y="550" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">체육관</text></g><g class="map-building" data-place="lobby" tabindex="0" role="button"><polygon points="500,245 570,285 500,325 430,285" fill="#d4e7ec" stroke="#fff" stroke-width="3"/><text x="500" y="288" text-anchor="middle" font-size="26">🚪</text><text x="500" y="352" text-anchor="middle" fill="#365d47" font-size="14" font-weight="900">중앙 로비</text></g></svg></div></div></section>
+   <div style="height:17px"></div><div class="section-toolbar"><div><strong style="font-size:13px">장소별 안내</strong><div style="margin-top:4px;color:#98a59c;font-size:10px">원하는 건물을 선택해 자세한 설명을 확인해 봐.</div></div><span class="today-chip">10 LOCATIONS</span></div>
+   <div class="place-card-grid" id="placeCards"></div>
+  </section>
+
+  <section class="view" id="view-rooms">
+   <div class="page-heading"><div><div class="eyebrow">YOUR PRIVATE SPACE</div><h1>개인 병실 🚪</h1><p>17개의 병실 중 하나를 살펴보고 나만의 공간을 구상해 봐.</p></div><div class="today-chip">ROOM 101 — 117</div></div>
+   <div class="panel" style="margin-bottom:13px"><div class="panel-body" style="display:flex;align-items:center;gap:13px"><div style="font-size:27px">🛏️</div><div><strong style="font-size:12px">나만의 방을 만들어 봐</strong><p style="margin:4px 0 0;color:#8b9b91;font-size:10px;line-height:1.5">가구 배치와 분위기를 미리 설정할 수 있어. 지금은 이 기기에만 저장되는 미리보기야.</p></div></div></div>
+   <div class="room-grid" id="roomCards"></div>
+  </section>
+
+  <section class="view" id="view-board">
+   <div class="page-heading"><div><div class="eyebrow">COMMUNITY BOARD</div><h1>게시판 📌</h1><p>공지와 캠퍼스에서 나누고 싶은 이야기를 모아두는 곳이야.</p></div><button class="primary-btn" id="newPostButton">＋ 글쓰기</button></div>
+   <div class="section-toolbar"><div class="segmented" id="boardTabs"><button class="active" data-board="all">전체</button><button data-board="notice">공지</button><button data-board="free">자유</button><button data-board="guest">방명록</button></div><span class="today-chip">LOCAL PREVIEW</span></div>
+   <div class="post-list" id="postList"></div>
+  </section>
+
+  <section class="view" id="view-play">
+   <div class="page-heading"><div><div class="eyebrow">FUN & PLAY</div><h1>놀이터 ✨</h1><p>가벼운 미니게임과 캠퍼스 활동으로 포인트를 모아봐.</p></div><div class="today-chip">PLAY TIME</div></div>
+   <div class="game-banner"><div style="position:relative;z-index:1"><h2>작은 즐거움이 모이는 곳</h2><p>기록을 세우고, 오늘의 도전을 완료하고,<br>새로운 배지를 모아보자!</p></div><div class="big-game-icon">🎮</div></div>
+   <div class="activity-grid">
+    <div class="activity-card"><div class="activity-icon">🌟</div><h3>별 모으기</h3><p>화면에 나타난 별 버튼을 눌러 반짝이는 별을 모아봐.</p><button class="primary-btn" data-game="stars">플레이하기</button></div>
+    <div class="activity-card"><div class="activity-icon">🧠</div><h3>기억 카드</h3><p>카드에 나온 그림을 기억하고 같은 그림을 찾아보는 게임이야.</p><button class="ghost-btn" data-game="memory">준비 중</button></div>
+    <div class="activity-card"><div class="activity-icon">🎨</div><h3>방 꾸미기</h3><p>가구와 소품을 골라 나만의 방을 미리 꾸며봐.</p><button class="ghost-btn" data-go="rooms">꾸미러 가기</button></div>
+   </div>
+   <div class="home-grid" style="margin-top:14px">
+    <section class="panel"><div class="panel-head"><h3>📋 오늘의 도전</h3><span style="font-size:9px;color:#99a69e">DAILY QUEST</span></div><div class="panel-body"><div class="quest-list"><div class="quest"><span class="quest-icon">🗺️</span><div class="quest-copy"><strong>캠퍼스 둘러보기</strong><small>장소 하나를 눌러 정보 확인하기</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">🚪</span><div class="quest-copy"><strong>병실 구경하기</strong><small>병실 상세 화면 열어보기</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">🌟</span><div class="quest-copy"><strong>별 모으기 도전</strong><small>별 10개 모으기</small></div><span class="quest-reward">+20 P</span></div></div></div></section>
+    <section class="panel"><div class="panel-head"><h3>🏅 내 활동 기록</h3><button data-go="collection">도감 →</button></div><div class="panel-body"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8a9b90"><span>수집 배지</span><strong id="questBadgeCount" style="color:var(--deep)">0 / 5</strong></div><div class="progress"><span id="badgeProgress"></span></div><p style="color:#9aa79f;font-size:9px;line-height:1.6;margin:11px 0 0">활동을 완료하면 작은 배지와 포인트를 받을 수 있어.</p></div></section>
+   </div>
+   <div class="game-play" id="gamePlay" style="display:none"><h3 id="gameTitle" style="margin:0 0 7px;font-size:14px">별 모으기</h3><p id="gameInstruction">아래 별 버튼을 10번 눌러봐!</p><button id="starButton">⭐</button><div class="progress"><span id="starProgress"></span></div><p id="starCount">0 / 10</p></div>
+  </section>
+
+  <section class="view" id="view-events">
+   <div class="page-heading"><div><div class="eyebrow">CAMPUS CALENDAR</div><h1>일정 · 이벤트 📅</h1><p>캠퍼스에서 열리는 행사와 업데이트를 확인해 봐.</p></div><div class="today-chip">2027 CAMPUS</div></div>
+   <div class="calendar-grid">
+    <div class="calendar-item"><div class="calendar-date">01<small>JAN</small></div><div><strong>새해 캠퍼스 산책</strong><p>새롭게 바뀐 병원 곳곳 둘러보기</p></div></div>
+    <div class="calendar-item"><div class="calendar-date">05<small>JAN</small></div><div><strong>방 꾸미기 데이</strong><p>새로운 가구 조합을 생각해 보기</p></div></div>
+    <div class="calendar-item"><div class="calendar-date">10<small>JAN</small></div><div><strong>미니게임 챌린지</strong><p>놀이터에서 기록 세우기</p></div></div>
+    <div class="calendar-item"><div class="calendar-date">15<small>JAN</small></div><div><strong>캠퍼스 포토 데이</strong><p>마음에 드는 장소를 골라보기</p></div></div>
+   </div>
+   <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>📣 업데이트 예정</h3><span style="color:#98a69d;font-size:9px">ROADMAP</span></div><div class="panel-body"><div class="notice-list"><div class="notice-item"><div class="notice-icon">🏠</div><div><strong>실내 이동과 방 꾸미기 저장</strong><small>가구 배치, 창문 풍경, 방별 방문 권한</small></div></div><div class="notice-item"><div class="notice-icon">💬</div><div><strong>실시간 커뮤니티</strong><small>게시판, 방문자, 방명록 동기화</small></div></div><div class="notice-item"><div class="notice-icon">🎲</div><div><strong>다양한 미니게임</strong><small>기억 카드, 점수판, 이벤트 보상</small></div></div></div></div></div>
+  </section>
+
+  <section class="view" id="view-mail">
+   <div class="page-heading"><div><div class="eyebrow">CAMPUS POST OFFICE</div><h1>우편함 ✉️</h1><p>미리보기 메시지를 작성하고 이 기기에 남겨둘 수 있어.</p></div><div class="today-chip">MY MAILBOX</div></div>
+   <div class="mail-layout"><form class="mail-compose" id="mailForm"><h3>편지 쓰기 💌</h3><p>친구에게 전하고 싶은 짧은 말을 적어봐. 지금은 개인 기기에만 저장돼.</p><label style="font-size:10px;font-weight:900;color:#648071" for="mailTo">받는 사람</label><input class="field" id="mailTo" maxlength="25" placeholder="친구 닉네임"><label style="font-size:10px;font-weight:900;color:#648071" for="mailMessage">내용</label><textarea class="field" id="mailMessage" maxlength="400" placeholder="안녕! 오늘 뭐 하고 놀까?"></textarea><button class="primary-btn" style="width:100%" type="submit">편지 보관하기</button></form><div><div class="panel-head" style="padding:0 0 11px;border:0"><h3>📬 보관한 편지</h3><span style="font-size:9px;color:#9aa79e" id="mailCount">0개</span></div><div class="mail-list" id="mailList"></div></div></div>
+  </section>
+
+  <section class="view" id="view-collection">
+   <div class="page-heading"><div><div class="eyebrow">MY COLLECTION</div><h1>수집 도감 🏅</h1><p>병원에서 활동하며 모을 수 있는 배지를 확인해 봐.</p></div><div class="today-chip">BADGE BOOK</div></div>
+   <div class="card-grid" id="badgeGrid"></div>
+  </section>
+
+  <section class="view" id="view-profile">
+   <div class="page-heading"><div><div class="eyebrow">MY CAMPUS CARD</div><h1>내 프로필 ◉</h1><p>캠퍼스에서 사용할 닉네임과 캐릭터를 설정해 봐.</p></div></div>
+   <div class="profile-layout"><section class="profile-card"><div class="profile-large" id="profileLarge">🐣</div><h3 id="profileName">방문자</h3><p>캠퍼스 방문 카드</p><span class="today-chip">MEMBER PREVIEW</span><br><button class="primary-btn" id="saveProfile">프로필 저장</button></section><form class="profile-form" id="profileForm"><h3>프로필 편집</h3><label for="profileNickname" style="font-size:10px;font-weight:900;color:#607968">닉네임</label><input class="field" id="profileNickname" maxlength="20" placeholder="사용할 닉네임"><label style="font-size:10px;font-weight:900;color:#607968">캐릭터 선택</label><div class="avatar-picker" id="avatarPicker"><button type="button" class="avatar-choice selected">🐣</button><button type="button" class="avatar-choice">🐰</button><button type="button" class="avatar-choice">🐻</button><button type="button" class="avatar-choice">🐸</button><button type="button" class="avatar-choice">🦊</button><button type="button" class="avatar-choice">🐼</button><button type="button" class="avatar-choice">🐱</button><button type="button" class="avatar-choice">🐧</button></div><button class="primary-btn" type="submit" style="margin-top:16px">변경 내용 저장</button></form></div>
+  </section>
+
+  <section class="view" id="view-settings">
+   <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>환경 설정 ⚙️</h1><p>사이트의 색상과 화면 표시 방식을 바꿀 수 있어.</p></div></div>
+   <div class="settings-list">
+    <div class="setting-row"><div><strong>화면 테마</strong><small>캠퍼스 전체의 대표 색상을 선택해.</small></div><div class="theme-options"><button class="theme-option" data-theme-choice="mint" aria-label="민트 테마"></button><button class="theme-option" data-theme-choice="blue" aria-label="블루 테마"></button><button class="theme-option" data-theme-choice="lavender" aria-label="라벤더 테마"></button></div></div>
+    <div class="setting-row"><div><strong>움직임 줄이기</strong><small>화면 전환과 장식 애니메이션을 줄여.</small></div><button class="switch" id="motionSwitch" role="switch" aria-checked="false"></button></div>
+    <div class="setting-row"><div><strong>개인 기기 데이터</strong><small>이 브라우저에 저장된 프로필, 게시글, 편지, 꾸미기 설정을 관리해.</small></div><button class="ghost-btn" id="clearData">초기화</button></div>
+    <div class="setting-row"><div><strong>서비스 상태</strong><small>현재 이 화면의 게시글·편지·꾸미기는 이 기기 안에서만 저장돼. 여러 사람 간 실시간 공유는 서버 연결이 필요해.</small></div><span class="today-chip">LOCAL MODE</span></div>
+   </div>
+  </section>
+ </main>
 </div>
+<nav class="mobile-nav" aria-label="하단 메뉴">
+ <button class="active" data-page="home"><span>⌂</span>홈</button>
+ <button data-page="campus"><span>🗺️</span>지도</button>
+ <button data-page="rooms"><span>🚪</span>병실</button>
+ <button data-page="board"><span>▤</span>게시판</button>
+ <button data-page="play"><span>✦</span>놀이터</button>
+</nav>
+
+<div class="modal-bg" id="roomModal"><div class="modal">
+ <div class="modal-head"><h2 id="roomModalTitle">101호</h2><button class="modal-x" data-close="roomModal">✕</button></div>
+ <p class="modal-desc" id="roomModalDesc">병실 미리보기</p>
+ <div class="room-art" style="height:125px"><span style="position:absolute;z-index:2;right:16%;top:15px;font-size:26px">🪟</span></div>
+ <label>가구 배치 미리보기</label>
+ <div class="furniture-list" id="furnitureList"><label class="furniture-item"><input type="checkbox" checked data-furniture="bed">🛏️ 침대</label><label class="furniture-item"><input type="checkbox" checked data-furniture="desk">🪑 책상</label><label class="furniture-item"><input type="checkbox" checked data-furniture="plant">🪴 화분</label><label class="furniture-item"><input type="checkbox" data-furniture="lamp">💡 조명</label></div>
+ <label for="visitRule">방문 허용 설정 미리보기</label><select class="field" id="visitRule"><option>누구나 방문 가능</option><option>친구만 방문 가능</option><option>초대한 사람만</option><option>방문 불가</option></select>
+ <button class="primary-btn" id="saveRoomPreview">내 기기에 꾸미기 저장</button>
+ <button class="ghost-btn" id="roomClaimInfo">이 병실 소유하기</button>
+</div></div>
+
+<div class="modal-bg" id="postModal"><form class="modal" id="postForm">
+ <div class="modal-head"><h2>새 글 작성</h2><button type="button" class="modal-x" data-close="postModal">✕</button></div>
+ <p class="modal-desc">글은 지금 사용 중인 기기의 브라우저에 저장돼.</p>
+ <label for="postType">게시판</label><select class="field" id="postType"><option value="free">자유 게시판</option><option value="guest">방명록</option></select>
+ <label for="postTitle">제목</label><input class="field" id="postTitle" maxlength="45" placeholder="제목을 입력해 줘">
+ <label for="postContent">내용</label><textarea class="field" id="postContent" maxlength="700" placeholder="친구들과 나누고 싶은 이야기를 적어봐."></textarea>
+ <button class="primary-btn" type="submit">글 등록하기</button>
+</form></div>
+<div class="modal-bg" id="noticeModal"><div class="modal"><div class="modal-head"><h2>새 소식</h2><button class="modal-x" data-close="noticeModal">✕</button></div><p class="modal-desc">정신병원 사이트가 새 메뉴와 콘텐츠로 리부팅됐어! 홈, 캠퍼스, 병실, 게시판, 놀이터를 둘러봐.</p><button class="primary-btn" data-close="noticeModal">확인</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
- const ns="http://www.w3.org/2000/svg";
- const buildings=[
-  {id:"observatory",name:"전망 정자",sub:"캠퍼스 전망",icon:"🔭",x:265,y:235,w:126,h:66,d:42,roof:"url(#roofGold)",type:"gold",description:"나무 그늘 아래 앉아 캠퍼스와 먼 풍경을 바라볼 수 있는 작은 정자야."},
-  {id:"pool",name:"실내 수영장",sub:"물놀이 공간",icon:"🏊",x:235,y:420,w:150,h:74,d:44,roof:"url(#roofBlue)",type:"blue",description:"푸른 물이 반짝이는 수영장이야. 실내로 이어지는 넓은 유리창이 있어."},
-  {id:"ward",name:"본관 · 병동",sub:"개인 병실 17개",icon:"🏥",x:590,y:218,w:255,h:124,d:62,roof:"url(#roofMint)",type:"main",description:"17개의 개인 병실이 있는 본관이야. 아래 병실 번호를 선택해 각 방을 확인할 수 있어."},
-  {id:"dining",name:"햇살 식당",sub:"식사와 디저트",icon:"🍽️",x:875,y:230,w:150,h:76,d:46,roof:"url(#roofGold)",type:"gold",description:"창가 자리와 작은 테라스가 있는 식당이야. 친구들과 식사하거나 간식을 먹는 공간이야."},
-  {id:"lobby",name:"중앙 로비",sub:"만남의 장소",icon:"🚪",x:590,y:420,w:174,h:86,d:50,roof:"url(#roofBlue)",type:"blue",description:"병원에 들어오면 가장 먼저 만나는 중앙 로비야. 여러 장소로 이어지는 길이 여기서 시작돼."},
-  {id:"arcade",name:"게임 센터",sub:"아케이드와 미니게임",icon:"🕹️",x:960,y:420,w:148,h:74,d:45,roof:"url(#roofGreen)",type:"green",description:"아케이드 게임과 미니게임을 즐기는 장소야. 게임과 랭킹 기능을 붙이기 좋은 공간이야."},
-  {id:"greenhouse",name:"유리 온실",sub:"식물과 꽃",icon:"🌱",x:390,y:585,w:148,h:74,d:45,roof:"url(#roofGreen)",type:"green",description:"유리 지붕 아래 다양한 식물과 꽃이 자라는 온실이야."},
-  {id:"library",name:"작은 도서관",sub:"책과 조용한 휴식",icon:"📚",x:590,y:590,w:140,h:70,d:43,roof:"url(#roofBlue)",type:"blue",description:"책장과 푹신한 의자가 있는 조용한 독서 공간이야."},
-  {id:"lounge",name:"구름 라운지",sub:"휴식과 수다",icon:"🛋️",x:800,y:575,w:148,h:74,d:45,roof:"url(#roofMint)",type:"mint",description:"편한 소파에 앉아 쉬거나 친구들과 이야기하는 아늑한 라운지야."},
-  {id:"gym",name:"체육관",sub:"실내 활동 공간",icon:"🏀",x:1010,y:590,w:145,h:72,d:44,roof:"url(#roofGold)",type:"gold",description:"친구들과 여러 가지 실내 활동을 즐기는 넓은 체육관이야."}
+ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+ const storeKey="hospitalCampus_v3";
+ const defaults={nickname:"방문자",avatar:"🐣",theme:"mint",motion:false,points:0,chosenRoom:null,furniture:{bed:true,desk:true,plant:true,lamp:false},visitorRule:"누구나 방문 가능",posts:[],mails:[],stars:0,badges:[]};
+ let data;
+ try{data=Object.assign({},defaults,JSON.parse(localStorage.getItem(storeKey)||"{}"));data.furniture=Object.assign({},defaults.furniture,data.furniture||{});if(!Array.isArray(data.posts))data.posts=[];if(!Array.isArray(data.mails))data.mails=[];if(!Array.isArray(data.badges))data.badges=[]}catch(e){data=Object.assign({},defaults)}
+ function persist(){try{localStorage.setItem(storeKey,JSON.stringify(data))}catch(e){notify("저장 공간에 접근할 수 없어. 브라우저 설정을 확인해 봐.")}}
+ function notify(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove("show"),2400)}
+ const pages=["home","campus","rooms","board","play","events","mail","collection","profile","settings"];
+ const titles={home:"홈",campus:"캠퍼스 지도",rooms:"개인 병실",board:"게시판",play:"놀이터",events:"일정 · 이벤트",mail:"우편함",collection:"수집 도감",profile:"내 프로필",settings:"환경 설정"};
+ function go(page){
+  if(!pages.includes(page))return;
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+page));
+  $$(".nav-link").forEach(v=>v.classList.toggle("active",v.dataset.page===page));
+  $$(".mobile-nav button").forEach(v=>v.classList.toggle("active",v.dataset.page===page));
+  document.title=titles[page]+" | 정신병원";
+  window.scrollTo({top:0,behavior:data.motion?"auto":"smooth"});
+ }
+ document.addEventListener("click",e=>{
+  const target=e.target.closest("[data-page],[data-go]");
+  if(target){e.preventDefault();go(target.dataset.page||target.dataset.go)}
+ });
+ $$("[data-close]").forEach(b=>b.addEventListener("click",()=>$("#"+b.dataset.close).classList.remove("show")));
+ function updateProfile(){
+  $("#helloName").textContent=data.nickname;$("#topNickname").textContent=data.nickname;$("#topAvatar").textContent=data.avatar;$("#sideAvatar").textContent=data.avatar;$("#sideNickname").textContent=data.nickname;$("#profileLarge").textContent=data.avatar;$("#profileName").textContent=data.nickname;$("#profileNickname").value=data.nickname;
+  $("#pointCount").textContent=data.points+" P";$("#myRoomStat").textContent=data.chosenRoom?data.chosenRoom+"호":"미선택";$("#badgeCount").textContent=data.badges.length+"개";$("#questBadgeCount").textContent=data.badges.length+" / 5";$("#badgeProgress").style.width=Math.min(100,data.badges.length/5*100)+"%";
+ }
+ function saveProfile(){
+  const n=$("#profileNickname").value.trim();if(n)data.nickname=n.slice(0,20);
+  data.avatar=$(".avatar-choice.selected")?.textContent||data.avatar;
+  persist();updateProfile();notify("프로필을 이 기기에 저장했어.");
+ }
+ $("#profileNickname").value=data.nickname;
+ $$(".avatar-choice").forEach(b=>{b.classList.toggle("selected",b.textContent===data.avatar);b.addEventListener("click",()=>{$$(".avatar-choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("#profileLarge").textContent=b.textContent})});
+ $("#profileForm").addEventListener("submit",e=>{e.preventDefault();saveProfile()});
+ $("#saveProfile").addEventListener("click",saveProfile);
+ $("#topProfile").addEventListener("click",()=>go("profile"));
+ $("#settingsButton").addEventListener("click",()=>go("settings"));
+ $("#notificationButton").addEventListener("click",()=>$("#noticeModal").classList.add("show"));
+ const today=new Date();$("#todayLabel").textContent=today.toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"})+" · CAMPUS";
+ const places=[
+  ["ward","🏥","본관 병동","개인 병실 17개가 모여 있는 병원의 중심 건물.","main"],
+  ["lobby","🚪","중앙 로비","친구들과 처음 만나는 캠퍼스의 중심 장소.","blue"],
+  ["dining","🍽️","햇살 식당","창가 테이블과 디저트 코너가 있는 식당.","gold"],
+  ["lounge","🛋️","구름 라운지","편한 소파와 작은 테이블이 있는 휴식 공간.","pink"],
+  ["arcade","🕹️","게임 센터","아케이드와 미니게임을 즐기는 공간.","green"],
+  ["library","📚","작은 도서관","조용히 책을 읽고 쉬어갈 수 있는 장소.","blue"],
+  ["greenhouse","🌱","유리 온실","다양한 식물과 꽃이 자라는 아늑한 온실.","green"],
+  ["pool","🏊","실내 수영장","푸른 물과 커다란 창문이 있는 수영 공간.","blue"],
+  ["gym","🏀","체육관","실내 활동과 놀이를 즐기는 넓은 공간.","gold"],
+  ["observatory","🔭","전망 정자","나무 그늘 아래 캠퍼스 풍경을 보는 장소.","pink"]
  ];
- const layer=document.getElementById("buildingLayer");
- function svg(tag,attrs,parent){const el=document.createElementNS(ns,tag);Object.keys(attrs).forEach(k=>el.setAttribute(k,attrs[k]));if(parent)parent.appendChild(el);return el}
- function addText(parent,x,y,text,cls){const t=svg("text",{x,y,"text-anchor":"middle",class:cls},parent);t.textContent=text;return t}
- function drawBuilding(b){
-  const g=svg("g",{"class":"poi","data-place":b.id,tabindex:"0",role:"button","aria-label":b.name},layer);
-  const x=b.x,y=b.y,w=b.w,h=b.h,d=b.d;
-  const top=[[x,y-h/2],[x+w/2,y],[x,y+h/2],[x-w/2,y]].map(p=>p.join(",")).join(" ");
-  const left=[[x-w/2,y],[x,y+h/2],[x,y+h/2+d],[x-w/2,y+d]].map(p=>p.join(",")).join(" ");
-  const right=[[x,y+h/2],[x+w/2,y],[x+w/2,y+d],[x,y+h/2+d]].map(p=>p.join(",")).join(" ");
-  svg("ellipse",{cx:x,cy:y+d+9,rx:w*.53,ry:h*.35,class:"building-shadow"},g);
-  const wallLeft=b.type==="blue"?"url(#wallBlue)":b.type==="gold"?"url(#wallGold)":"url(#wallMint)";
-  const wallRight=b.type==="blue"?"#a9c9d7":b.type==="gold"?"#d5b77d":b.type==="green"?"#93c49d":"#a7cfb1";
-  svg("polygon",{points:left,fill:wallLeft,stroke:"#ffffffa0","stroke-width":2},g);
-  svg("polygon",{points:right,fill:wallRight,stroke:"#ffffffa0","stroke-width":2},g);
-  // front wall details
-  for(let i=0;i<3;i++){
-   const px=x-w*.27+i*w*.27;
-   svg("polygon",{points:[[px-8,y+h*.42+d*.22],[px+4,y+h*.48+d*.22],[px+4,y+h*.48+d*.66],[px-8,y+h*.42+d*.66]].map(p=>p.join(",")).join(" "),fill:"#83b9ce",stroke:"#fff","stroke-width":2},g);
-  }
-  // roof and roof grain
-  svg("polygon",{points:top,fill:b.roof,class:"roof","stroke":"#ffffff","stroke-width":2.5},g);
-  svg("polygon",{points:top,fill:"url(#roofTexture)",opacity:.55},g);
-  if(b.type==="main"){
-   svg("rect",{x:x-19,y:y-h*.27-8,width:38,height:17,rx:5,fill:"#e7f5e9",stroke:"#fff","stroke-width":2},g);
-   addText(g,x,y-h*.27+4,"✚","poi-sub");
-   svg("rect",{x:x-17,y:y+h*.33,width:34,height:36,rx:6,fill:"#e5f3eb",stroke:"#fff","stroke-width":3},g);
-   svg("rect",{x:x-10,y:y+h*.39,width:20,height:25,rx:3,fill:"#79b3c6"},g);
-  }else if(b.type==="green"){
-   svg("rect",{x:x-27,y:y-h*.15,width:54,height:24,rx:5,fill:"#d9f3df",stroke:"#fff","stroke-width":3,opacity:.94},g);
-   svg("path",{d:"M"+(x-9)+" "+(y-h*.15)+"v24M"+(x+9)+" "+(y-h*.15)+"v24",stroke:"#8bbf9a","stroke-width":2},g);
-  }else if(b.type==="gold"){
-   svg("rect",{x:x-18,y:y-h*.14,width:36,height:20,rx:5,fill:"#fff2c9",stroke:"#fff","stroke-width":2},g);
-  }
-  // floating label with its own clear space
-  addText(g,x,y-h/2-31,b.name,"poi-label");
-  addText(g,x,y-h/2-13,b.sub,"poi-sub");
-  const marker=svg("g",{transform:"translate("+(x-w*.29)+" "+(y-h*.12)+")"},g);
-  svg("circle",{r:16,fill:"#fff",stroke:"#dceee2","stroke-width":2},marker);
-  const icon=svg("text",{x:0,y:6,"text-anchor":"middle","font-size":19},marker);icon.textContent=b.icon;
-  g.addEventListener("click",()=>selectPlace(b.id));
-  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPlace(b.id)}});
- }
- buildings.forEach(drawBuilding);
- const treeLayer=document.getElementById("treeLayer");
- function drawTree(x,y,s){
-  const g=svg("g",{transform:"translate("+x+" "+y+") scale("+s+")"},treeLayer);
-  svg("ellipse",{cy:15,rx:23,ry:8,fill:"#426c4b",opacity:.18},g);
-  svg("path",{d:"M-4 3h8v26h-8z",fill:"#9a7853"},g);
-  svg("circle",{cx:-10,cy:-5,r:17,fill:"#4c9862",stroke:"#3e8957","stroke-width":2},g);
-  svg("circle",{cx:10,cy:-9,r:19,fill:"#66ae70",stroke:"#4a995f","stroke-width":2},g);
-  svg("circle",{cy:-23,r:18,fill:"#7bc37e",stroke:"#5eaa6c","stroke-width":2},g);
-  svg("circle",{cx:-5,cy:-26,r:5,fill:"#c1e7a4"},g);
-  svg("circle",{cx:12,cy:-13,r:5,fill:"#b3df99"},g);
- }
- [[105,380,.9],[150,560,.72],[365,145,.68],[335,640,.8],[500,125,.68],[745,145,.72],[930,160,.78],[1090,330,.8],[1110,475,.75],[900,660,.8],[690,660,.65],[150,285,.7],[470,660,.62],[740,650,.62]].forEach(p=>drawTree(p[0],p[1],p[2]));
- const lampLayer=document.getElementById("lampLayer");
- [[510,470],[680,350],[825,340],[465,550],[315,490],[900,470],[680,535]].forEach(p=>{
-  const g=svg("g",{transform:"translate("+p[0]+" "+p[1]+")"},lampLayer);
-  svg("ellipse",{cy:16,rx:8,ry:3,fill:"#52745b",opacity:.18},g);
-  svg("path",{d:"M0 14V-22",stroke:"#668b76","stroke-width":4},g);
-  svg("path",{d:"M-9 -23h18l-3 -10h-12z",fill:"#f9e6a9",stroke:"#fff","stroke-width":2},g);
-  svg("circle",{cy:-27,r:13,fill:"#ffe9a6",opacity:.19},g);
- });
- const details={
-  observatory:["🔭","전망 정자","나무 그늘 아래 앉아 캠퍼스와 먼 풍경을 바라볼 수 있는 작은 정자야.","전망 정자 둘러보기"],
-  pool:["🏊","실내 수영장","푸른 물이 반짝이는 수영장이야. 실내로 이어지는 넓은 유리창이 있어.","수영장 둘러보기"],
-  ward:["🏥","본관 · 병동","17개의 개인 병실이 있는 본관이야. 아래 병실 번호를 선택해 각 방을 확인할 수 있어.","병실 선택하기"],
-  dining:["🍽️","햇살 식당","창가 자리와 작은 테라스가 있는 식당이야. 친구들과 식사하거나 간식을 먹는 공간이야.","식당 둘러보기"],
-  lobby:["🚪","중앙 로비","병원에 들어오면 가장 먼저 만나는 중앙 로비야. 여러 장소로 이어지는 길이 여기서 시작돼.","로비 둘러보기"],
-  arcade:["🕹️","게임 센터","아케이드 게임과 미니게임을 즐기는 장소야. 게임과 랭킹 기능을 붙이기 좋은 공간이야.","게임 센터 둘러보기"],
-  greenhouse:["🌱","유리 온실","유리 지붕 아래 다양한 식물과 꽃이 자라는 온실이야.","온실 둘러보기"],
-  library:["📚","작은 도서관","책장과 푹신한 의자가 있는 조용한 독서 공간이야.","도서관 둘러보기"],
-  lounge:["🛋️","구름 라운지","편한 소파에 앉아 쉬거나 친구들과 이야기하는 아늑한 라운지야.","라운지 둘러보기"],
-  gym:["🏀","체육관","친구들과 여러 가지 실내 활동을 즐기는 넓은 체육관이야.","체육관 둘러보기"]
- };
- const toast=document.getElementById("toast");
- let activePlace=null,activeRoom=101;
- function notify(msg){
-  toast.textContent=msg;toast.classList.add("show");clearTimeout(notify.timer);
-  notify.timer=setTimeout(()=>toast.classList.remove("show"),2400);
- }
+ const placeInfo=Object.fromEntries(places.map(p=>[p[0],p]));
  function selectPlace(id){
-  const item=buildings.find(b=>b.id===id);if(!item)return;
-  activePlace=id;
-  document.querySelectorAll(".poi").forEach(el=>el.classList.toggle("selected",el.dataset.place===id));
-  const d=details[id];
-  document.getElementById("detailIcon").textContent=d[0];
-  document.getElementById("detailName").textContent=d[1];
-  document.getElementById("detailText").textContent=d[2];
-  document.getElementById("detailAction").textContent=d[3];
+  const p=placeInfo[id];if(!p)return;
+  notify(p[2]+" · "+p[3]);
+  if(id==="ward"){go("rooms");return}
+  const cards=$("#placeCards");if(cards){const node=cards.querySelector('[data-id="'+id+'"]');if(node)node.scrollIntoView({behavior:"smooth",block:"center"})}
  }
- document.getElementById("resetMap").addEventListener("click",()=>{
-  activePlace=null;document.querySelectorAll(".poi").forEach(el=>el.classList.remove("selected"));
-  document.getElementById("detailIcon").textContent="🗺️";
-  document.getElementById("detailName").textContent="캠퍼스 중앙 광장";
-  document.getElementById("detailText").textContent="지도에서 건물을 선택하면 이곳에서 장소 소개를 볼 수 있어.";
-  document.getElementById("detailAction").textContent="장소 선택하기";
- });
- document.getElementById("detailAction").addEventListener("click",()=>{
-  if(activePlace==="ward"){document.getElementById("rooms").scrollIntoView({behavior:"smooth",block:"center"});return;}
-  if(activePlace){notify(details[activePlace][1]+" 내부 화면은 다음 단계에서 연결할게.");return;}
-  notify("지도에서 원하는 건물을 선택해 봐!");
- });
- const roomGrid=document.getElementById("roomGrid");
- for(let n=101;n<=117;n++){
-  const btn=document.createElement("button");
-  btn.className="room-tile";
-  btn.innerHTML='<span class="room-door"></span><b>'+n+'호</b><small>개인 병실</small>';
-  btn.addEventListener("click",()=>openRoom(n));
-  roomGrid.appendChild(btn);
+ $("#placeCards").innerHTML=places.map(p=>'<button class="place-card" data-id="'+p[0]+'" data-place-card="'+p[0]+'"><div class="place-cover '+p[4]+'">'+p[1]+'</div><div class="place-info"><strong>'+p[2]+'</strong><p>'+p[3]+'</p><span class="place-go">장소 안내 보기 →</span></div></button>').join("");
+ $$("[data-place-card]").forEach(b=>b.addEventListener("click",()=>selectPlace(b.dataset.placeCard)));
+ $$(".map-building").forEach(b=>{b.addEventListener("click",()=>selectPlace(b.dataset.place));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPlace(b.dataset.place)}})});
+ $$("[data-place-jump]").forEach(b=>b.addEventListener("click",()=>{go("campus");setTimeout(()=>selectPlace(b.dataset.placeJump),60)}));
+ function roomHTML(n){
+  return '<button class="room-card" data-room="'+n+'"><div class="room-art"></div><span class="room-num">'+n+'호</span><span class="room-state">'+(data.chosenRoom===n?"내 기기 선택":"공간 미리보기")+'</span><div class="room-desc">개인 병실 · 가구 꾸미기</div></button>';
  }
- const modal=document.getElementById("roomModal");
+ function renderRooms(){
+  $("#roomCards").innerHTML=Array.from({length:17},(_,i)=>roomHTML(101+i)).join("");
+  $("#roomGrid").innerHTML=Array.from({length:17},(_,i)=>roomHTML(101+i)).join("");
+  $$("[data-room]").forEach(b=>b.addEventListener("click",()=>openRoom(Number(b.dataset.room))));
+ }
+ let activeRoom=101;
  function openRoom(n){
-  activeRoom=n;
-  document.getElementById("roomTitle").textContent=n+"호";
-  document.getElementById("roomDescription").textContent="병실 상세 화면 미리보기야. 실제 소유 여부와 방문 허용 범위는 서버 연결 후 확인하고 저장할 수 있어.";
-  modal.classList.add("visible");
+  activeRoom=n;$("#roomModalTitle").textContent=n+"호";
+  $("#roomModalDesc").textContent=(data.chosenRoom===n?"이 기기에서 선택해 둔 병실이야. ":"")+"가구와 방문 설정을 미리 조정할 수 있어. 실제 소유권은 아직 등록되지 않아.";
+  $$("[data-furniture]").forEach(c=>c.checked=!!data.furniture[c.dataset.furniture]);
+  $("#visitRule").value=data.visitorRule;
+  $("#roomModal").classList.add("show");
  }
- document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("visible"));
- modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("visible")});
- document.getElementById("claimRoom").addEventListener("click",()=>{
-  modal.classList.remove("visible");notify("병실 소유권 저장은 서버 연결 후 사용할 수 있어.");
+ $$("[data-close='roomModal']").forEach(b=>b.addEventListener("click",()=>$("#roomModal").classList.remove("show")));
+ $("#roomModal").addEventListener("click",e=>{if(e.target.id==="roomModal")e.currentTarget.classList.remove("show")});
+ $("#saveRoomPreview").addEventListener("click",()=>{
+  $$("[data-furniture]").forEach(c=>data.furniture[c.dataset.furniture]=c.checked);
+  data.visitorRule=$("#visitRule").value;data.chosenRoom=activeRoom;persist();renderRooms();updateProfile();$("#roomModal").classList.remove("show");notify(activeRoom+"호 꾸미기 미리보기를 저장했어.");
  });
- document.getElementById("viewWindow").addEventListener("click",()=>{
-  modal.classList.remove("visible");notify("창밖 풍경 화면은 다음 단계에서 구현할게.");
+ $("#roomClaimInfo").addEventListener("click",()=>notify("선착순 영구 소유는 모든 사용자에게 공통으로 적용할 서버가 필요해."));
+ const defaultPosts=[
+  {type:"notice",title:"캠퍼스 리뉴얼 안내",content:"정신병원 캠퍼스가 새 메뉴와 콘텐츠로 새단장했어! 장소와 병실을 하나씩 둘러봐.",author:"관리자",date:"고정 공지"},
+  {type:"notice",title:"병실 꾸미기 미리보기",content:"가구와 방문 설정을 조정할 수 있어. 지금 저장되는 내용은 현재 기기의 브라우저에만 남아.",author:"관리자",date:"안내"},
+  {type:"free",title:"처음 왔어!",content:"다들 반가워. 여기서 재밌게 놀자!",author:"병원 친구",date:"예시 글"}
+ ];
+ let boardFilter="all";
+ function renderPosts(){
+  const posts=defaultPosts.concat(data.posts.slice().reverse()).filter(p=>boardFilter==="all"||p.type===boardFilter);
+  $("#postList").innerHTML=posts.length?posts.map(p=>'<article class="post"><div class="post-mark">'+(p.type==="notice"?"📢":p.type==="guest"?"💌":"💬")+'</div><div class="post-main"><div class="post-title">'+escapeHtml(p.title)+(p.type==="notice"?'<em>공지</em>':"")+'</div><p>'+escapeHtml(p.content)+'</p><div class="post-meta">'+escapeHtml(p.author||"방문자")+" · "+escapeHtml(p.date||"방금")+'</div></div></article>').join(""):'<div class="empty-state"><b>아직 게시글이 없어.</b>첫 글을 남겨봐!</div>';
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ $("#boardTabs").addEventListener("click",e=>{const b=e.target.closest("[data-board]");if(!b)return;boardFilter=b.dataset.board;$$("[data-board]").forEach(x=>x.classList.toggle("active",x===b));renderPosts()});
+ $("#newPostButton").addEventListener("click",()=>$("#postModal").classList.add("show"));
+ $("#postForm").addEventListener("submit",e=>{
+  e.preventDefault();const title=$("#postTitle").value.trim(),content=$("#postContent").value.trim();
+  if(!title||!content){notify("제목과 내용을 모두 입력해 줘.");return}
+  data.posts.push({type:$("#postType").value,title,content,author:data.nickname,date:new Date().toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})});
+  persist();renderPosts();e.target.reset();$("#postModal").classList.remove("show");notify("게시글을 이 기기에 저장했어.");
  });
- document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("visible")});
+ $("#postModal").addEventListener("click",e=>{if(e.target.id==="postModal")e.currentTarget.classList.remove("show")});
+ function renderMails(){
+  const mails=data.mails.slice().reverse();$("#mailCount").textContent=mails.length+"개";
+  $("#mailList").innerHTML=mails.length?mails.map(m=>'<article class="mail-item"><strong>받는 사람: '+escapeHtml(m.to)+'</strong><p>'+escapeHtml(m.message)+'</p><small>'+escapeHtml(m.date)+'</small></article>').join(""):'<div class="empty-state"><b>아직 보관한 편지가 없어.</b>왼쪽에서 첫 편지를 작성해 봐.</div>';
+ }
+ $("#mailForm").addEventListener("submit",e=>{
+  e.preventDefault();const to=$("#mailTo").value.trim(),message=$("#mailMessage").value.trim();
+  if(!to||!message){notify("받는 사람과 내용을 입력해 줘.");return}
+  data.mails.push({to,message,date:new Date().toLocaleString("ko-KR")});persist();renderMails();e.target.reset();notify("편지를 내 기기에 보관했어.");
+ });
+ const badgeDefinitions=[
+  ["🌱","첫 방문","캠퍼스 첫 방문 기념 배지"],
+  ["🗺️","탐험가","캠퍼스 지도를 살펴보기"],
+  ["🚪","나만의 공간","병실 꾸미기 미리보기 저장"],
+  ["💬","이야기꾼","게시판에 첫 글 남기기"],
+  ["⭐","별 수집가","별 10개 모으기"]
+ ];
+ function renderBadges(){
+  $("#badgeGrid").innerHTML=badgeDefinitions.map((b,i)=>'<article class="feature-card"><div class="feature-visual" style="height:85px;font-size:35px;opacity:'+(data.badges.includes(i)?1:.48)+'">'+b[0]+'</div><strong>'+b[1]+'</strong><p>'+(data.badges.includes(i)?"획득 완료":b[2])+'</p></article>').join("");
+  updateProfile();
+ }
+ function award(i){
+  if(!data.badges.includes(i)){data.badges.push(i);persist();renderBadges();notify("새 배지를 획득했어! "+badgeDefinitions[i][0])}
+ }
+ // Visiting the local demo awards only a local profile badge.
+ award(0);
+ $("#gamePlay").style.display="none";
+ $$("[data-game]").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.game!=="stars"){notify("다른 미니게임은 다음 업데이트에서 열릴 예정이야.");return}
+  $("#gamePlay").style.display="block";$("#gamePlay").scrollIntoView({behavior:"smooth",block:"center"});$("#starCount").textContent=data.stars+" / 10";
+ }));
+ $("#starButton").addEventListener("click",()=>{
+  if(data.stars>=10){notify("오늘의 별 모으기 도전을 완료했어!");return}
+  data.stars++;data.points+=2;persist();$("#starCount").textContent=data.stars+" / 10";$("#starProgress").style.width=(data.stars*10)+"%";updateProfile();
+  if(data.stars===10){data.points+=10;award(4);notify("별 10개 완료! 포인트와 배지를 받았어.")}else notify("반짝! 별을 모았어.");
+ });
+ function applySettings(){
+  document.body.dataset.theme=data.theme||"mint";
+  $$("[data-theme-choice]").forEach(b=>b.style.outline=(b.dataset.themeChoice===data.theme?"2px solid var(--green)":"none"));
+  $("#motionSwitch").classList.toggle("on",!!data.motion);$("#motionSwitch").setAttribute("aria-checked",String(!!data.motion));
+ }
+ $$("[data-theme-choice]").forEach(b=>b.addEventListener("click",()=>{data.theme=b.dataset.themeChoice;persist();applySettings()}));
+ $("#motionSwitch").addEventListener("click",()=>{data.motion=!data.motion;persist();applySettings();notify(data.motion?"움직임 줄이기를 켰어.":"움직임 줄이기를 껐어.")});
+ $("#clearData").addEventListener("click",()=>{
+  if(!confirm("이 기기에 저장된 프로필, 게시글, 편지, 꾸미기 설정을 모두 초기화할까?"))return;
+  data=Object.assign({},defaults,{furniture:Object.assign({},defaults.furniture)});persist();updateProfile();renderRooms();renderPosts();renderMails();renderBadges();applySettings();notify("이 기기의 미리보기 데이터를 초기화했어.");
+ });
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")$$(".modal-bg.show").forEach(m=>m.classList.remove("show"))});
+ renderRooms();renderPosts();renderMails();renderBadges();updateProfile();applySettings();
 })();
 </script>
 </body>
