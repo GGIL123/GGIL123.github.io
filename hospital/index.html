@@ -476,7 +476,6 @@ textarea.field{min-height:105px;resize:vertical}
  }
  function renderRooms(){
   $("#roomCards").innerHTML=Array.from({length:17},(_,i)=>roomHTML(101+i)).join("");
-  $("#roomGrid").innerHTML=Array.from({length:17},(_,i)=>roomHTML(101+i)).join("");
   $$("[data-room]").forEach(b=>b.addEventListener("click",()=>openRoom(Number(b.dataset.room))));
  }
  let activeRoom=101;
