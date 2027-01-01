@@ -267,7 +267,7 @@ textarea.field{min-height:100px;resize:vertical}
  <button class="brand" data-go="home" aria-label="홈으로">
   <span class="brand-mark">✚</span><span><span class="brand-name">정신병원</span><span class="brand-sub">CAMPUS / 01</span></span>
  </button>
- <div class="bar-center"><span class="bar-pill">＋ 캠퍼스 01</span><span>CAMPUS 01</span></div>
+ <div class="bar-center"><span class="bar-pill">PRIVATE</span><span>캠퍼스 안내</span></div>
  <div class="bar-actions">
   <button class="icon-btn" id="searchButton" aria-label="검색" title="검색 · Ctrl K">⌕</button>
   <button class="icon-btn" id="notificationButton" aria-label="알림">·<i class="badge-dot"></i></button>
@@ -307,20 +307,20 @@ textarea.field{min-height:100px;resize:vertical}
  </aside>
  <main class="main">
   <section class="view active" id="view-home">
-   <div class="page-heading"><div><div class="eyebrow">CAMPUS / OVERVIEW</div><h1><span id="helloName">방문자</span>님의 캠퍼스 ◉</h1><p>시설 현황과 개인실, 커뮤니티 소식을 확인할 수 있습니다.</p></div><div class="today-chip" id="todayLabel">CAMPUS DAY</div></div>
+   <div class="page-heading"><div><div class="eyebrow">CAMPUS / OVERVIEW</div><h1>캠퍼스 개요</h1><span id="helloName" hidden>방문자</span><p>시설 현황과 개인실, 커뮤니티 소식을 확인할 수 있습니다.</p></div><div class="today-chip" id="todayLabel">CAMPUS DAY</div></div>
    <div class="hero-card">
-    <div class="hero-copy"><div class="hero-label">CAMPUS OVERVIEW</div><h2>캠퍼스의 모든 공간을<br>한 곳에서 확인합니다.</h2><p>공용 시설과 개인 공간을 확인하고,<br>게시판과 미니게임을 이용할 수 있습니다.</p><button class="hero-cta" data-go="campus">캠퍼스 둘러보기 <span>→</span></button></div>
+    <div class="hero-copy"><div class="hero-label">CAMPUS OVERVIEW</div><h2>캠퍼스의 모든 공간을<br>한 화면에서 확인합니다.</h2><p>공용 시설과 개인 공간을 확인하고,<br>게시판과 미니게임을 이용할 수 있습니다.</p><button class="hero-cta" data-go="campus">캠퍼스 둘러보기 <span>→</span></button></div>
     <div class="hero-art"><div class="sun-disc"></div><div class="cloud-shape">◌</div><svg class="building-art" viewBox="0 0 220 130" aria-hidden="true"><ellipse cx="110" cy="116" rx="97" ry="12" fill="#245a4140"/><polygon points="110,12 204,62 110,112 16,62" fill="#e8f4e8"/><polygon points="16,62 110,112 110,128 16,78" fill="#b7d9bf"/><polygon points="110,112 204,62 204,78 110,128" fill="#8ebd9d"/><polygon points="110,2 186,43 110,83 34,43" fill="#fff" stroke="#d6e9da" stroke-width="3"/><polygon points="34,43 110,83 110,112 34,72" fill="#d7ebdb"/><polygon points="110,83 186,43 186,72 110,112" fill="#b1d5bc"/><rect x="94" y="62" width="32" height="49" rx="5" fill="#79b1c4" stroke="#fff" stroke-width="4"/><path d="M110 64v45" stroke="#fff" stroke-width="2"/><rect x="59" y="51" width="17" height="17" rx="3" fill="#8bbfd0"/><rect x="145" y="51" width="17" height="17" rx="3" fill="#8bbfd0"/><path d="M110 14v27M97 27h26" stroke="#63ae80" stroke-width="7" stroke-linecap="round"/></svg></div>
    </div>
    <div class="quick-stats">
-    <div class="stat-card"><div class="stat-top">내 활동 포인트 <span class="stat-icon">✦</span></div><div class="stat-value" id="pointCount">0 P</div><div class="stat-note">활동을 하면 포인트가 쌓여</div></div>
-    <div class="stat-card"><div class="stat-top">내 병실 <span class="stat-icon">▯</span></div><div class="stat-value" id="myRoomStat">미선택</div><div class="stat-note">나만의 공간을 확인해 봐</div></div>
-    <div class="stat-card"><div class="stat-top">수집한 배지 <span class="stat-icon">◇</span></div><div class="stat-value" id="badgeCount">0개</div><div class="stat-note">활동으로 배지를 모아봐</div></div>
-    <div class="stat-card"><div class="stat-top">오늘의 방문 <span class="stat-icon">◉</span></div><div class="stat-value">환영해!</div><div class="stat-note">즐거운 하루 보내기</div></div>
+    <div class="stat-card"><div class="stat-top">내 활동 포인트 <span class="stat-icon">✦</span></div><div class="stat-value" id="pointCount">0 P</div><div class="stat-note">미니게임 활동으로 적립</div></div>
+    <div class="stat-card"><div class="stat-top">내 병실 <span class="stat-icon">▯</span></div><div class="stat-value" id="myRoomStat">미선택</div><div class="stat-note">선택한 개인실 정보</div></div>
+    <div class="stat-card"><div class="stat-top">수집한 배지 <span class="stat-icon">◇</span></div><div class="stat-value" id="badgeCount">0개</div><div class="stat-note">활동 보상 현황</div></div>
+    <div class="stat-card"><div class="stat-top">운영 상태 <span class="stat-icon">◉</span></div><div class="stat-value">정상</div><div class="stat-note">캠퍼스 미리보기</div></div>
    </div>
    <div class="home-grid">
     <section class="panel"><div class="panel-head"><h3>⌖ 캠퍼스 배치</h3><button data-go="campus">전체 지도 →</button></div><div class="panel-body"><div class="mini-map"><div class="map-pin main-pin">＋</div><div class="map-pin pin-a">♧</div><div class="map-pin pin-b">≋</div><div class="map-pin pin-c">⊞</div><div class="map-pin pin-d">◎</div><div class="map-caption">주요 시설 위치</div></div><div class="place-strip"><button class="place-chip" data-place-jump="lobby"><span>▯</span>로비</button><button class="place-chip" data-place-jump="dining"><span>≋</span>식당</button><button class="place-chip" data-place-jump="arcade"><span>⊞</span>게임 센터</button><button class="place-chip" data-place-jump="greenhouse"><span>♧</span>정원</button></div></div></section>
-    <section class="panel"><div class="panel-head"><h3>▤ 병원 알림</h3><button data-go="board">게시판 →</button></div><div class="panel-body"><div class="notice-list"><div class="notice-item"><div class="notice-icon">♧</div><div><strong>캠퍼스 이용 안내</strong><small>지도에서 시설 위치를 확인할 수 있습니다.</small><span class="notice-tag">안내</span></div></div><div class="notice-item"><div class="notice-icon">▰</div><div><strong>개인실 미리보기</strong><small>가구 구성과 방문 설정을 미리 확인할 수 있습니다.</small><span class="notice-tag">공간</span></div></div><div class="notice-item"><div class="notice-icon">▶</div><div><strong>놀이터 이용 안내</strong><small>별 모으기 미니게임을 이용할 수 있습니다.</small><span class="notice-tag">활동</span></div></div></div><div class="event-card"><div class="event-date">01<small>JAN</small></div><div><strong>캠퍼스 시설 안내</strong><p>올해의 첫날, 새로운 공간 구경하기</p></div></div></div></section>
+    <section class="panel"><div class="panel-head"><h3>▤ 병원 알림</h3><button data-go="board">게시판 →</button></div><div class="panel-body"><div class="notice-list"><div class="notice-item"><div class="notice-icon">♧</div><div><strong>캠퍼스 이용 안내</strong><small>지도에서 시설 위치와 정보를 확인할 수 있습니다.</small><span class="notice-tag">안내</span></div></div><div class="notice-item"><div class="notice-icon">▰</div><div><strong>개인실 미리보기</strong><small>가구 배치와 방문 설정을 확인할 수 있습니다.</small><span class="notice-tag">공간</span></div></div><div class="notice-item"><div class="notice-icon">▶</div><div><strong>놀이터 이용 안내</strong><small>놀이터에서 미니게임을 이용할 수 있습니다.</small><span class="notice-tag">활동</span></div></div></div><div class="event-card"><div class="event-date">01<small>JAN</small></div><div><strong>캠퍼스 시설 안내</strong><p>캠퍼스 시설 위치 확인</p></div></div></div></section>
    </div>
   </section>
 
@@ -347,13 +347,13 @@ textarea.field{min-height:100px;resize:vertical}
    <div class="page-heading"><div><div class="eyebrow">FUN & PLAY</div><h1>놀이터 ✳</h1><p>미니게임 기록과 활동 포인트를 확인할 수 있습니다.</p></div><div class="today-chip">PLAY TIME</div></div>
    <div class="game-banner"><div style="position:relative;z-index:1"><h2>미니게임</h2><p>게임 기록을 갱신하고, 도전 과제를 완료해<br>배지를 수집할 수 있습니다.</p></div><div class="big-game-icon">▶</div></div>
    <div class="activity-grid">
-    <div class="activity-card"><div class="activity-icon">✦</div><h3>별 모으기</h3><p>화면에 나타난 별 버튼을 눌러 반짝이는 별을 모아봐.</p><button class="primary-btn" data-game="stars">플레이하기</button></div>
-    <div class="activity-card"><div class="activity-icon">◫</div><h3>기억 카드</h3><p>카드에 나온 그림을 기억하고 같은 그림을 찾아보는 게임이야.</p><button class="ghost-btn" data-game="memory">준비 중</button></div>
-    <div class="activity-card"><div class="activity-icon">◧</div><h3>방 꾸미기</h3><p>가구와 소품을 골라 나만의 방을 미리 꾸며봐.</p><button class="ghost-btn" data-go="rooms">꾸미러 가기</button></div>
+    <div class="activity-card"><div class="activity-icon">✦</div><h3>별 모으기</h3><p>별 버튼을 눌러 10개를 모으는 간단한 미니게임입니다.</p><button class="primary-btn" data-game="stars">플레이하기</button></div>
+    <div class="activity-card"><div class="activity-icon">◫</div><h3>기억 카드</h3><p>그림의 위치를 기억해 짝을 맞추는 게임입니다.</p><button class="ghost-btn" data-game="memory">준비 중</button></div>
+    <div class="activity-card"><div class="activity-icon">◧</div><h3>방 꾸미기</h3><p>가구와 소품의 배치를 미리 설정합니다.</p><button class="ghost-btn" data-go="rooms">꾸미러 가기</button></div>
    </div>
    <div class="home-grid" style="margin-top:14px">
-    <section class="panel"><div class="panel-head"><h3>▤ 오늘의 도전</h3><span style="font-size:9px;color:#99a69e">DAILY QUEST</span></div><div class="panel-body"><div class="quest-list"><div class="quest"><span class="quest-icon">⌖</span><div class="quest-copy"><strong>캠퍼스 둘러보기</strong><small>장소 하나를 눌러 정보 확인하기</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">▯</span><div class="quest-copy"><strong>병실 구경하기</strong><small>병실 상세 화면 열어보기</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">✦</span><div class="quest-copy"><strong>별 모으기 도전</strong><small>별 10개 모으기</small></div><span class="quest-reward">+20 P</span></div></div></div></section>
-    <section class="panel"><div class="panel-head"><h3>◇ 내 활동 기록</h3><button data-go="collection">도감 →</button></div><div class="panel-body"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8a9b90"><span>수집 배지</span><strong id="questBadgeCount" style="color:var(--deep)">0 / 5</strong></div><div class="progress"><span id="badgeProgress"></span></div><p style="color:#9aa79f;font-size:9px;line-height:1.6;margin:11px 0 0">활동을 완료하면 작은 배지와 포인트를 받을 수 있어.</p></div></section>
+    <section class="panel"><div class="panel-head"><h3>▤ 오늘의 도전</h3><span style="font-size:9px;color:#99a69e">DAILY QUEST</span></div><div class="panel-body"><div class="quest-list"><div class="quest"><span class="quest-icon">⌖</span><div class="quest-copy"><strong>캠퍼스 둘러보기</strong><small>시설 정보 확인</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">▯</span><div class="quest-copy"><strong>병실 상세 확인</strong><small>병실 상세 화면 열어보기</small></div><span class="quest-reward">+10 P</span></div><div class="quest"><span class="quest-icon">✦</span><div class="quest-copy"><strong>별 모으기 도전</strong><small>별 10개 수집</small></div><span class="quest-reward">+20 P</span></div></div></div></section>
+    <section class="panel"><div class="panel-head"><h3>◇ 내 활동 기록</h3><button data-go="collection">도감 →</button></div><div class="panel-body"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8a9b90"><span>수집 배지</span><strong id="questBadgeCount" style="color:var(--deep)">0 / 5</strong></div><div class="progress"><span id="badgeProgress"></span></div><p style="color:#9aa79f;font-size:9px;line-height:1.6;margin:11px 0 0">과제를 완료하면 배지와 포인트가 지급됩니다.</p></div></section>
    </div>
    <div class="game-play" id="gamePlay" style="display:none"><h3 id="gameTitle" style="margin:0 0 7px;font-size:14px">별 모으기</h3><p id="gameInstruction">아래 별 버튼을 10번 눌러봐!</p><button id="starButton">✦</button><div class="progress"><span id="starProgress"></span></div><p id="starCount">0 / 10</p></div>
   </section>
@@ -361,9 +361,9 @@ textarea.field{min-height:100px;resize:vertical}
   <section class="view" id="view-events">
    <div class="page-heading"><div><div class="eyebrow">CAMPUS CALENDAR</div><h1>일정 · 이벤트 ▦</h1><p>캠퍼스 운영 일정과 업데이트 계획을 확인할 수 있습니다.</p></div><div class="today-chip">2027 CAMPUS</div></div>
    <div class="calendar-grid">
-    <div class="calendar-item"><div class="calendar-date">01<small>JAN</small></div><div><strong>캠퍼스 시설 안내</strong><p>새롭게 바뀐 병원 곳곳 둘러보기</p></div></div>
+    <div class="calendar-item"><div class="calendar-date">01<small>JAN</small></div><div><strong>캠퍼스 시설 안내</strong><p>시설 안내 확인</p></div></div>
     <div class="calendar-item"><div class="calendar-date">05<small>JAN</small></div><div><strong>방 꾸미기 데이</strong><p>가구 배치 설정</p></div></div>
-    <div class="calendar-item"><div class="calendar-date">10<small>JAN</small></div><div><strong>미니게임 챌린지</strong><p>놀이터에서 기록 세우기</p></div></div>
+    <div class="calendar-item"><div class="calendar-date">10<small>JAN</small></div><div><strong>미니게임 챌린지</strong><p>미니게임 기록 도전</p></div></div>
     <div class="calendar-item"><div class="calendar-date">15<small>JAN</small></div><div><strong>캠퍼스 포토 데이</strong><p>주요 시설 확인</p></div></div>
    </div>
    <div class="panel" style="margin-top:14px"><div class="panel-head"><h3>▸ 업데이트 예정</h3><span style="color:#98a69d;font-size:9px">ROADMAP</span></div><div class="panel-body"><div class="notice-list"><div class="notice-item"><div class="notice-icon">⌂</div><div><strong>실내 이동과 방 꾸미기 저장</strong><small>가구 배치, 창문 풍경, 방별 방문 권한</small></div></div><div class="notice-item"><div class="notice-icon">▤</div><div><strong>실시간 커뮤니티</strong><small>게시판, 방문자, 방명록 동기화</small></div></div><div class="notice-item"><div class="notice-icon">◈</div><div><strong>다양한 미니게임</strong><small>기억 카드, 점수판, 이벤트 보상</small></div></div></div></div></div>
@@ -422,7 +422,7 @@ textarea.field{min-height:100px;resize:vertical}
  <label for="postContent">내용</label><textarea class="field" id="postContent" maxlength="700" placeholder="내용 입력"></textarea>
  <button class="primary-btn" type="submit">등록</button>
 </form></div>
-<div class="modal-bg" id="noticeModal"><div class="modal"><div class="modal-head"><h2>새 소식</h2><button class="modal-x" data-close="noticeModal">✕</button></div><p class="modal-desc">정신병원 사이트가 새 메뉴와 콘텐츠로 리부팅됐어! 홈, 캠퍼스, 병실, 게시판, 놀이터를 둘러봐.</p><button class="primary-btn" data-close="noticeModal">확인</button></div></div>
+<div class="modal-bg" id="noticeModal"><div class="modal"><div class="modal-head"><h2>공지</h2><button class="modal-x" data-close="noticeModal">✕</button></div><p class="modal-desc">메뉴와 시설 안내가 업데이트되었습니다. 홈, 캠퍼스, 병실, 게시판, 놀이터를 이용할 수 있습니다.</p><button class="primary-btn" data-close="noticeModal">확인</button></div></div>
 <div class="modal-bg" id="searchModal"><div class="modal search-modal"><div class="modal-head"><h2>전체 검색</h2><button class="modal-x" data-close="searchModal">✕</button></div><div class="search-row"><span style="color:#819087">⌕</span><input id="searchInput" type="search" placeholder="메뉴, 시설, 병실 검색" autocomplete="off"></div><div class="search-results" id="searchResults"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -533,12 +533,12 @@ textarea.field{min-height:100px;resize:vertical}
  const defaultPosts=[
   {type:"notice",title:"캠퍼스 안내",content:"캠퍼스 메뉴와 시설 안내가 업데이트되었습니다.",author:"관리자",date:"고정 공지"},
   {type:"notice",title:"병실 꾸미기 미리보기",content:"가구와 방문 설정을 조정할 수 있어. 지금 저장되는 내용은 현재 기기의 브라우저에만 남아.",author:"관리자",date:"안내"},
-  {type:"free",title:"게시판 이용 안내",content:"게시판 이용 안내를 확인해 주세요.",author:"병원 친구",date:"예시 글"}
+  {type:"free",title:"게시판 이용 안내",content:"게시판의 공지와 이용 안내를 확인해 주세요.",author:"병원 친구",date:"예시 글"}
  ];
  let boardFilter="all";
  function renderPosts(){
   const posts=defaultPosts.concat(data.posts.slice().reverse()).filter(p=>boardFilter==="all"||p.type===boardFilter);
-  $("#postList").innerHTML=posts.length?posts.map(p=>'<article class="post"><div class="post-mark">'+(p.type==="notice"?"▸":p.type==="guest"?"✉":"▤")+'</div><div class="post-main"><div class="post-title">'+escapeHtml(p.title)+(p.type==="notice"?'<em>공지</em>':"")+'</div><p>'+escapeHtml(p.content)+'</p><div class="post-meta">'+escapeHtml(p.author||"방문자")+" · "+escapeHtml(p.date||"방금")+'</div></div></article>').join(""):'<div class="empty-state"><b>아직 게시글이 없어.</b>첫 글을 남겨봐!</div>';
+  $("#postList").innerHTML=posts.length?posts.map(p=>'<article class="post"><div class="post-mark">'+(p.type==="notice"?"▸":p.type==="guest"?"✉":"▤")+'</div><div class="post-main"><div class="post-title">'+escapeHtml(p.title)+(p.type==="notice"?'<em>공지</em>':"")+'</div><p>'+escapeHtml(p.content)+'</p><div class="post-meta">'+escapeHtml(p.author||"방문자")+" · "+escapeHtml(p.date||"방금")+'</div></div></article>').join(""):'<div class="empty-state"><b>작성된 게시글이 없습니다.</b>새 글을 등록할 수 있습니다.</div>';
  }
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
  $("#boardTabs").addEventListener("click",e=>{const b=e.target.closest("[data-board]");if(!b)return;boardFilter=b.dataset.board;$$("[data-board]").forEach(x=>x.classList.toggle("active",x===b));renderPosts()});
@@ -552,7 +552,7 @@ textarea.field{min-height:100px;resize:vertical}
  $("#postModal").addEventListener("click",e=>{if(e.target.id==="postModal")e.currentTarget.classList.remove("show")});
  function renderMails(){
   const mails=data.mails.slice().reverse();$("#mailCount").textContent=mails.length+"개";
-  $("#mailList").innerHTML=mails.length?mails.map(m=>'<article class="mail-item"><strong>받는 사람: '+escapeHtml(m.to)+'</strong><p>'+escapeHtml(m.message)+'</p><small>'+escapeHtml(m.date)+'</small></article>').join(""):'<div class="empty-state"><b>아직 보관한 편지가 없어.</b>왼쪽에서 첫 편지를 작성해 봐.</div>';
+  $("#mailList").innerHTML=mails.length?mails.map(m=>'<article class="mail-item"><strong>받는 사람: '+escapeHtml(m.to)+'</strong><p>'+escapeHtml(m.message)+'</p><small>'+escapeHtml(m.date)+'</small></article>').join(""):'<div class="empty-state"><b>보관된 편지가 없습니다.</b>새 편지를 작성하면 여기에 표시됩니다.</div>';
  }
  $("#mailForm").addEventListener("submit",e=>{
   e.preventDefault();const to=$("#mailTo").value.trim(),message=$("#mailMessage").value.trim();
@@ -564,7 +564,7 @@ textarea.field{min-height:100px;resize:vertical}
   ["⌖","탐험가","캠퍼스 지도를 살펴보기"],
   ["▯","나만의 공간","병실 꾸미기 미리보기 저장"],
   ["▤","이야기꾼","게시판에 첫 글 남기기"],
-  ["✦","별 수집가","별 10개 모으기"]
+  ["✦","별 수집가","별 10개 수집"]
  ];
  function renderBadges(){
   $("#badgeGrid").innerHTML=badgeDefinitions.map((b,i)=>'<article class="feature-card"><div class="feature-visual" style="height:85px;font-size:35px;opacity:'+(data.badges.includes(i)?1:.48)+'">'+b[0]+'</div><strong>'+b[1]+'</strong><p>'+(data.badges.includes(i)?"획득 완료":b[2])+'</p></article>').join("");
