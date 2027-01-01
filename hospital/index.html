@@ -25,6 +25,19 @@ dialog{border:0;border-radius:18px;padding:0;width:min(450px,calc(100vw - 30px))
 @media(max-width:1050px){.facility-grid{grid-template-columns:repeat(2,1fr)}.room-grid{grid-template-columns:repeat(3,1fr)}.room-layout{grid-template-columns:minmax(0,1fr) 220px}}
 @media(max-width:760px){.app{display:block}.sidebar{display:none}.topbar{height:60px;padding:0 17px}.mobile-brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.mobile-brand .brand-mark{width:29px;height:29px}.crumb{display:none}.top-weather{font-size:10px}.top-weather strong{font-size:11px}.avatar-btn{height:33px;padding:0 9px;font-size:11px}.content{padding:22px 16px 100px}.page-head h1{font-size:23px}.hero-grid{grid-template-columns:1fr}.welcome-card{min-height:205px;padding:23px}.welcome-card h2{font-size:27px}.weather-card{min-height:238px}.window-scene{height:130px}.metrics{gap:7px;margin:12px 0 22px}.metric{padding:12px}.metric strong{font-size:19px}.metric span{font-size:9px}.facility-grid{gap:8px}.facility{padding:13px;min-height:98px}.two-col{grid-template-columns:1fr;gap:10px}.room-grid{grid-template-columns:repeat(2,1fr);gap:8px}.room-card{min-height:100px;padding:12px}.room-layout{grid-template-columns:1fr}.room-side{grid-template-columns:1fr 1fr}.room-panel{padding:10px}.room-canvas{min-height:240px;aspect-ratio:1.15}.furn .furn-shape{transform:scale(.8)}.furn small{font-size:8px}.games-grid{grid-template-columns:1fr}.admin-grid{grid-template-columns:1fr}.mobile-nav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));height:61px;background:#fff;border:1px solid var(--line);border-radius:15px;display:grid;grid-template-columns:repeat(5,1fr);padding:5px;z-index:30;box-shadow:0 10px 35px #1d2b211c}.mobile-nav button{border:0;background:transparent;border-radius:10px;display:grid;place-items:center;gap:0;color:#8a938b;font-size:9px}.mobile-nav button svg{width:18px;height:18px}.mobile-nav button.active{background:var(--soft);color:var(--green-dark)}.notice-strip{margin-bottom:16px}.notice-strip p{font-size:10px}.section-row{margin-top:21px}.room-side .panel{padding:13px}}
 @media(max-width:390px){.top-weather #weatherMiniText{display:none}.metrics{grid-template-columns:repeat(3,1fr)}.metric strong{font-size:17px}.room-side{grid-template-columns:1fr}.room-canvas{min-height:220px}.welcome-card h2{font-size:24px}}
+
+/* Simplified single-screen layout */
+.sidebar,.mobile-nav{display:none!important}
+.app{display:block!important;min-height:100vh}
+.topbar{height:62px;padding:0 clamp(16px,4vw,48px)}
+.topbar .crumb{display:none}
+.content{max-width:1120px;padding-top:25px}
+.metrics,.facility-grid,.two-col{display:none!important}
+#page-board,#page-games{display:none!important}
+#page-home .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:16px}
+#page-home .welcome-card{min-height:245px}
+#page-rooms .page-head{margin-top:10px}
+@media(max-width:760px){#page-home .hero-grid{grid-template-columns:1fr}#page-home .welcome-card{min-height:190px}.content{padding-top:18px}}
 </style>
 </head>
 <body>
@@ -197,7 +210,7 @@ function nav(page){
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.go)));
 $("openBoard").onclick=()=>nav("board");
-function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").showModal();}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;if(["계정","로그인","미리보기 사용자"].includes(title)){$("modalBody").insertAdjacentHTML("beforeend",'<button type="button" class="modal-switch" id="adminEntry" style="display:block;margin-top:18px">관리자 로그인</button>');$("modalBody").querySelector("#adminEntry").onclick=()=>{$("modal").close();nav("admin");$("adminLoginButton").click();};}$("modal").showModal();}
 $("modalClose").onclick=()=>$("modal").close();
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").close();});
 $("accountButton").onclick=()=>accountModal();
